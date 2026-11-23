@@ -1,53 +1,142 @@
-<!DOCTYPE html>
-<html lang="en" class="standalone-legal">
+<!doctype html>
+<html lang="en" data-language="en" class="standalone-legal">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Legal Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscription and Refund Policy / Política de suscripciones y reembolsos — RhumbNav | Rhumb Labs</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; color: #333; }
-    h1, h2, h3 { color: #111; }
-    a { color: #11A8FD; }
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
   </style>
+  <script>
+    (function () {
+      var requested = new URLSearchParams(location.search).get('lang');
+      var language = requested === 'es' || requested === 'en' ? requested : null;
+      try {
+        if (language) localStorage.setItem('site-language-v2', language);
+        else language = localStorage.getItem('site-language-v2') === 'es' ? 'es' : 'en';
+      } catch (e) { language = language || 'en'; }
+      document.documentElement.dataset.language = language;
+      document.documentElement.lang = language;
+    })();
+  </script>
   <link rel="stylesheet" href="/styles/standalone-2000.css">
 </head>
 <body>
-  <p><h1>SUBSCRIPTION AND REFUND POLICY</h1><br />
-Last Update: 12/05/2026<br />
-Effective Date: Upon publication of the Application<br />
-This Subscription and Refund Policy ("Policy") governs the subscription plans, billing cycles, trial periods, cancellation procedures, and refund conditions applicable to the mobile application RhumbNav (the "Application"), operated by Rhumb Labs (the "Company").<br />
-This Policy forms an integral part of the Terms of Use of the Application. For general terms governing the use of the Application, please refer to the Terms of Use.<br />
-<h2>1. Subscription Plans</h2><br />
-The Application offers two access tiers:<br />
-<b>1.1 Free Plan</b> A limited version of the Application is available at no cost. The Company reserves the right to modify, restrict, or discontinue the features included in the Free Plan at any time without prior notice.<br />
-<b>1.2 Paid Plan</b> Full access to the Application requires a paid subscription. Subscription plans may be offered on a monthly or annual basis, as shown within the Application or the applicable app store at the time of purchase.<br />
-<h2>2. Free Trial</h2><br />
-A 30-day free trial of the Paid Plan may be offered to new Users only and may be limited to one trial per person or device.<br />
-At the end of the trial period, the subscription will automatically renew at the applicable rate unless the User cancels before the trial expires.<br />
-Users are responsible for monitoring the end date of any free trial. Notifications may be provided by the applicable platform where available.<br />
-If the User cancels during the free trial period, access to Paid Plan features will continue until the end of the trial and will then revert to the Free Plan<br />
-<h2>3. Automatic Renewal</h2><br />
-Subscriptions renew automatically at the end of each billing period unless cancelled by the User prior to renewal. By starting a subscription, the User expressly agrees to recurring billing until cancellation.<br />
-The Company or the relevant app platform will notify the User prior to the renewal of any subscription, in accordance with the policies of the applicable platform.<br />
-The User authorizes recurring charges according to the selected subscription plan.<br />
-<h2>4. Pricing</h2><br />
-Pricing is subject to change. Current pricing details are provided within the Application and the applicable app store.<br />
-Users will be notified in advance of any price changes, which will take effect in the next billing cycle. Price changes will not affect the current billing period already paid. Prices may vary by country, currency, taxes, and platform fees.<br />
-<h2>5. Cancellation</h2><br />
-Users may cancel their subscription at any time directly through Google Play or Apple App Store, depending on the platform used.<br />
-Cancellation will take effect at the end of the current billing period. The User will retain access to the Paid Plan until the end of the period already paid for.<br />
-Upon cancellation, the User will retain access to the Free Plan.<br />
-RhumbNav does not manage cancellations directly. Cancellations must be processed through the platform where the subscription was purchased.<br />
-<h2>6. Purchases and Refunds</h2><br />
-All purchases are final and non-refundable, except where required by applicable law or the policies of Google Play or Apple App Store.<br />
-RhumbNav does not process refunds directly. All refund requests are managed exclusively by Google LLC (Google Play) or Apple Inc. (App Store), according to their respective policies:
-- Google Play refund policy: https://support.google.com/googleplay/answer/2479637
-- Apple App Store refund policy: https://support.apple.com/en-us/111900<br />
-The approval or rejection of refund requests is determined solely by Google or Apple, as applicable<br />
-<h2>7. Payment Processing</h2><br />
-All payment transactions are processed exclusively through Google Play Billing or Apple App Store. The Company does not collect, store, or process payment card information.<br />
-If a payment cannot be successfully processed, access to paid features may be suspended until payment is resolved.<br />
-<h2>8. Contact</h2><br />
-For questions regarding your subscription, please contact us through: support@rhumblabs.com<br /></p>
+  <header><a href="/legal">Rhumb Labs · RhumbNav</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
+  <main><article lang="es"><h1>POLÍTICA DE SUSCRIPCIONES Y REEMBOLSOS</h1>
+<p>Última actualización: 23 de noviembre de 2026</p>
+<p>Fecha de entrada en vigor: 8 de diciembre de 2026</p>
+<p>Esta Política de Suscripciones y Reembolsos (la &quot;Política&quot;) explica cómo se ofrece el acceso a la aplicación móvil RhumbNav (la &quot;Aplicación&quot;), operada por Rhumb Labs, RUT 78.415.842-K (la &quot;Empresa&quot;), y qué reglas se aplicarán si se incorporan suscripciones de pago. Esta Política forma parte de los Términos de Uso.</p>
+<h2>1. Situación actual: acceso anticipado gratuito</h2>
+<p>RhumbNav se ofrece actualmente en <strong>acceso anticipado y sin costo</strong>.</p>
+<ul>
+<li>Durante el acceso anticipado, todas las funciones disponibles en la Aplicación pueden usarse sin suscripción y sin pago.</li>
+<li>Actualmente la Aplicación no vende suscripciones ni compras integradas y no procesa pagos. No utiliza Google Play Billing ni las compras integradas de Apple.</li>
+<li>Participar en el acceso anticipado no inicia una suscripción, un período de prueba ni cobros recurrentes, y no autoriza cobros futuros.</li>
+<li>No se solicitan ni almacenan datos de pago.</li>
+<li>El acceso anticipado no tiene una fecha de término fijada. Antes de que termine, la Empresa avisará a los Usuarios en la Aplicación y, si el Usuario tiene cuenta, por correo electrónico, con al menos 15 días de anticipación.</li>
+</ul>
+<h2>2. Funciones que seguirán siendo gratuitas</h2>
+<p>Si se incorporan planes de pago, seguirán disponibles sin costo:</p>
+<ul>
+<li>El mapa base mundial (Natural Earth) y su uso sin conexión.</li>
+<li>La información aeronáutica básica: datos de openAIP y OurAirports, incluidos aeródromos, pistas, frecuencias, radioayudas y espacios aéreos disponibles. La Empresa no vende los datos de openAIP ni sus actualizaciones.</li>
+<li>El perfil y los datos personales del Usuario.</li>
+<li>La consulta del historial y de los registros creados por el Usuario.</li>
+<li>La exportación completa de los datos del Usuario para respaldo y portabilidad.</li>
+<li>La eliminación de la cuenta.</li>
+<li>Los ajustes de privacidad y consentimiento.</li>
+</ul>
+<h2>3. Planes de pago futuros</h2>
+<p>Más adelante, la Empresa podrá ofrecer planes de pago opcionales para funciones desarrolladas por RhumbNav, como límites mayores de aeronaves, planes de vuelo o waypoints, sincronización entre dispositivos, importación masiva, personalización avanzada de la bitácora, informes y documentos avanzados o herramientas avanzadas de planificación.</p>
+<p>No se ha publicado ningún plan de pago, precio, período de prueba ni fecha de lanzamiento. Antes de que exista un plan de pago, la Empresa actualizará esta Política y avisará con al menos 15 días de anticipación. Se aplicarán los siguientes principios:</p>
+<ul>
+<li><strong>Planes.</strong> Los planes mensual y anual, si existen, entregarán los mismos beneficios; solo variarán el período de facturación y el precio.</li>
+<li><strong>Precio y período.</strong> El precio, la moneda, los impuestos y el período de facturación serán los que muestren Google Play o el App Store de Apple al momento de la compra, antes de que el Usuario la confirme.</li>
+<li><strong>Pruebas gratuitas.</strong> Solo existirá un período de prueba si la tienda lo muestra antes de la compra, con su duración y la fecha en que comienza el cobro.</li>
+<li><strong>Renovación automática.</strong> Las suscripciones se renovarán automáticamente al final de cada período, salvo que el Usuario las cancele al menos 24 horas antes de la renovación o dentro del plazo que exija la tienda.</li>
+<li><strong>Cancelación.</strong> El Usuario podrá cancelar en cualquier momento desde los ajustes de suscripciones de Google Play o de su Apple ID. El acceso a las funciones de pago continuará hasta el final del período ya pagado.</li>
+<li><strong>Restauración y gestión.</strong> El Usuario podrá restaurar sus compras en un nuevo dispositivo con la misma cuenta de la tienda y gestionarlas desde la tienda.</li>
+<li><strong>Período de gracia y suspensión.</strong> Si falla el pago de una renovación, la tienda podrá otorgar un período de gracia o suspender la suscripción según sus políticas. Las funciones de pago podrán suspenderse hasta que se regularice el pago. Los datos creados por el Usuario no se eliminarán por un pago fallido.</li>
+<li><strong>Procesamiento de pagos.</strong> Google LLC y Apple Inc. procesarán todos los pagos. La Empresa no recibirá ni almacenará datos de tarjetas. Solo recibirá la información necesaria para verificar la compra, según la Política de Privacidad.</li>
+<li><strong>Cambios de precio.</strong> Se avisará a los Usuarios con anticipación, según exijan la tienda y la ley aplicable. Los cambios de precio no afectarán un período ya pagado.</li>
+<li><strong>Datos.</strong> El término de una suscripción no eliminará los datos del Usuario. Las funciones gratuitas indicadas en la sección 2 seguirán disponibles.</li>
+</ul>
+<h2>4. Reembolsos</h2>
+<p>Como la Aplicación actualmente no cobra, no hay montos que reembolsar.</p>
+<p>Si se incorporan planes de pago, las solicitudes de reembolso las gestionará la tienda donde se realizó la compra, según sus políticas:</p>
+<ul>
+<li>Google Play: <a href="https://support.google.com/googleplay/answer/2479637?hl=es">https://support.google.com/googleplay/answer/2479637?hl=es</a></li>
+<li>App Store de Apple: <a href="https://support.apple.com/es-cl/118223">https://support.apple.com/es-cl/118223</a></li>
+</ul>
+<p>Lo anterior no limita los derechos irrenunciables del Usuario conforme a la legislación de protección del consumidor aplicable, incluida la Ley N° 19.496 sobre Protección de los Derechos de los Consumidores o la ley de su país de residencia. El Usuario también puede escribir a <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> para recibir ayuda con una solicitud.</p>
+<h2>5. Contacto</h2>
+<p>Consultas sobre el acceso, el acceso anticipado o esta Política: <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a></p></article><article lang="en"><h1>SUBSCRIPTION AND REFUND POLICY</h1>
+<p>Last updated: November 23, 2026</p>
+<p>Effective date: December 8, 2026</p>
+<p>This Subscription and Refund Policy (the &quot;Policy&quot;) explains how access to the mobile application RhumbNav (the &quot;Application&quot;), operated by Rhumb Labs, RUT 78.415.842-K (the &quot;Company&quot;), is offered, and which rules will apply if paid subscriptions are introduced. This Policy forms part of the Terms of Use.</p>
+<h2>1. Current status: free early access</h2>
+<p>RhumbNav is currently offered in <strong>early access, free of charge</strong>.</p>
+<ul>
+<li>During early access, every function available in the Application can be used without a subscription and without payment.</li>
+<li>The Application does not currently sell subscriptions or in-app purchases and does not process payments. It does not use Google Play Billing or Apple In-App Purchase.</li>
+<li>Taking part in early access does not start a subscription, a trial or any recurring charge, and does not authorize any future charge.</li>
+<li>No payment details are requested or stored.</li>
+<li>Early access has no fixed end date. Before it ends, the Company will notify Users in the Application and, where the User has an account, by email, at least 15 days in advance.</li>
+</ul>
+<h2>2. Functions that will always remain free</h2>
+<p>If paid plans are introduced, the following will remain available free of charge:</p>
+<ul>
+<li>The world base map (Natural Earth) and its offline use.</li>
+<li>Basic aeronautical information: openAIP and OurAirports data, including airports, runways, frequencies, navigation aids and available airspaces. The Company does not sell openAIP data or its updates.</li>
+<li>The User&#x27;s profile and personal data.</li>
+<li>Viewing the history and records the User has created.</li>
+<li>A complete export of the User&#x27;s data for backup and portability.</li>
+<li>Account deletion.</li>
+<li>Privacy and consent settings.</li>
+</ul>
+<h2>3. Future paid plans</h2>
+<p>The Company may later offer optional paid plans for functions developed by RhumbNav, such as higher limits on aircraft, flight plans or waypoints, synchronization between devices, bulk import, advanced logbook customization, advanced reports and documents, or advanced planning tools.</p>
+<p>No paid plan, price, trial period or launch date has been published. Before any paid plan becomes available, the Company will update this Policy and will give at least 15 days&#x27; notice. The following principles will apply:</p>
+<ul>
+<li><strong>Plans.</strong> Any monthly and annual plans will provide the same benefits; only the billing period and price will differ.</li>
+<li><strong>Price and period.</strong> The price, currency, taxes and billing period will be those shown by Google Play or the Apple App Store at the time of purchase, before the User confirms it.</li>
+<li><strong>Free trials.</strong> A free trial will only exist if it is shown in the store before purchase, with its length and the date on which charging starts.</li>
+<li><strong>Automatic renewal.</strong> Subscriptions will renew automatically at the end of each period unless the User cancels at least 24 hours before renewal, or within the period required by the store.</li>
+<li><strong>Cancellation.</strong> The User will be able to cancel at any time from the subscription settings of Google Play or of the Apple ID. Access to paid functions will continue until the end of the period already paid.</li>
+<li><strong>Restore and management.</strong> The User will be able to restore purchases on a new device with the same store account and to manage them from the store.</li>
+<li><strong>Grace period and suspension.</strong> If a renewal payment fails, the store may grant a grace period or place the subscription on hold according to its policies. Paid functions may be suspended until the payment is resolved. Data created by the User will not be deleted because of a failed payment.</li>
+<li><strong>Payment processing.</strong> Google LLC and Apple Inc. process all payments. The Company will not receive or store card details. It will only receive the information needed to verify the purchase, as described in the Privacy Policy.</li>
+<li><strong>Price changes.</strong> Users will be notified in advance, as required by the store and by applicable law. Price changes will not affect a period already paid.</li>
+<li><strong>Data.</strong> Ending a subscription will not delete the User&#x27;s data. Functions that are free under section 2 will remain available.</li>
+</ul>
+<h2>4. Refunds</h2>
+<p>Because the Application currently charges nothing, there is nothing to refund.</p>
+<p>If paid plans are introduced, refund requests will be handled by the store through which the purchase was made, according to its policies:</p>
+<ul>
+<li>Google Play: <a href="https://support.google.com/googleplay/answer/2479637">https://support.google.com/googleplay/answer/2479637</a></li>
+<li>Apple App Store: <a href="https://support.apple.com/en-us/118223">https://support.apple.com/en-us/118223</a></li>
+</ul>
+<p>This does not limit any non-waivable right of the User under applicable consumer law, including Chilean Law 19.496 on the Protection of Consumer Rights or the law of the User&#x27;s country of residence. The User may also contact <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> for help with a request.</p>
+<h2>5. Contact</h2>
+<p>Questions about access, early access or this Policy: <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a></p></article></main>
+  <script>
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
 </body>
 </html>

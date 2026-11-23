@@ -59,11 +59,13 @@ export default function LegalDocPage() {
   // Candidate 3: Fuzzy matching across doc keys
   const cleanTitle = rawTitle.replace(/^(pogo-|rhumbnav-|company-)/i, '');
   
+  // Pogo and RhumbNav documents are written in both languages, so the site's
+  // automatic string translation must not touch them.
+  const hasLocalizedDocs = isPogo || isRhumbNav;
   let content: string | null = null;
   const pathCandidates = [
-    ...(isPogo && (cleanTitle === 'privacy-policy' || cleanTitle === 'terms-of-use')
-      ? [`/src/data/legal/pogo-${cleanTitle}-${language}.md`]
-      : []),
+    // Bilingual documents live next to each other as `<prefix><doc>-es.md` / `-en.md`.
+    ...(hasLocalizedDocs ? [`/src/data/legal/${filenamePrefix}${cleanTitle}-${language}.md`] : []),
     `/src/data/legal/${filenamePrefix}${cleanTitle}.md`,
     `/src/data/legal/${rawTitle}.md`,
     `/src/data/legal/${cleanTitle}.md`,
@@ -117,14 +119,14 @@ export default function LegalDocPage() {
             {sections.length > 0 && (
               <nav className="linear-card legal-document-index" aria-label="On this page">
                 <h2 className="marketing-label"><List size={17} aria-hidden />On this page</h2>
-                <ul data-i18n-ignore={isPogo ? true : undefined} lang={isPogo ? language : undefined}>
+                <ul data-i18n-ignore={hasLocalizedDocs ? true : undefined} lang={hasLocalizedDocs ? language : undefined}>
                   {sections.map(({ title, id }) => (
                     <li key={id}><a href={`#${id}`}><span>{title}</span><ArrowDownRight size={15} aria-hidden /></a></li>
                   ))}
                 </ul>
               </nav>
             )}
-            <article lang={isPogo ? language : undefined} data-i18n-ignore={isPogo ? true : undefined}
+            <article lang={hasLocalizedDocs ? language : undefined} data-i18n-ignore={hasLocalizedDocs ? true : undefined}
               className="markdown-body prose dark:prose-invert prose-slate legal-document-copy max-w-none
                          prose-headings:text-text-primary prose-p:text-text-secondary prose-li:text-text-secondary
                          prose-strong:text-text-primary">

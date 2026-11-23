@@ -1,165 +1,236 @@
-<!DOCTYPE html>
-<html lang="en" class="standalone-legal">
+<!doctype html>
+<html lang="en" data-language="en" class="standalone-legal">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Legal Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Use / Términos de uso — RhumbNav | Rhumb Labs</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; color: #333; }
-    h1, h2, h3 { color: #111; }
-    a { color: #11A8FD; }
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
   </style>
+  <script>
+    (function () {
+      var requested = new URLSearchParams(location.search).get('lang');
+      var language = requested === 'es' || requested === 'en' ? requested : null;
+      try {
+        if (language) localStorage.setItem('site-language-v2', language);
+        else language = localStorage.getItem('site-language-v2') === 'es' ? 'es' : 'en';
+      } catch (e) { language = language || 'en'; }
+      document.documentElement.dataset.language = language;
+      document.documentElement.lang = language;
+    })();
+  </script>
   <link rel="stylesheet" href="/styles/standalone-2000.css">
 </head>
 <body>
-  <p><h1>Terms of Use</h1><br />
-Last Update: 12/05/2026<br />
-Effective Date: Upon publication of the Application<br />
-These Terms and Conditions (“Terms”) govern the access to and use of the mobile application RhumbNav (the “Application”), operated by Rhumb Labs (the “Company”), RUT: 78.415.842-K, based in Santiago, Chile.<br />
-By accessing and using the Application, the user (“User”) agrees to be bound by these Terms.<br />
-Users are required to actively accept these Terms upon first use of the Application through an in-app confirmation mechanism.<br />
-These Terms constitute the entire agreement between the User and the Company regarding the use of the Application.<br />
-These Terms are drafted in English. In the event of any conflict between a translated version and the English version, the English version shall prevail.<br />
-<h2>1. Purpose of the Application</h2><br />
-The Application provides digital tools for pilots, including but not limited to flight planning, navigation visualization, aeronautical calculations (E6B), electronic logbook management, pilot profile and license management, weight and balance calculations, and related operational tools.<br />
-The Application is intended for global use.<br />
-The Application is not a certified aviation system and does not provide certified aviation services.<br />
-Use of the Application during flight operations is at the sole discretion and responsibility of the Pilot in Command.<br />
-<h2>2. User Accounts</h2><br />
-The Application requires user registration.<br />
-Users must provide accurate and complete information and are responsible for maintaining the confidentiality of their account credentials.<br />
-Users may delete their account directly within the Application.<br />
-Upon account deletion, personal data will be deleted within a period not exceeding 30 days.<br />
-Certain data may be retained temporarily for legal, security, fraud prevention, or backup purposes, after which it will be permanently deleted.<br />
-Data retained for legal or security purposes shall be kept no longer than necessary for such purposes, and in any case no longer than 2 years.<br />
-In the event of a security breach affecting User account credentials, the Company will notify affected Users as required by applicable law.<br />
-The Application is not intended for users under the age of 16, or any higher minimum age required by local law.<br />
-If the Company becomes aware that a User is under the age of 16, the account will be immediately terminated and any personal data associated with that account will be deleted in accordance with this section and the Privacy Policy.<br />
-<h2>3. User Content</h2><br />
-The User retains ownership of any data, content, or information uploaded or generated within the Application, including flight logs and profile data.<br />
-By using the Application, the User grants the Company a limited, non-exclusive license to process, store, and use such content solely for the purpose of providing, maintaining, and improving the services of the Application, and for no other purpose without the User's explicit consent. Such use shall be carried out in anonymized or aggregated form wherever possible.<br />
-The Company does not claim ownership over User Content.<br />
-<h2>4. License to Use</h2><br />
-The Company grants the User a limited, non-exclusive, non-transferable, revocable license to use the Application for personal, non-commercial purposes.<br />
-This license is automatically revoked upon termination or suspension of the User's account for any reason.<br />
-The User acknowledges that the terms of this license are between the User and the Company only, and not with Apple Inc. or Google LLC.<br />
-<h2>5. Intellectual Property</h2><br />
-All content, features, and functionalities of the Application are the exclusive property of the Company and are protected by applicable intellectual property laws.<br />
-The User may not copy, modify, distribute, or reverse engineer for any part of the Application.<br />
-<h2>6. Features and Functionality</h2><br />
-The Application includes:
-- Flight planning
-- Navigation and map visualization
-- Aeronautical calculations (E6B)
-- Flight logbook (logbook)
-- Pilot profile and license management
-- Weight and balance tools
-- Data export and backup
-- Limited offline functionality
-- Multi-device synchronization<br />
-Some features require internet connection and location access.<br />
-Offline data may not reflect current aeronautical information. Users must ensure data currency before relying on any information for flight operations.<br />
-The Company does not guarantee that the Application will always be available or free from interruptions.<br />
-The Company may update, modify, or discontinue features of the Application at any time without prior notice.<br />
-The Company may release updates to the Application that Users may be required to install to continue using the Application. The Company is not obligated to maintain prior versions of the Application.<br />
-<h2>7. Payment</h2><br />
-The Application offers two access tiers:<br />
-<b>Free Plan:</b> A limited version of the Application is available at no cost. The Company reserves the right to modify, restrict, or discontinue the features included in the Free Plan at any time without prior notice.<br />
-<b>Paid Plan:</b> Full access to the Application requires a paid subscription.<br />
-Subscriptions, cancellations, and refund requests are managed exclusively through Google Play or Apple App Store, depending on the platform used by the User. RhumbNav does not process payments or refunds directly.<br />
-All purchases are final and non-refundable, except where required by applicable law or the policies of Google Play or Apple App Store.<br />
-For full details on subscription cycles, trial conditions, cancellation procedures, pricing, and refund eligibility, please refer to the <b>Subscription and Refund Policy</b>.<br />
-<h2>8. Acceptable Use</h2><br />
-Users agree to use the Application lawfully and in accordance with these Terms. Users shall not:
-- Attempt to gain unauthorized access to the Application or its related systems
-- Use the Application for commercial purposes without prior written authorization from the Company
-- Use any data or content obtained through the Application to train, develop, or improve artificial intelligence or machine learning models without prior written consent from the Company.
-- Use automated scripts, bots, or scraping tools to access, collect, or extract data from the Application
-- Provide false, inaccurate, or misleading information during registration or use
-- Interfere with or disrupt the integrity or performance of the Application
-- Use the Application in any manner that could damage, disable, or impair its functionality
-- Attempt to reverse engineer, decompile, or extract the source code of the Application<br />
-Violation of this section may result in immediate suspension or termination of access without prior notice.<br />
-The Company reserves the right to pursue all legal remedies available, including claims for damages, in cases of violation of this section.<br />
-<h2>9. Third-Party Services</h2><br />
-The Application integrates third-party services, including:
-- Mapbox (Maps)
-- OpenAIP (Aeronautical data)
-- OurAirports (Airport database)
-- Firebase / Firestore (Data storage and synchronization)
-- Firebase Authentication
-- Google Play Billing
-- CheckWX (Weather data)
-- Firebase Analytics (Usage analytics and product improvement)
-- Firebase Crashlytics (Error reporting and technical diagnostics)
-- Firebase App Check (Application integrity verification)
-- Firebase Remote Config (Remote feature configuration)<br />
-The Company is not responsible for any errors, inaccuracies, or service interruptions caused by third-party providers.<br />
-Use of such services may be subject to their respective terms and policies.<br />
-The limitations of liability set forth in Section 13 apply equally to any claims arising from the use of third-party services integrated into the Application.<br />
-The Application may include open-source software components subject to their respective licenses. The User acknowledges that such components are governed by their own licensing terms, which may require attribution or inclusion of license texts. The Company will provide access to such licenses within the Application or associated platforms where required.<br />
-Firebase Analytics and Firebase Crashlytics are operated by Google LLC. These services may collect anonymized usage data, technical device information, error logs, and installation identifiers for diagnostic and analytical purposes. For further information, please refer to the Privacy Policy and Google's Privacy Policy: https://policies.google.com/privacy.<br />
-<h2>10. AVIATION DISCLAIMER</h2><br />
-<b>THE APPLICATION IS PROVIDED AS A SUPPORT TOOL ONLY.</b><br />
-<b>IT DOES NOT REPLACE CERTIFIED AVIATION INSTRUMENTS, OFFICIAL AERONAUTICAL INFORMATION, AIR TRAFFIC CONTROL INSTRUCTIONS, OR REGULATORY REQUIREMENTS.</b><br />
-<b>THE USER DECLARES THAT THEY ARE A LICENSED PILOT OR ARE OPERATING UNDER THE SUPERVISION OF A QUALIFIED INDIVIDUAL.</b><br />
-<b>THE USER ACKNOWLEDGES THAT RELIANCE ON THE APPLICATION IS AT THEIR OWN DISCRETION AND RISK.</b><br />
-<b>THE USER IS RESPONSIBLE FOR CONSULTING CURRENT NOTAMs AND OTHER OFFICIAL AERONAUTICAL PUBLICATIONS PRIOR TO ANY FLIGHT OPERATION.</b><br />
-<b>WEATHER DATA PROVIDED THROUGH THE APPLICATION IS FOR REFERENCE ONLY AND DOES NOT CONSTITUTE AN OFFICIAL METEOROLOGICAL BRIEFING. USERS MUST OBTAIN OFFICIAL WEATHER BRIEFINGS FROM COMPETENT AUTHORITIES BEFORE FLIGHT.</b><br />
-<b>THE USER IS SOLELY RESPONSIBLE FOR COMPLIANCE WITH APPLICABLE AVIATION REGULATIONS, INCLUDING BUT NOT LIMITED TO THOSE ISSUED BY THE DGAC (CHILE), ANAC (ARGENTINA), CAA (UNITED KINGDOM), FAA (UNITED STATES), EASA (EUROPEAN UNION), OR ANY OTHER COMPETENT AUTHORITY IN THEIR JURISDICTION.</b><br />
-<b>INFORMATION MAY BE INCOMPLETE, INACCURATE OR OUTDATED.</b><br />
-<b>THE APPLICATION IS NOT CERTIFIED FOR AVIATION NAVIGATION.</b><br />
-<b>ALL FLIGHT DECISIONS REMAIN THE SOLE RESPONSIBILITY OF THE USER, WHO MUST VERIFY ALL INFORMATION USING OFFICIAL SOURCES.</b><br />
-<b>THE COMPANY DOES NOT GUARANTEE THE ACCURACY OR COMPLETENESS OF ANY INFORMATION PROVIDED THROUGH THE APPLICATION.</b><br />
-<h2>11. Google Play and Apple App Store Disclaimer</h2><br />
-The Application may be distributed through third-party platforms such as Google Play and Apple App Store.<br />
-These platforms are not responsible for the Application, its content, maintenance, support, or any claims related to its use.<br />
-The Company is solely responsible for the Application and its services.<br />
-<h2>12. NO WARRANTIES</h2><br />
-<b>THE APPLICATION IS PROVIDED “AS IS” AND “AS AVAILABLE” WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED.</b><br />
-<h2>13. LIMITATION OF LIABILITY</h2><br />
-<b>TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COMPANY SHALL NOT BE LIABLE FOR:</b>
-- <b>FLIGHT INCIDENTS OR OPERATIONAL DECISIONS</b>
-- <b>INACCURACIES IN DATA</b>
-- <b>SERVICE INTERRUPTIONS</b>
-- <b>LOSS OF DATA</b><br />
-<b>USE OF THE APPLICATION IS AT THE USER’S OWN RISK.</b><br />
-<b>IN NO EVENT SHALL THE COMPANY'S TOTAL LIABILITY EXCEED THE AMOUNT PAID BY THE USER IN THE TWELVE (12) MONTHS PRECEDING THE EVENT GIVING RISE TO THE CLAIM, OR THE EQUIVALENT OF UF 4 (UNIDADES DE FOMENTO) AT THE TIME OF THE CLAIM, WHICHEVER IS GREATER.</b><br />
-<h2>14. INDEMNIFICATION</h2><br />
-<b>THE USER AGREES TO INDEMNIFY, DEFEND, AND HOLD HARMLESS THE COMPANY, ITS AFFILIATES, AND ITS PERSONNEL FROM ANY CLAIMS, DAMAGES, LIABILITIES, LOSSES, OR EXPENSES ARISING OUT OF:</b>
-- <b>(A) MISUSE OF THE APPLICATION</b>
-- <b>(B) VIOLATION OF THESE TERMS</b>
-- <b>(C) VIOLATION OF APPLICABLE LAWS OR REGULATIONS</b>
-- <b>(D) ANY ACTIVITY THAT CAUSES HARM TO THIRD PARTIES</b><br />
-<h2>15. Force Majeure</h2><br />
-The Company shall not be liable for any failure or delay in performance due to causes beyond its reasonable control, including but not limited to natural disasters, technical failures, infrastructure issues, or third-party service disruptions.<br />
-In the event of a force majeure event, the Company will endeavor to notify Users as soon as reasonably practicable and will resume the services as soon as the cause is resolved.<br />
-<h2>16. Data Handling</h2><br />
-Data collection, processing, and storage are governed by the Privacy Policy, which forms an integral part of these Terms.<br />
-<h2>17. Termination</h2><br />
-The Company reserves the right to suspend, restrict, or terminate access to the Application at its sole discretion, including in cases of misuse, violation of these Terms, or suspicious activity, except where immediate action is required for security or legal reasons.<br />
-Upon termination of a User's account by the Company, personal data will be handled in accordance with the Privacy Policy and applicable law.<br />
-In the event of termination of a User's account by the Company for reasons not attributable to the User, any applicable refund or compensation will be determined in accordance with Section 7 of these Terms, the Subscription and Refund Policy, the policies of Google Play or Apple App Store, and applicable law. RhumbNav does not process refunds directly.<br />
-Where termination is not due to misuse or security concerns, the Company will endeavor to provide at least 7 days of advance notice where practicable.<br />
-<h2>18. Changes to the Terms</h2><br />
-The Company reserves the right to modify these Terms at any time.<br />
-Users will be notified of material changes through the Application or via email at least 15 days prior to such changes becoming effective.<br />
-Continued use of the Application after the effective date constitutes acceptance of the updated Terms.<br />
-Previous versions of these Terms will be made available upon request.<br />
-Notwithstanding the above, changes may take effect immediately without prior notice where required by applicable law, regulation, court order, security concerns, fraud prevention, compliance with Google Play or Apple App Store policies, or where the change is non-material in nature, such as typographical corrections or clarifications that do not alter the substance of these Terms.<br />
-<h2>19. Electronic Communications</h2><br />
-By using the Application and providing an email address, the User consents to receive electronic communications from the Company. The User agrees that all notices, disclosures, and other communications provided electronically satisfy any legal requirement that such communications be in writing. Notifications sent to the email address registered by the User shall be deemed received within 48 hours of sending, provided the email address on file is valid and operational.<br />
-<h2>20. No Waiver</h2><br />
-The failure of the Company to enforce any right or provision of these Terms shall not constitute a waiver of such right or provision. Any waiver of any provision of these Terms will be effective only if in writing and signed by an authorized representative of the Company.<br />
-<h2>21. Severability</h2><br />
-If any provision of these Terms is found invalid or unenforceable by a court of competent jurisdiction, such provision shall be modified to the minimum extent necessary to make it enforceable, and the remaining provisions shall continue in full force and effect.<br />
-<h2>22. Governing Law and Regulatory Compliance</h2><br />
-These Terms shall be governed by and construed in accordance with the laws of the Republic of Chile.<br />
-Prior to initiating any legal proceedings, the parties agree to attempt to resolve any dispute through good faith negotiation for a period of no less than 30 days.<br />
-Any disputes arising from these Terms shall be subject to the jurisdiction of the ordinary courts of Santiago, Chile.<br />
-Notwithstanding the above, Users residing in jurisdictions where mandatory law requires disputes to be resolved locally may exercise their rights before the competent courts of their place of residence.<br />
-If the User resides in a jurisdiction where mandatory consumer or data protection laws grant additional rights, such rights shall not be limited or excluded by these Terms.<br />
-<h2>23. Contact</h2><br />
-For any questions regarding these Terms, please contact us at: support@rhumblabs.com<br /></p>
+  <header><a href="/legal">Rhumb Labs · RhumbNav</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
+  <main><article lang="es"><h1>TÉRMINOS DE USO</h1>
+<p>Última actualización: 23 de noviembre de 2026</p>
+<p>Fecha de entrada en vigor: 8 de diciembre de 2026</p>
+<p>Estos Términos de Uso (los &quot;Términos&quot;) regulan el acceso y el uso de la aplicación móvil RhumbNav (la &quot;Aplicación&quot;), operada por Rhumb Labs, RUT 78.415.842-K, con domicilio en Santiago de Chile (la &quot;Empresa&quot;).</p>
+<p>El Usuario acepta estos Términos en la Aplicación antes de usarla por primera vez. La Política de Privacidad, el Descargo de Responsabilidad Aeronáutica, la Política de Suscripciones y Reembolsos y los Avisos de Terceros forman parte de estos Términos.</p>
+<p>Estos Términos se publican en español y en inglés. Ambas versiones tienen el mismo contenido. Si difieren, el Usuario puede invocar la versión que le sea más favorable.</p>
+<h2>1. Objeto de la Aplicación</h2>
+<p>La Aplicación ofrece herramientas digitales para pilotos: planificación de vuelo, visualización de la navegación en un mapa, cálculos aeronáuticos (E6B), bitácora electrónica, gestión del perfil y las licencias del piloto, herramientas de peso y balance y funciones relacionadas.</p>
+<p>La Aplicación no es un sistema aeronáutico certificado y no presta servicios aeronáuticos certificados. Usar la Aplicación durante el vuelo es decisión y responsabilidad del piloto al mando, según el Descargo de Responsabilidad Aeronáutica.</p>
+<h2>2. Cuentas</h2>
+<p>Para usar la Aplicación se necesita una cuenta. El Usuario puede registrarse con correo electrónico y contraseña o con Google, debe entregar información correcta y debe mantener sus credenciales en reserva.</p>
+<p>La Aplicación no está dirigida a menores de 16 años, o de la edad mínima superior que exija la ley local. Si la Empresa sabe que una cuenta pertenece a una persona menor de esa edad sin la autorización que exige la ley, cerrará la cuenta y eliminará sus datos según la Política de Privacidad.</p>
+<p>El Usuario puede eliminar su cuenta en cualquier momento en la Aplicación (Ajustes → Cuenta → Eliminar cuenta) o en <a href="https://www.rhumblabs.com/rhumbnav/delete-account">https://www.rhumblabs.com/rhumbnav/delete-account</a>. Los plazos de eliminación y los datos que pueden conservarse por motivos legales se describen en la Política de Privacidad.</p>
+<p>Si un incidente de seguridad afecta las credenciales de una cuenta, la Empresa avisará a los Usuarios afectados según exija la ley.</p>
+<h2>3. Contenido del Usuario</h2>
+<p>El Usuario conserva la propiedad de los datos y contenidos que ingresa o crea en la Aplicación, incluidos los registros de bitácora, planes de vuelo, aeronaves y datos de perfil (el &quot;Contenido del Usuario&quot;).</p>
+<p>El Usuario otorga a la Empresa una licencia limitada, no exclusiva y gratuita para almacenar, procesar y transmitir el Contenido del Usuario solo para prestar las funciones que el Usuario utiliza (por ejemplo, la sincronización en la nube). La Empresa no usa el Contenido del Usuario con fines publicitarios, no lo vende y no lo usa para entrenar modelos de inteligencia artificial.</p>
+<h2>4. Licencia de uso</h2>
+<p>La Empresa otorga al Usuario una licencia limitada, personal, no exclusiva, intransferible y revocable para usar la Aplicación con fines personales, incluida su propia actividad de vuelo, su instrucción y su ejercicio profesional como piloto.</p>
+<p>Esta licencia se celebra solo entre el Usuario y la Empresa, no con Apple Inc. ni con Google LLC.</p>
+<h2>5. Propiedad intelectual</h2>
+<p>La Aplicación, su software, su diseño, el mapa base elaborado por la Empresa, sus textos y sus marcas pertenecen a la Empresa o a sus licenciantes y están protegidos por la ley. Los datos de terceros y los componentes de código abierto se rigen por las licencias indicadas en los Avisos de Terceros.</p>
+<p>Salvo lo que permitan la ley o una licencia de código abierto, el Usuario no puede copiar, modificar, distribuir, descompilar ni aplicar ingeniería inversa a la Aplicación.</p>
+<h2>6. Funciones y disponibilidad</h2>
+<p>La Aplicación incluye planificación de vuelo, un mapa con visualización de la navegación, cálculos E6B, bitácora, perfil del piloto y gestión de licencias, herramientas de peso y balance, exportación de datos y, de forma opcional, sincronización entre dispositivos.</p>
+<ul>
+<li><strong>Uso sin conexión.</strong> El mapa base mundial, la navegación, los cálculos, la bitácora y los datos aeronáuticos ya descargados funcionan sin conexión a internet. El inicio de sesión, la descarga de datos aeronáuticos, la meteorología y la sincronización requieren conexión.</li>
+<li><strong>Ubicación.</strong> La posición en tiempo real y las funciones de navegación requieren el permiso de ubicación del dispositivo.</li>
+<li><strong>Vigencia de los datos.</strong> Los datos aeronáuticos descargados no se actualizan solos y pueden no reflejar la información vigente. El Usuario debe comprobar que estén vigentes antes de usarlos.</li>
+<li><strong>Uso razonable.</strong> Para proteger el servicio, la Empresa puede limitar el número diario de descargas de datos aeronáuticos y de consultas meteorológicas por Usuario.</li>
+<li><strong>Cambios.</strong> La Empresa puede actualizar, modificar o descontinuar funciones. Avisará con una anticipación razonable los cambios que reduzcan de forma relevante las funciones disponibles para el Usuario, salvo que se deban a motivos de seguridad o legales. La Empresa puede exigir instalar una actualización para seguir usando la Aplicación y no está obligada a mantener versiones anteriores.</li>
+</ul>
+<p>La Empresa no garantiza que la Aplicación esté siempre disponible ni libre de interrupciones.</p>
+<h2>7. Precio y acceso anticipado</h2>
+<p>RhumbNav se ofrece actualmente en <strong>acceso anticipado gratuito</strong>. Actualmente la Aplicación no vende suscripciones ni compras integradas, no procesa pagos y no hay ningún período de prueba en curso.</p>
+<p>Si se incorporan planes de pago, la Empresa actualizará la Política de Suscripciones y Reembolsos y estos Términos, y avisará a los Usuarios con al menos 15 días de anticipación. Los pagos los procesarán Google Play o el App Store de Apple. Las funciones que la Política de Suscripciones y Reembolsos indica como siempre gratuitas seguirán siéndolo.</p>
+<h2>8. Uso aceptable</h2>
+<p>El Usuario se compromete a usar la Aplicación conforme a la ley y a estos Términos, y a no:</p>
+<ul>
+<li>Intentar acceder sin autorización a la Aplicación, a sus servidores o a cuentas de otros Usuarios.</li>
+<li>Usar scripts automatizados, bots o herramientas de extracción (scraping) para acceder a la Aplicación o a sus servidores o extraer datos de ellos, o para eludir los límites de solicitudes.</li>
+<li>Revender o redistribuir la Aplicación, o los datos aeronáuticos obtenidos a través de ella, como un producto o servicio propio.</li>
+<li>Usar contenidos o datos obtenidos a través de la Aplicación para entrenar modelos de inteligencia artificial, salvo su propio Contenido del Usuario.</li>
+<li>Entregar información falsa al registrarse.</li>
+<li>Interferir con la integridad, la seguridad o el funcionamiento de la Aplicación.</li>
+<li>Descompilar o aplicar ingeniería inversa a la Aplicación, salvo que la ley o una licencia de código abierto lo permitan.</li>
+</ul>
+<p>La Empresa puede suspender o cerrar el acceso ante un incumplimiento grave de esta sección, según la sección 15.</p>
+<h2>9. Datos y servicios de terceros</h2>
+<p>La Aplicación usa los siguientes datos y servicios de terceros:</p>
+<ul>
+<li><strong>Natural Earth</strong> (dominio público): datos del mapa base mundial elaborado por la Empresa.</li>
+<li><strong>MapLibre</strong> (licencia de código abierto): dibujo del mapa en el dispositivo.</li>
+<li><strong>openAIP</strong> (CC BY-NC 4.0): datos aeronáuticos.</li>
+<li><strong>OurAirports</strong> (dominio público): datos de aeródromos.</li>
+<li><strong>CheckWX</strong>: datos meteorológicos (METAR y TAF).</li>
+<li><strong>Google Firebase</strong>: Authentication, Cloud Firestore, Cloud Functions, App Check, Remote Config y, solo con el consentimiento del Usuario, Analytics y Crashlytics.</li>
+<li>El servicio de geocodificación del dispositivo (Google en Android, Apple en iOS), para mostrar el país de los waypoints personalizados.</li>
+</ul>
+<p>Los datos y servicios de terceros pueden contener errores o interrumpirse. La Empresa no responde por errores o interrupciones causados por proveedores externos, sin perjuicio de la sección 12. Su uso puede estar sujeto a sus propios términos; los Avisos de Terceros indican sus atribuciones, licencias y enlaces. La forma en que estos servicios tratan los datos personales se describe en la Política de Privacidad.</p>
+<h2>10. Descargo de responsabilidad aeronáutica</h2>
+<p><strong>LA APLICACIÓN ES SOLO UNA HERRAMIENTA DE APOYO. NO REEMPLAZA LOS INSTRUMENTOS CERTIFICADOS, LAS CARTAS Y PUBLICACIONES AERONÁUTICAS OFICIALES (AIP, NOTAM), LAS EXPOSICIONES METEOROLÓGICAS OFICIALES NI LAS INSTRUCCIONES DEL CONTROL DE TRÁNSITO AÉREO. EL MAPA BASE NO ES UNA CARTA AERONÁUTICA. LA INFORMACIÓN PUEDE ESTAR INCOMPLETA, SER INEXACTA O ESTAR DESACTUALIZADA. TODAS LAS DECISIONES DE VUELO SON RESPONSABILIDAD DEL PILOTO AL MANDO, QUIEN DEBE VERIFICAR LA INFORMACIÓN CON FUENTES OFICIALES.</strong></p>
+<p>El Descargo de Responsabilidad Aeronáutica completo forma parte de estos Términos.</p>
+<h2>11. Tiendas de aplicaciones</h2>
+<p>La Aplicación se distribuye a través de Google Play y del App Store de Apple. Estas plataformas no son responsables de la Aplicación, de su contenido, mantenimiento o soporte, ni de los reclamos relacionados con ella. La Empresa es la única responsable de la Aplicación. Apple Inc. y sus filiales son terceros beneficiarios de estos Términos respecto de los Usuarios que descargan la Aplicación desde el App Store.</p>
+<h2>12. Garantías y limitación de responsabilidad</h2>
+<p>La Aplicación se entrega &quot;tal como está&quot; y &quot;según disponibilidad&quot;. En la medida que lo permita la ley, la Empresa no otorga más garantías que las que la ley no permite excluir.</p>
+<p>En la medida que lo permita la ley, la Empresa no responde por daños indirectos, incidentes de vuelo o decisiones operacionales del Usuario, datos inexactos de terceros, interrupciones del servicio ni pérdidas de datos que el Usuario no haya respaldado.</p>
+<p>En la medida que lo permita la ley, la responsabilidad total de la Empresa se limita al mayor valor entre lo pagado por el Usuario por la Aplicación en los doce (12) meses anteriores al hecho que origina el reclamo y el equivalente a 4 UF (Unidades de Fomento) a la fecha del reclamo.</p>
+<p>Estas limitaciones no se aplican a los daños causados por dolo o culpa grave de la Empresa y no limitan los derechos irrenunciables del Usuario conforme a la Ley N° 19.496 sobre Protección de los Derechos de los Consumidores o a la ley de protección del consumidor de su país de residencia.</p>
+<h2>13. Indemnidad</h2>
+<p>En la medida que lo permita la ley, el Usuario mantendrá indemne a la Empresa frente a reclamos de terceros derivados del incumplimiento de estos Términos o de la ley por parte del Usuario, o del mal uso que haga de la Aplicación.</p>
+<h2>14. Fuerza mayor</h2>
+<p>La Empresa no responde por fallas o retrasos causados por hechos fuera de su control razonable, como desastres naturales, fallas generalizadas de infraestructura o interrupciones de servicios de terceros. Avisará a los Usuarios cuando sea razonablemente posible y restablecerá el servicio en cuanto cese la causa.</p>
+<h2>15. Suspensión y término</h2>
+<p>El Usuario puede dejar de usar la Aplicación y eliminar su cuenta en cualquier momento.</p>
+<p>La Empresa puede suspender o cerrar una cuenta ante un incumplimiento grave de estos Términos, un riesgo de seguridad o una obligación legal. Salvo que se requiera actuar de inmediato por motivos de seguridad o legales, la Empresa avisará al Usuario y le dará la oportunidad de explicarse o de exportar sus datos. Cuando el término no se deba a un incumplimiento del Usuario, la Empresa avisará con al menos 7 días de anticipación cuando sea posible.</p>
+<p>Tras el término, los datos personales se tratan según la Política de Privacidad.</p>
+<h2>16. Cambios a los Términos</h2>
+<p>La Empresa puede modificar estos Términos. Avisará los cambios relevantes en la Aplicación y, si el Usuario tiene cuenta, por correo electrónico, con al menos 15 días de anticipación a su entrada en vigor. Si el Usuario no está de acuerdo, puede dejar de usar la Aplicación y eliminar su cuenta antes de esa fecha. Seguir usando la Aplicación después de la fecha de entrada en vigor implica aceptar los nuevos Términos.</p>
+<p>Los cambios pueden aplicarse antes cuando lo exijan la ley, una orden judicial, motivos de seguridad o las políticas de las tiendas, o cuando se trate de correcciones que no alteren el fondo de los Términos.</p>
+<p>Las versiones anteriores están disponibles a solicitud en <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a>.</p>
+<h2>17. Comunicaciones electrónicas</h2>
+<p>El Usuario acepta recibir avisos de la Empresa en la Aplicación y en el correo electrónico asociado a su cuenta. Los avisos enviados por correo electrónico se entienden recibidos 48 horas después de su envío, siempre que la dirección sea válida.</p>
+<h2>18. Disposiciones generales</h2>
+<ul>
+<li><strong>No renuncia.</strong> Que la Empresa no exija el cumplimiento de una disposición no significa que renuncie a ella.</li>
+<li><strong>Divisibilidad.</strong> Si una disposición se declara inválida, se aplicará en la medida permitida y las demás seguirán vigentes.</li>
+<li><strong>Acuerdo íntegro.</strong> Estos Términos y los documentos que forman parte de ellos constituyen el acuerdo íntegro entre el Usuario y la Empresa sobre la Aplicación.</li>
+</ul>
+<h2>19. Legislación aplicable y controversias</h2>
+<p>Estos Términos se rigen por las leyes de la República de Chile.</p>
+<p>Antes de iniciar acciones judiciales, las partes intentarán resolver de buena fe cualquier controversia durante al menos 30 días, contados desde un mensaje enviado a <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a>.</p>
+<p>Las controversias serán conocidas por los tribunales ordinarios de Santiago de Chile. Los Usuarios que sean consumidores también pueden ejercer sus derechos ante los tribunales o autoridades competentes de su domicilio, incluidos el Servicio Nacional del Consumidor (SERNAC) y los Juzgados de Policía Local conforme a la Ley N° 19.496. Nada en estos Términos limita los derechos obligatorios de protección del consumidor o de datos personales que correspondan al Usuario.</p>
+<h2>20. Contacto</h2>
+<p>Rhumb Labs, RUT 78.415.842-K, Santiago de Chile. <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a></p></article><article lang="en"><h1>TERMS OF USE</h1>
+<p>Last updated: November 23, 2026</p>
+<p>Effective date: December 8, 2026</p>
+<p>These Terms of Use (the &quot;Terms&quot;) govern access to and use of the mobile application RhumbNav (the &quot;Application&quot;), operated by Rhumb Labs, RUT 78.415.842-K, based in Santiago, Chile (the &quot;Company&quot;).</p>
+<p>The User accepts these Terms in the Application before using it for the first time. The Privacy Policy, the Aviation Disclaimer, the Subscription and Refund Policy and the Third-Party Notices form part of these Terms.</p>
+<p>These Terms are published in Spanish and English. Both versions have the same content. If they differ, the User may rely on the version most favorable to them.</p>
+<h2>1. Purpose of the Application</h2>
+<p>The Application provides digital tools for pilots: flight planning, navigation display on a map, aeronautical calculations (E6B), an electronic logbook, pilot profile and license management, weight and balance tools and related functions.</p>
+<p>The Application is not a certified aviation system and does not provide certified aviation services. Use of the Application during flight is the decision and responsibility of the pilot in command, as set out in the Aviation Disclaimer.</p>
+<h2>2. Accounts</h2>
+<p>An account is needed to use the Application. The User may register with an email address and password or with Google, must provide accurate information and must keep their credentials confidential.</p>
+<p>The Application is not intended for persons under 16, or under the higher minimum age required by local law. If the Company learns that an account belongs to a person under that age without the authorization required by law, it will close the account and delete its data as described in the Privacy Policy.</p>
+<p>The User may delete their account at any time in the Application (Settings → Account → Delete account) or at <a href="https://www.rhumblabs.com/rhumbnav/delete-account">https://www.rhumblabs.com/rhumbnav/delete-account</a>. The deletion periods and the data that may be kept for legal reasons are described in the Privacy Policy.</p>
+<p>If a security incident affects account credentials, the Company will notify affected Users as required by law.</p>
+<h2>3. User content</h2>
+<p>The User keeps ownership of the data and content they enter or create in the Application, including logbook entries, flight plans, aircraft and profile data (&quot;User Content&quot;).</p>
+<p>The User grants the Company a limited, non-exclusive, free license to store, process and transmit User Content only to provide the functions the User uses (for example, cloud synchronization). The Company does not use User Content for advertising, does not sell it and does not use it to train artificial intelligence models.</p>
+<h2>4. License to use</h2>
+<p>The Company grants the User a limited, personal, non-exclusive, non-transferable and revocable license to use the Application for personal purposes, including the User&#x27;s own flight activity, training and professional practice as a pilot.</p>
+<p>This license is between the User and the Company only, not with Apple Inc. or Google LLC.</p>
+<h2>5. Intellectual property</h2>
+<p>The Application, its software, design, base map produced by the Company, texts and brands belong to the Company or its licensors and are protected by law. Third-party data and open-source components are governed by the licenses listed in the Third-Party Notices.</p>
+<p>Except as allowed by law or by an open-source license, the User may not copy, modify, distribute, decompile or reverse engineer the Application.</p>
+<h2>6. Functions and availability</h2>
+<p>The Application includes flight planning, a map with navigation display, E6B calculations, a logbook, a pilot profile and license management, weight and balance tools, data export and, optionally, synchronization between devices.</p>
+<ul>
+<li><strong>Offline use.</strong> The world base map, navigation, calculations, logbook and previously downloaded aeronautical data work without an internet connection. Signing in, downloading aeronautical data, weather and synchronization need a connection.</li>
+<li><strong>Location.</strong> Live position and navigation functions need the device&#x27;s location permission.</li>
+<li><strong>Data currency.</strong> Downloaded aeronautical data does not update on its own and may not reflect current information. The User must check that it is current before relying on it.</li>
+<li><strong>Fair use.</strong> To protect the service, the Company may limit the number of aeronautical data downloads and weather requests per User per day.</li>
+<li><strong>Changes.</strong> The Company may update, change or discontinue functions. It will give reasonable advance notice of changes that materially reduce the functions available to the User, unless they are required for security or legal reasons. The Company may require installing an update to keep using the Application and does not have to maintain previous versions.</li>
+</ul>
+<p>The Company does not guarantee that the Application will always be available or free from interruptions.</p>
+<h2>7. Price and early access</h2>
+<p>RhumbNav is currently offered in <strong>free early access</strong>. The Application does not currently sell subscriptions or in-app purchases, does not process payments, and no free trial is running.</p>
+<p>If paid plans are introduced, the Company will update the Subscription and Refund Policy and these Terms and will notify Users at least 15 days in advance. Payments will be processed by Google Play or the Apple App Store. Functions listed as always free in the Subscription and Refund Policy will remain free.</p>
+<h2>8. Acceptable use</h2>
+<p>The User agrees to use the Application lawfully and in accordance with these Terms, and not to:</p>
+<ul>
+<li>Attempt to gain unauthorized access to the Application, its servers or other Users&#x27; accounts.</li>
+<li>Use automated scripts, bots or scraping tools to access or extract data from the Application or its servers, or to get around request limits.</li>
+<li>Resell or redistribute the Application, or the aeronautical data obtained through it, as a product or service of their own.</li>
+<li>Use content or data obtained through the Application to train artificial intelligence models, except for the User&#x27;s own User Content.</li>
+<li>Provide false information during registration.</li>
+<li>Interfere with the integrity, security or performance of the Application.</li>
+<li>Decompile or reverse engineer the Application, except where the law or an open-source license allows it.</li>
+</ul>
+<p>The Company may suspend or close access in case of a serious breach of this section, as described in section 15.</p>
+<h2>9. Third-party data and services</h2>
+<p>The Application uses the following third-party data and services:</p>
+<ul>
+<li><strong>Natural Earth</strong> (public domain): data for the world base map produced by the Company.</li>
+<li><strong>MapLibre</strong> (open-source license): map rendering on the device.</li>
+<li><strong>openAIP</strong> (CC BY-NC 4.0): aeronautical data.</li>
+<li><strong>OurAirports</strong> (public domain): airport data.</li>
+<li><strong>CheckWX</strong>: weather data (METAR and TAF).</li>
+<li><strong>Google Firebase</strong>: Authentication, Cloud Firestore, Cloud Functions, App Check, Remote Config and, only with the User&#x27;s consent, Analytics and Crashlytics.</li>
+<li>The device&#x27;s geocoding service (Google on Android, Apple on iOS) to show the country of custom waypoints.</li>
+</ul>
+<p>Third-party data and services may contain errors or be interrupted. The Company is not responsible for errors or interruptions caused by third-party providers, without prejudice to section 12. Their use may be subject to their own terms; the Third-Party Notices list their attributions, licenses and links. How these services process personal data is described in the Privacy Policy.</p>
+<h2>10. Aviation disclaimer</h2>
+<p><strong>THE APPLICATION IS A SUPPORT TOOL ONLY. IT DOES NOT REPLACE CERTIFIED INSTRUMENTS, OFFICIAL AERONAUTICAL CHARTS AND PUBLICATIONS (AIP, NOTAM), OFFICIAL WEATHER BRIEFINGS OR AIR TRAFFIC CONTROL INSTRUCTIONS. THE BASE MAP IS NOT AN AERONAUTICAL CHART. INFORMATION MAY BE INCOMPLETE, INACCURATE OR OUTDATED. ALL FLIGHT DECISIONS ARE THE RESPONSIBILITY OF THE PILOT IN COMMAND, WHO MUST VERIFY THE INFORMATION WITH OFFICIAL SOURCES.</strong></p>
+<p>The full Aviation Disclaimer forms part of these Terms.</p>
+<h2>11. App stores</h2>
+<p>The Application is distributed through Google Play and the Apple App Store. These platforms are not responsible for the Application, its content, maintenance, support or claims related to it. The Company is solely responsible for the Application. Apple Inc. and its subsidiaries are third-party beneficiaries of these Terms for Users who download the Application from the App Store.</p>
+<h2>12. Warranties and limitation of liability</h2>
+<p>The Application is provided &quot;as is&quot; and &quot;as available&quot;. To the extent permitted by law, the Company gives no warranties other than those that cannot be excluded by law.</p>
+<p>To the extent permitted by law, the Company is not liable for indirect damages, flight incidents or operational decisions taken by the User, inaccurate third-party data, service interruptions or loss of data that the User has not backed up.</p>
+<p>To the extent permitted by law, the Company&#x27;s total liability is limited to the greater of the amount paid by the User for the Application in the twelve (12) months before the event giving rise to the claim, or the equivalent of 4 UF (<em>Unidades de Fomento</em>) on the date of the claim.</p>
+<p>These limitations do not apply to damage caused by the Company&#x27;s willful misconduct or gross negligence, and do not limit the non-waivable rights of the User under Chilean Law 19.496 on the Protection of Consumer Rights or the consumer protection law of the User&#x27;s country of residence.</p>
+<h2>13. Indemnification</h2>
+<p>To the extent permitted by law, the User will indemnify the Company for claims by third parties arising from the User&#x27;s breach of these Terms or of the law, or from the User&#x27;s misuse of the Application.</p>
+<h2>14. Force majeure</h2>
+<p>The Company is not liable for failures or delays caused by events beyond its reasonable control, such as natural disasters, widespread infrastructure failures or interruptions of third-party services. It will notify Users when reasonably possible and will restore the service as soon as the cause ends.</p>
+<h2>15. Suspension and termination</h2>
+<p>The User may stop using the Application and delete their account at any time.</p>
+<p>The Company may suspend or close an account in case of a serious breach of these Terms, a security risk or a legal obligation. Except where immediate action is needed for security or legal reasons, the Company will notify the User and give them the opportunity to explain or export their data. Where termination is not due to the User&#x27;s breach, the Company will give at least 7 days&#x27; notice where practicable.</p>
+<p>After termination, personal data is handled as described in the Privacy Policy.</p>
+<h2>16. Changes to the Terms</h2>
+<p>The Company may change these Terms. It will notify material changes in the Application and, where the User has an account, by email, at least 15 days before they take effect. If the User does not agree, they may stop using the Application and delete their account before that date. Continued use after the effective date means acceptance of the new Terms.</p>
+<p>Changes may take effect earlier when required by law, a court order, security reasons or app store policies, or when they are corrections that do not change the substance of the Terms.</p>
+<p>Previous versions are available on request at <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a>.</p>
+<h2>17. Electronic communications</h2>
+<p>The User agrees to receive notices from the Company in the Application and at the email address linked to their account. Notices sent by email are considered received 48 hours after sending, provided the address is valid.</p>
+<h2>18. General provisions</h2>
+<ul>
+<li><strong>No waiver.</strong> Failure by the Company to enforce a provision does not mean it waives it.</li>
+<li><strong>Severability.</strong> If a provision is found invalid, it will be applied to the extent permitted and the remaining provisions will stay in force.</li>
+<li><strong>Entire agreement.</strong> These Terms and the documents that form part of them are the entire agreement between the User and the Company about the Application.</li>
+</ul>
+<h2>19. Governing law and disputes</h2>
+<p>These Terms are governed by the laws of the Republic of Chile.</p>
+<p>Before starting legal proceedings, the parties will try to settle any dispute in good faith for at least 30 days, starting from a message to <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a>.</p>
+<p>Disputes will be heard by the ordinary courts of Santiago, Chile. Users who are consumers may also exercise their rights before the competent courts or authorities of their place of residence, including the Chilean National Consumer Service (SERNAC) and the local police courts (<em>Juzgados de Policía Local</em>) under Law 19.496. Nothing in these Terms limits mandatory consumer or data protection rights that apply to the User.</p>
+<h2>20. Contact</h2>
+<p>Rhumb Labs, RUT 78.415.842-K, Santiago, Chile. <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a></p></article></main>
+  <script>
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
 </body>
 </html>

@@ -1,64 +1,181 @@
-<!DOCTYPE html>
-<html lang="en" class="standalone-legal">
+<!doctype html>
+<html lang="en" data-language="en" class="standalone-legal">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Legal Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Third-Party Notices / Avisos de terceros — RhumbNav | Rhumb Labs</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; color: #333; }
-    h1, h2, h3 { color: #111; }
-    a { color: #11A8FD; }
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
   </style>
+  <script>
+    (function () {
+      var requested = new URLSearchParams(location.search).get('lang');
+      var language = requested === 'es' || requested === 'en' ? requested : null;
+      try {
+        if (language) localStorage.setItem('site-language-v2', language);
+        else language = localStorage.getItem('site-language-v2') === 'es' ? 'es' : 'en';
+      } catch (e) { language = language || 'en'; }
+      document.documentElement.dataset.language = language;
+      document.documentElement.lang = language;
+    })();
+  </script>
   <link rel="stylesheet" href="/styles/standalone-2000.css">
 </head>
 <body>
-  <p><h1>THIRD-PARTY NOTICES / OPEN SOURCE LICENSE</h1><br />
-Last Updated: 12/05/2026<br />
-Effective Date: Upon publication of the Application<br />
-RhumbNav (the "Application") uses certain third-party services, public datasets, APIs, and open-source software components. Their respective rights belong to their owners and licensors.<br />
-This document should be read in conjunction with the Terms and Conditions, the Privacy Policy, and the Aviation Disclaimer. For information on how third-party services process personal data, please refer to the Privacy Policy.<br />
-<h2>1. GeographicLib</h2><br />
-This Application may use GeographicLib by Charles Karney.<br />
-Licensed under the MIT License.<br />
-Copyright (c) 2008-2023, Charles Karney<br />
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and-or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:<br />
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.<br />
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.<br />
-<h2>2. OpenAIP</h2><br />
-This Application may use aeronautical data provided by OpenAIP: https://www.openaip.net<br />
-OpenAIP data is provided under the OpenAIP License. Use of OpenAIP data is subject to the following conditions:
-- Attribution is required in any public use or distribution of the data.
-- Commercial use of OpenAIP data may require a separate agreement with OpenAIP.
-- The Company does not guarantee the accuracy, completeness, or currency of OpenAIP data.
-- Users acknowledge that availability, scope, and permitted use of OpenAIP data may change at any time.<br />
-For full license terms and conditions, visit: https://www.openaip.net/terms<br />
-<h2>3. OurAirports</h2><br />
-This Application may use airport and aerodrome information sourced from OurAirports, a publicly available airport database.<br />
-Data accuracy, completeness, and availability are not guaranteed.<br />
-Official source: https://ourairports.com<br />
-<h2>4. Mapbox and OpenStreetMap</h2><br />
-This Application may use mapping, tiles, geolocation, and rendering services provided by Mapbox.<br />
-© Mapbox<br />
-Map data may include information from OpenStreetMap contributors and other providers.<br />
-© OpenStreetMap contributors<br />
-Use of such services is subject to their applicable terms and licenses.<br />
-<h2>5. Google Firebase Services</h2><br />
-This Application may use the following Google Firebase services:
-- Firebase / Firestore (data storage and synchronization)
-- Firebase Authentication (user authentication)
-- Firebase Analytics (usage analytics and product improvement)
-- Firebase Crashlytics (error reporting and technical diagnostics)
-- Firebase App Check (application integrity verification)
-- Firebase Remote Config (remote feature configuration)<br />
-Such services are operated by Google LLC and are subject to Google's Terms of Service and Privacy Policy available at https://policies.google.com/privacy.<br />
-<h2>6. Weather Data Providers</h2><br />
-This Application may use CheckWX or similar third-party providers for aviation weather data.<br />
-Weather information may be delayed, incomplete, or unavailable and must not replace official weather briefings.<br />
-For further information on the limitations of weather data, see the Aviation Disclaimer.<br />
-<h2>7. Additional Third-Party Components</h2><br />
-The Application may include additional software libraries, APIs, SDKs, or services subject to their respective licenses and notices.<br />
-This Application uses Google Play Billing and Apple App Store for payment processing. Such services are subject to Google's and Apple's respective terms and privacy policies.
-- Google: https://policies.google.com/privacy
-- Apple: https://www.apple.com/legal/privacy<br /></p>
+  <header><a href="/legal">Rhumb Labs · RhumbNav</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
+  <main><article lang="es"><h1>AVISOS DE TERCEROS Y LICENCIAS DE CÓDIGO ABIERTO</h1>
+<p>Última actualización: 23 de noviembre de 2026</p>
+<p>Fecha de entrada en vigor: 8 de diciembre de 2026</p>
+<p>RhumbNav (la &quot;Aplicación&quot;), operada por Rhumb Labs (la &quot;Empresa&quot;), utiliza conjuntos de datos, servicios y software de código abierto de terceros. Los derechos sobre ellos pertenecen a sus respectivos titulares y licenciantes. Este documento los identifica y reproduce los avisos que exigen sus licencias.</p>
+<p>Este documento debe leerse junto con los Términos de Uso, la Política de Privacidad y el Descargo de Responsabilidad Aeronáutica. La Política de Privacidad describe cómo los servicios de terceros tratan datos personales.</p>
+<p>Además, cada versión de la Aplicación muestra sus componentes de código abierto, con el texto completo de sus licencias, en Ajustes → Privacidad y aspectos legales → Licencias de código abierto. Esa lista está disponible sin conexión y sin iniciar sesión.</p>
+<h2>1. Mapa mundial: Natural Earth</h2>
+<p>La Empresa elabora el mapa base mundial de la Aplicación (tierra, océanos, costas, lagos, ríos principales, fronteras internacionales, relieve sombreado y nombres de países y ciudades) exclusivamente con datos de Natural Earth, versión 5.1.2.</p>
+<ul>
+<li>Fuente: <a href="https://www.naturalearthdata.com/">https://www.naturalearthdata.com/</a></li>
+<li>Licencia: dominio público. Natural Earth declara que no se requiere permiso y que no es necesario citar a sus autores. La Empresa la menciona voluntariamente: <em>Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.</em></li>
+<li>Términos de uso: <a href="https://www.naturalearthdata.com/about/terms-of-use/">https://www.naturalearthdata.com/about/terms-of-use/</a></li>
+<li>Modificaciones: la Empresa proyecta los datos en Web Mercator, los generaliza según el nivel de zoom, aplica colores y tipografía propios y los convierte en teselas raster (PMTiles) incluidas en la Aplicación.</li>
+</ul>
+<p>El mapa base se almacena y se dibuja en el dispositivo. Es una referencia mundial general a pequeña escala. No es una carta aeronáutica, no muestra elevaciones del terreno, obstáculos ni espacios aéreos, y puede contener errores o estar desactualizado.</p>
+<h2>2. Representación del mapa: MapLibre</h2>
+<p>La Aplicación dibuja el mapa con MapLibre, utilizado solo como biblioteca de representación local. La Aplicación no usa servicios de mapas alojados por MapLibre ni por terceros.</p>
+<p><strong>MapLibre Native</strong>: licencia BSD 2-Clause</p>
+<p>Copyright (c) 2021 MapLibre contributors
+Copyright (c) 2018-2021 MapTiler.com
+Copyright (c) 2014-2020 Mapbox</p>
+<p>El texto de la licencia se reproduce en inglés, idioma en que fue otorgada:</p>
+<p>Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:</p>
+<ol>
+<li>Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.</li>
+<li>Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.</li>
+</ol>
+<p>THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
+<p>Fuente: <a href="https://github.com/maplibre/maplibre-native">https://github.com/maplibre/maplibre-native</a></p>
+<p><strong>MapLibre for Flutter</strong> (paquetes <code>maplibre</code>, <code>maplibre_android</code>, <code>maplibre_ios</code> y <code>maplibre_platform_interface</code>): licencia BSD 3-Clause, Copyright 2024 Joscha Eckert (josxha). Fuente: <a href="https://github.com/maplibre/flutter-maplibre">https://github.com/maplibre/flutter-maplibre</a>. La lista de licencias de código abierto de la Aplicación reproduce su texto completo.</p>
+<h2>3. Datos aeronáuticos: openAIP</h2>
+<p>La Aplicación utiliza datos aeronáuticos de openAIP (<a href="https://www.openaip.net">https://www.openaip.net</a>): aeródromos, pistas, frecuencias de radio, radioayudas y espacios aéreos.</p>
+<ul>
+<li>Atribución: <strong>Datos aeronáuticos © colaboradores de openAIP (<a href="https://www.openaip.net">https://www.openaip.net</a>), bajo licencia CC BY-NC 4.0.</strong></li>
+<li>Licencia: Creative Commons Atribución-NoComercial 4.0 Internacional (CC BY-NC 4.0), <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">https://creativecommons.org/licenses/by-nc/4.0/deed.es</a></li>
+<li>openAIP declara que terceros pueden incluir datos de openAIP en aplicaciones de pago o comerciales siempre que no vendan exclusivamente esos datos. La Empresa se basa en esa declaración. Los datos de openAIP están siempre disponibles gratuitamente en la Aplicación, y ningún plan de pago vende, desbloquea ni cobra por los datos de openAIP o sus actualizaciones.</li>
+<li>Modificaciones: la Empresa descarga los datos de openAIP por país y los convierte al formato interno de la Aplicación. Normaliza identificadores, tipos, unidades y nombres, y combina el resultado con los datos de OurAirports eliminando duplicados. Cuando ambas fuentes describen el mismo elemento, la Aplicación puede mostrar campos de cualquiera de ellas.</li>
+<li>Avisos legales de openAIP, incluidas sus condiciones de garantía y responsabilidad: <a href="https://www.openaip.net/legal">https://www.openaip.net/legal</a></li>
+<li>Los datos de openAIP se entregan sin garantía. Pueden estar incompletos, ser inexactos o estar desactualizados, y deben contrastarse con fuentes oficiales (AIP, NOTAM, cartas).</li>
+</ul>
+<h2>4. Datos de aeródromos: OurAirports</h2>
+<p>La Aplicación incluye datos de aeródromos, pistas, frecuencias y radioayudas de OurAirports (<a href="https://ourairports.com/data/">https://ourairports.com/data/</a>).</p>
+<ul>
+<li>Licencia: OurAirports publica sus datos en el dominio público. Pueden usarse para cualquier fin, incluido el comercial.</li>
+<li>Sin garantía: OurAirports no garantiza que sus datos sean exactos, completos ni aptos para la navegación.</li>
+<li>Modificaciones: la Empresa convierte los datos a una base de datos local, los normaliza y los combina con los datos de openAIP según la sección 3.</li>
+</ul>
+<h2>5. Datos meteorológicos: CheckWX</h2>
+<p>Los servidores de la Empresa obtienen la meteorología aeronáutica (METAR y TAF) de la API de CheckWX (<a href="https://www.checkwxapi.com">https://www.checkwxapi.com</a>), operada por BluePony Technologies, Inc.</p>
+<ul>
+<li>Términos de CheckWX: <a href="https://www.checkwxapi.com/terms">https://www.checkwxapi.com/terms</a></li>
+<li>Política de privacidad de CheckWX: <a href="https://www.checkwxapi.com/privacy">https://www.checkwxapi.com/privacy</a></li>
+<li>Los datos de CheckWX se entregan &quot;tal cual&quot;. Pueden llegar con retraso, estar incompletos o no estar disponibles, y no reemplazan una exposición meteorológica oficial.</li>
+</ul>
+<h2>6. Google Firebase</h2>
+<p>La Aplicación utiliza los siguientes servicios de Google Firebase, operados por Google LLC: Firebase Authentication, Cloud Firestore, Cloud Functions for Firebase, Google Analytics for Firebase, Firebase Crashlytics, Firebase App Check y Firebase Remote Config.</p>
+<ul>
+<li>Términos de Firebase: <a href="https://firebase.google.com/terms/">https://firebase.google.com/terms/</a></li>
+<li>Privacidad y seguridad en Firebase: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></li>
+<li>Política de privacidad de Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+</ul>
+<h2>7. Tipografías</h2>
+<p>Las etiquetas del mapa base y partes de la interfaz usan <strong>Roboto</strong>, Copyright Google LLC, bajo la licencia Apache, versión 2.0 (<a href="https://www.apache.org/licenses/LICENSE-2.0">https://www.apache.org/licenses/LICENSE-2.0</a>).</p>
+<h2>8. Otros componentes de código abierto</h2>
+<p>La Aplicación está construida con Flutter (licencia BSD 3-Clause, Copyright 2014 The Flutter Authors) y otros paquetes de código abierto. Cada versión de la Aplicación los muestra, con el texto completo de sus licencias, en Ajustes → Privacidad y aspectos legales → Licencias de código abierto.</p>
+<h2>9. Tiendas de aplicaciones</h2>
+<p>La Aplicación se distribuye a través de Google Play y del App Store de Apple. Su uso está sujeto a los términos y políticas de privacidad de Google LLC (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) y de Apple Inc. (<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>).</p>
+<h2>10. Contacto</h2>
+<p>Consultas sobre estos avisos: <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a></p></article><article lang="en"><h1>THIRD-PARTY NOTICES AND OPEN-SOURCE LICENSES</h1>
+<p>Last updated: November 23, 2026</p>
+<p>Effective date: December 8, 2026</p>
+<p>RhumbNav (the &quot;Application&quot;), operated by Rhumb Labs (the &quot;Company&quot;), uses third-party data sets, services and open-source software. Their rights belong to their respective owners and licensors. This document identifies them and reproduces the notices their licenses require.</p>
+<p>Read this document together with the Terms of Use, the Privacy Policy and the Aviation Disclaimer. The Privacy Policy describes how third-party services process personal data.</p>
+<p>Each version of the Application also lists its bundled open-source components, with their full license texts, under Settings → Privacy &amp; Legal → Open-source licenses. That list is available offline and without signing in.</p>
+<h2>1. World map: Natural Earth</h2>
+<p>The Company produces the Application&#x27;s world base map (land, oceans, coastlines, lakes, major rivers, international boundaries, shaded relief, and country and city names) exclusively from Natural Earth data, version 5.1.2.</p>
+<ul>
+<li>Source: <a href="https://www.naturalearthdata.com/">https://www.naturalearthdata.com/</a></li>
+<li>License: public domain. Natural Earth states that no permission is needed and that crediting the authors is unnecessary. The Company credits it voluntarily: <em>Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com.</em></li>
+<li>Terms of use: <a href="https://www.naturalearthdata.com/about/terms-of-use/">https://www.naturalearthdata.com/about/terms-of-use/</a></li>
+<li>Modifications: the Company projects the data to Web Mercator, generalizes it by zoom level, applies its own colours and typography, and renders it into raster tiles (PMTiles) included in the Application.</li>
+</ul>
+<p>The base map is stored and drawn on the device. It is a small-scale, general-purpose world reference. It is not an aeronautical chart, does not show terrain elevations, obstacles or airspace, and may be inaccurate or outdated.</p>
+<h2>2. Map rendering: MapLibre</h2>
+<p>The Application draws the map with MapLibre, used only as a local rendering library. The Application does not use map services hosted by MapLibre or by anyone else.</p>
+<p><strong>MapLibre Native</strong>: BSD 2-Clause License</p>
+<p>Copyright (c) 2021 MapLibre contributors
+Copyright (c) 2018-2021 MapTiler.com
+Copyright (c) 2014-2020 Mapbox</p>
+<p>Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:</p>
+<ol>
+<li>Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.</li>
+<li>Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.</li>
+</ol>
+<p>THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot; AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
+<p>Source: <a href="https://github.com/maplibre/maplibre-native">https://github.com/maplibre/maplibre-native</a></p>
+<p><strong>MapLibre for Flutter</strong> (packages <code>maplibre</code>, <code>maplibre_android</code>, <code>maplibre_ios</code> and <code>maplibre_platform_interface</code>): BSD 3-Clause License, Copyright 2024 Joscha Eckert (josxha). Source: <a href="https://github.com/maplibre/flutter-maplibre">https://github.com/maplibre/flutter-maplibre</a>. The in-app list of open-source licenses reproduces its full text.</p>
+<h2>3. Aeronautical data: openAIP</h2>
+<p>The Application uses aeronautical data from openAIP (<a href="https://www.openaip.net">https://www.openaip.net</a>): airports, runways, radio frequencies, navigation aids and airspaces.</p>
+<ul>
+<li>Attribution: <strong>Aeronautical data © openAIP contributors (<a href="https://www.openaip.net">https://www.openaip.net</a>), licensed under CC BY-NC 4.0.</strong></li>
+<li>License: Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0), <a href="https://creativecommons.org/licenses/by-nc/4.0/">https://creativecommons.org/licenses/by-nc/4.0/</a></li>
+<li>openAIP states that third parties may ship openAIP data with paid or commercial applications as long as they do not exclusively sell openAIP data. The Company relies on that statement. openAIP data is always available in the Application free of charge, and no paid plan sells, unlocks or charges for openAIP data or its updates.</li>
+<li>Modifications: the Company downloads openAIP data by country and converts it to the Application&#x27;s internal format. It normalizes identifiers, types, units and names, and combines the result with OurAirports data, removing duplicates. Where both sources describe the same feature, the Application may show fields from either one.</li>
+<li>openAIP&#x27;s legal notices, including its warranty and liability terms: <a href="https://www.openaip.net/legal">https://www.openaip.net/legal</a></li>
+<li>openAIP data is provided without warranty. It may be incomplete, inaccurate or outdated and must be checked against official sources (AIP, NOTAM, charts).</li>
+</ul>
+<h2>4. Airport data: OurAirports</h2>
+<p>The Application includes airport, runway, frequency and navigation aid data from OurAirports (<a href="https://ourairports.com/data/">https://ourairports.com/data/</a>).</p>
+<ul>
+<li>License: OurAirports releases its data to the public domain. It may be used for any purpose, including commercial use.</li>
+<li>No warranty: OurAirports does not guarantee that its data is accurate, complete or fit for navigation.</li>
+<li>Modifications: the Company converts the data to a local database, normalizes it and combines it with openAIP data as described in section 3.</li>
+</ul>
+<h2>5. Weather data: CheckWX</h2>
+<p>The Company&#x27;s servers obtain aviation weather (METAR and TAF) from the CheckWX API (<a href="https://www.checkwxapi.com">https://www.checkwxapi.com</a>), operated by BluePony Technologies, Inc.</p>
+<ul>
+<li>CheckWX Terms: <a href="https://www.checkwxapi.com/terms">https://www.checkwxapi.com/terms</a></li>
+<li>CheckWX Privacy Policy: <a href="https://www.checkwxapi.com/privacy">https://www.checkwxapi.com/privacy</a></li>
+<li>CheckWX data is provided &quot;as is&quot;. It may be delayed, incomplete or unavailable, and it does not replace an official meteorological briefing.</li>
+</ul>
+<h2>6. Google Firebase</h2>
+<p>The Application uses the following Google Firebase services, operated by Google LLC: Firebase Authentication, Cloud Firestore, Cloud Functions for Firebase, Google Analytics for Firebase, Firebase Crashlytics, Firebase App Check and Firebase Remote Config.</p>
+<ul>
+<li>Firebase Terms: <a href="https://firebase.google.com/terms/">https://firebase.google.com/terms/</a></li>
+<li>Privacy and security in Firebase: <a href="https://firebase.google.com/support/privacy">https://firebase.google.com/support/privacy</a></li>
+<li>Google Privacy Policy: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+</ul>
+<h2>7. Fonts</h2>
+<p>The base map labels and parts of the interface use <strong>Roboto</strong>, Copyright Google LLC, licensed under the Apache License, Version 2.0 (<a href="https://www.apache.org/licenses/LICENSE-2.0">https://www.apache.org/licenses/LICENSE-2.0</a>).</p>
+<h2>8. Other open-source components</h2>
+<p>The Application is built with Flutter (BSD 3-Clause License, Copyright 2014 The Flutter Authors) and other open-source packages. Each version of the Application lists them, with their full license texts, under Settings → Privacy &amp; Legal → Open-source licenses.</p>
+<h2>9. App stores</h2>
+<p>The Application is distributed through Google Play and the Apple App Store. Their use is subject to the terms and privacy policies of Google LLC (<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>) and Apple Inc. (<a href="https://www.apple.com/legal/privacy/">https://www.apple.com/legal/privacy/</a>).</p>
+<h2>10. Contact</h2>
+<p>Questions about these notices: <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a></p></article></main>
+  <script>
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
 </body>
 </html>

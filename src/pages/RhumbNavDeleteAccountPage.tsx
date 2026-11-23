@@ -78,7 +78,7 @@ export default function RhumbNavDeleteAccountPage() {
                       </li>
                       <li className="flex items-start gap-3">
                         <span className="flex items-center justify-center w-5 h-5 border border-card-border bg-card-element text-text-primary font-mono text-xs shrink-0 mt-0.5">2</span>
-                        <span>Navigate to <strong>Settings</strong> &gt; <strong>Account &amp; Security</strong>.</span>
+                        <span>Navigate to <strong>Settings</strong> &gt; <strong>Account</strong>.</span>
                       </li>
                       <li className="flex items-start gap-3">
                         <span className="flex items-center justify-center w-5 h-5 border border-card-border bg-card-element text-text-primary font-mono text-xs shrink-0 mt-0.5">3</span>
@@ -151,11 +151,11 @@ export default function RhumbNavDeleteAccountPage() {
                   <ul className="space-y-2 text-sm text-text-secondary font-light pl-2">
                     <li className="flex items-start gap-2">
                       <span className="text-emerald-400 font-bold">•</span>
-                      <span><strong>Personal Profile &amp; Pilot Info:</strong> Name, email address, profile picture, pilot credentials, and login details.</span>
+                      <span><strong>Personal Profile &amp; Pilot Info:</strong> Name, email address, license and medical data you entered, and login details.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-emerald-400 font-bold">•</span>
-                      <span><strong>Flight &amp; Navigation Logs:</strong> Saved flight plans, waypoints, track logs, route history, and digital logbook entries.</span>
+                      <span><strong>Flight &amp; Navigation Logs:</strong> Saved flight plans, waypoints, checklists and digital logbook entries synced to the cloud.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-emerald-400 font-bold">•</span>
@@ -163,7 +163,7 @@ export default function RhumbNavDeleteAccountPage() {
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-emerald-400 font-bold">•</span>
-                      <span><strong>Technical Identifiers:</strong> Push notification tokens, device credentials, and active session tokens.</span>
+                      <span><strong>Usage Counters:</strong> Daily counters of aeronautical data downloads and weather requests.</span>
                     </li>
                   </ul>
                 </div>
@@ -175,16 +175,16 @@ export default function RhumbNavDeleteAccountPage() {
                     Data Retained &amp; Retention Periods
                   </h3>
                   <p className="text-sm text-text-secondary leading-relaxed font-light">
-                    In compliance with Google Play Developer policies, aviation safety regulations, and applicable law:
+                    Deletion from the app is immediate. Some data may be kept only as described below and in the Privacy Policy:
                   </p>
                   <ul className="space-y-2 text-sm text-text-secondary font-light pl-2">
                     <li className="flex items-start gap-2">
                       <span className="text-amber-400 font-bold">•</span>
-                      <span><strong>Subscription &amp; Payment Billing Receipts:</strong> In-app purchase and subscription transaction receipts are kept for up to 7 years to fulfill legal, tax, and accounting requirements.</span>
+                      <span><strong>Legal Obligations:</strong> Data needed to comply with the law or to establish or defend legal claims, for as long as required and no longer than 2 years. RhumbNav currently processes no payments, so no payment records exist.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-amber-400 font-bold">•</span>
-                      <span><strong>Anonymized Telemetry:</strong> Aggregated, non-personally identifiable diagnostic metrics may be retained for aviation safety and performance improvements.</span>
+                      <span><strong>Analytics &amp; Crash Reports:</strong> Only if you accepted them; kept up to 14 months (Analytics) and 90 days (Crashlytics), not linked to your name or email. Data stored only on your device is removed when you uninstall the app.</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="text-amber-400 font-bold">•</span>

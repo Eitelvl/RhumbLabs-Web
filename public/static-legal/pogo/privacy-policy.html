@@ -17,7 +17,16 @@
     [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
   </style>
   <script>
-    try { document.documentElement.dataset.language = localStorage.getItem('site-language-v2') === 'es' ? 'es' : 'en'; document.documentElement.lang = document.documentElement.dataset.language; } catch {}
+    (function () {
+      var requested = new URLSearchParams(location.search).get('lang');
+      var language = requested === 'es' || requested === 'en' ? requested : null;
+      try {
+        if (language) localStorage.setItem('site-language-v2', language);
+        else language = localStorage.getItem('site-language-v2') === 'es' ? 'es' : 'en';
+      } catch (e) { language = language || 'en'; }
+      document.documentElement.dataset.language = language;
+      document.documentElement.lang = language;
+    })();
   </script>
   <link rel="stylesheet" href="/styles/standalone-2000.css">
 </head>

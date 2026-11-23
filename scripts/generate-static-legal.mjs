@@ -7,19 +7,32 @@ import remarkGfm from 'remark-gfm';
 
 const root = process.cwd();
 
-for (const document of ['privacy-policy', 'terms-of-use']) {
+// Standalone, bilingual copies of the legal documents served from /static-legal/<product>/.
+const titles = {
+  'privacy-policy': 'Privacy Policy / Política de privacidad',
+  'terms-of-use': 'Terms of Use / Términos de uso',
+  'subscription-refund-policy': 'Subscription and Refund Policy / Política de suscripciones y reembolsos',
+  'aviation-disclaimer': 'Aviation Disclaimer / Descargo de responsabilidad aeronáutica',
+  'third-party-notices': 'Third-Party Notices / Avisos de terceros',
+};
+const products = [
+  { slug: 'pogo', name: 'Pogo', documents: ['privacy-policy', 'terms-of-use'] },
+  { slug: 'rhumbnav', name: 'RhumbNav', documents: Object.keys(titles) },
+];
+
+for (const { slug, name, documents } of products) for (const document of documents) {
   const sections = Object.fromEntries(['es', 'en'].map(language => {
-    const markdown = readFileSync(join(root, 'src/data/legal', `pogo-${document}-${language}.md`), 'utf8');
+    const markdown = readFileSync(join(root, 'src/data/legal', `${slug}-${document}-${language}.md`), 'utf8');
     return [language, renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, markdown))];
   }));
 
-  const title = document === 'privacy-policy' ? 'Privacy Policy / Política de privacidad' : 'Terms of Use / Términos de uso';
+  const title = titles[document];
   const html = `<!doctype html>
 <html lang="en" data-language="en" class="standalone-legal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${title} — Pogo | Rhumb Labs</title>
+  <title>${title} — ${name} | Rhumb Labs</title>
   <style>
     :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
     body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
@@ -33,12 +46,21 @@ for (const document of ['privacy-policy', 'terms-of-use']) {
     [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
   </style>
   <script>
-    try { document.documentElement.dataset.language = localStorage.getItem('site-language-v2') === 'es' ? 'es' : 'en'; document.documentElement.lang = document.documentElement.dataset.language; } catch {}
+    (function () {
+      var requested = new URLSearchParams(location.search).get('lang');
+      var language = requested === 'es' || requested === 'en' ? requested : null;
+      try {
+        if (language) localStorage.setItem('site-language-v2', language);
+        else language = localStorage.getItem('site-language-v2') === 'es' ? 'es' : 'en';
+      } catch (e) { language = language || 'en'; }
+      document.documentElement.dataset.language = language;
+      document.documentElement.lang = language;
+    })();
   </script>
   <link rel="stylesheet" href="/styles/standalone-2000.css">
 </head>
 <body>
-  <header><a href="/legal">Rhumb Labs · Pogo</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
+  <header><a href="/legal">Rhumb Labs · ${name}</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
   <main><article lang="es">${sections.es}</article><article lang="en">${sections.en}</article></main>
   <script>
     document.getElementById('language-toggle').addEventListener('click', function () {
@@ -52,5 +74,5 @@ for (const document of ['privacy-policy', 'terms-of-use']) {
 </body>
 </html>
 `;
-  writeFileSync(join(root, 'public', 'static-legal', 'pogo', `${document}.html`), html);
+  writeFileSync(join(root, 'public', 'static-legal', slug, `${document}.html`), html);
 }

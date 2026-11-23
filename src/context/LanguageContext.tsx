@@ -100,6 +100,13 @@ function TranslationLayer({ language }: { language: Language }) {
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(() => {
+    // Links from the apps pass ?lang=es|en so a document opens in the app's
+    // language; that choice is remembered like a manual switch.
+    const requested = new URLSearchParams(window.location.search).get('lang');
+    if (requested === 'es' || requested === 'en') {
+      try { localStorage.setItem(LANGUAGE_STORAGE_KEY, requested); } catch { /* Storage may be disabled. */ }
+      return requested;
+    }
     try {
       return localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'es' ? 'es' : 'en';
     } catch {

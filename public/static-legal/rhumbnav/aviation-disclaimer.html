@@ -1,53 +1,106 @@
-<!DOCTYPE html>
-<html lang="en" class="standalone-legal">
+<!doctype html>
+<html lang="en" data-language="en" class="standalone-legal">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Legal Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aviation Disclaimer / Descargo de responsabilidad aeronáutica — RhumbNav | Rhumb Labs</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; color: #333; }
-    h1, h2, h3 { color: #111; }
-    a { color: #11A8FD; }
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
   </style>
+  <script>
+    (function () {
+      var requested = new URLSearchParams(location.search).get('lang');
+      var language = requested === 'es' || requested === 'en' ? requested : null;
+      try {
+        if (language) localStorage.setItem('site-language-v2', language);
+        else language = localStorage.getItem('site-language-v2') === 'es' ? 'es' : 'en';
+      } catch (e) { language = language || 'en'; }
+      document.documentElement.dataset.language = language;
+      document.documentElement.lang = language;
+    })();
+  </script>
   <link rel="stylesheet" href="/styles/standalone-2000.css">
 </head>
 <body>
-  <p><h1>AVIATION DISCLAIMER</h1><br />
-Last Updated: 12/05/2026<br />
-Effective Date: Upon publication of the Application<br />
-This Aviation Disclaimer applies to the use of RhumbNav (the "Application") and forms part of the Terms and Conditions.<br />
-This Aviation Disclaimer should be read in conjunction with the Terms and Conditions and the Privacy Policy.<br />
-<h2>1. Informational and Support Tool Only</h2><br />
-The Application is provided solely as an informational, planning, organizational, and situational awareness tool.
-It is not certified avionics equipment, an approved Electronic Flight Bag unless separately authorized, or a primary means of navigation.<br />
-<h2>2. No Replacement of Official Sources</h2><br />
-The Application does not replace official aeronautical charts, official aeronautical information, AIP publications, NOTAMs, official meteorological briefings, pilot judgment, certified operational planning resources, air traffic control instructions, aircraft instruments, or legally required flight planning resources.<br />
-The user is responsible for consulting current NOTAMs and other official aeronautical publications prior to any flight operation.<br />
-<h2>3. No Guarantee of Accuracy</h2><br />
-Data displayed by the Application, including maps, airports, weather, calculations, routes, terrain, and operational information, may be incomplete, delayed, outdated, or inaccurate. Data availability may vary by region.<br />
-<h2>4. Weather Data</h2><br />
-Weather data provided through the Application, including data supplied by CheckWX or similar providers, is for reference only and does not constitute an official meteorological briefing.<br />
-Users must obtain official weather briefings from competent authorities before flight.<br />
-<h2>5. Pilot Responsibility</h2><br />
-The pilot in command remains solely responsible for:
-- Safe operation of the aircraft
-- Legal compliance
-- Pre-flight planning
-- Fuel decisions
-- Weather decisions
-- Route selection
-- Operational judgment<br />
-Reliance on the Application does not reduce the pilot's responsibilities.<br />
-The pilot is solely responsible for independently verifying all relevant information before and during flight operations.<br />
-<h2>6. No Safety-Critical Use</h2><br />
-The Application must not be used as the sole basis for navigation, terrain avoidance, collision avoidance, emergency response, or any safety-critical decision.<br />
-<h2>7. Licensed or Supervised Use</h2><br />
-Users conducting real-world flight operations <b>must be</b> appropriately licensed, authorized, trained, or operating under proper supervision as required by applicable law.<br />
-<h2>8. Device and Connectivity Risks</h2><br />
-Mobile devices may fail, overheat, lose battery, lose GPS signal, lose connectivity, or malfunction. Users must maintain appropriate backups and alternatives.<br />
-<h2>9. Limitation of Liability</h2><br />
-To the maximum extent permitted by law, the Company's liability arising from use of or reliance on the Application is limited as set forth in the Limitation of Liability section of the Terms and Conditions.<br />
-<h2>10. Local Law Compliance</h2><br />
-Users are solely responsible for complying with all applicable aviation laws, authority requirements, aircraft limitations, and operator procedures in their jurisdiction, including those issued by the DGAC (Chile), ANAC (Argentina), CAA (United Kingdom), FAA (United States), EASA (European Union), or any other competent authority.<br /></p>
+  <header><a href="/legal">Rhumb Labs · RhumbNav</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
+  <main><article lang="es"><h1>DESCARGO DE RESPONSABILIDAD AERONÁUTICA</h1>
+<p>Última actualización: 23 de noviembre de 2026</p>
+<p>Fecha de entrada en vigor: 8 de diciembre de 2026</p>
+<p>Este Descargo de Responsabilidad Aeronáutica se aplica al uso de RhumbNav (la &quot;Aplicación&quot;), operada por Rhumb Labs (la &quot;Empresa&quot;), y forma parte de los Términos de Uso. Debe leerse junto con los Términos de Uso, la Política de Privacidad y los Avisos de Terceros.</p>
+<h2>1. Herramienta exclusivamente informativa y de apoyo</h2>
+<p>La Aplicación es una herramienta informativa, de planificación, de organización y de conciencia situacional. No es aviónica certificada, no es un Electronic Flight Bag aprobado salvo autorización separada de la autoridad competente y no es un medio primario de navegación.</p>
+<h2>2. No reemplaza las fuentes oficiales</h2>
+<p>La Aplicación no reemplaza las cartas aeronáuticas oficiales, las Publicaciones de Información Aeronáutica (AIP), los NOTAM, las exposiciones meteorológicas oficiales, las instrucciones del control de tránsito aéreo, los instrumentos de la aeronave, el manual de vuelo, los recursos certificados de planificación ni el criterio del piloto.</p>
+<p>Antes de cada vuelo, el Usuario debe consultar el AIP vigente, los NOTAM, la meteorología oficial y las demás publicaciones oficiales aplicables a la operación.</p>
+<h2>3. El mapa no es una carta aeronáutica</h2>
+<p>La Empresa elabora el mapa base mundial con datos de Natural Earth a pequeña escala. Es una referencia geográfica general. No es una carta aeronáutica oficial y no muestra elevaciones del terreno, obstáculos, altitudes mínimas ni zonas restringidas. Las costas, fronteras, ríos, lagos y nombres de lugares están simplificados y pueden ser inexactos o estar desactualizados. Cuando el Usuario acerca la vista más allá del nivel de detalle del mapa, la imagen se amplía y pierde precisión.</p>
+<h2>4. Los datos aeronáuticos son información de referencia</h2>
+<p>Los aeródromos, pistas, frecuencias, radioayudas y espacios aéreos provienen de openAIP y OurAirports, fuentes mantenidas por sus comunidades. La Empresa los normaliza y combina. Estos datos pueden estar incompletos, retrasados, ser inexactos o estar desactualizados; la cobertura varía según el país, y los datos descargados no se actualizan solos. Siempre deben contrastarse con el AIP y los NOTAM oficiales.</p>
+<h2>5. Datos meteorológicos</h2>
+<p>Los datos meteorológicos (METAR y TAF) se obtienen de CheckWX. Son solo de referencia, pueden llegar con retraso, estar incompletos o no estar disponibles, y no constituyen una exposición meteorológica oficial. El Usuario debe obtener una exposición oficial de la autoridad competente antes del vuelo.</p>
+<h2>6. Posición, rutas y cálculos</h2>
+<p>La posición, la velocidad respecto al suelo, la derrota, las líneas Direct-To, los tramos del plan de vuelo, las distancias, los rumbos, los tiempos y el combustible se calculan en el dispositivo a partir de sus sensores de ubicación y de los datos ingresados por el Usuario. Dependen de la calidad de la señal GPS, de los sensores del dispositivo y de esos datos. Según la plataforma, la brújula del dispositivo puede entregar rumbo magnético o verdadero. Los resultados pueden ser erróneos, y la Aplicación no debe usarse para el franqueamiento de terreno u obstáculos, la prevención de colisiones ni la navegación por instrumentos.</p>
+<h2>7. Sin garantía de exactitud</h2>
+<p>Todos los datos que muestra la Aplicación, incluidos mapas, aeródromos, espacios aéreos, meteorología, cálculos, rutas e información operacional, pueden estar incompletos, retrasados, desactualizados o ser inexactos. La disponibilidad varía según la región.</p>
+<h2>8. Responsabilidad del piloto</h2>
+<p>El piloto al mando es el único responsable de la operación segura de la aeronave, del cumplimiento normativo, de la planificación previa al vuelo, de las decisiones sobre combustible, meteorología y ruta, y del criterio operacional. Usar la Aplicación no reduce estas responsabilidades. El piloto debe verificar por su cuenta toda la información relevante antes y durante el vuelo.</p>
+<h2>9. Uso no crítico para la seguridad</h2>
+<p>La Aplicación no debe usarse como única base para la navegación, la evasión del terreno, la prevención de colisiones, la respuesta a emergencias ni ninguna otra decisión crítica para la seguridad.</p>
+<h2>10. Uso con licencia o bajo supervisión</h2>
+<p>Los Usuarios que realicen operaciones de vuelo reales deben contar con las licencias, habilitaciones y autorizaciones exigidas por la ley, u operar bajo la supervisión de una persona calificada.</p>
+<h2>11. Riesgos del dispositivo y de la conectividad</h2>
+<p>Los dispositivos móviles pueden fallar, sobrecalentarse, quedarse sin batería, perder la señal GPS o la conectividad, o funcionar mal. El mapa y los datos locales funcionan sin conexión, pero la meteorología y las descargas de datos requieren internet. El Usuario debe mantener respaldos y alternativas adecuadas.</p>
+<h2>12. Limitación de responsabilidad</h2>
+<p>En la medida que lo permita la ley, la responsabilidad de la Empresa derivada del uso de la Aplicación o de la confianza depositada en ella se limita según los Términos de Uso. Lo anterior no limita los derechos irrenunciables que otorgue la ley aplicable.</p>
+<h2>13. Normativa local</h2>
+<p>El Usuario es el único responsable de cumplir las leyes aeronáuticas, los requisitos de la autoridad, las limitaciones de la aeronave y los procedimientos del operador que le sean aplicables, incluidos los de la DGAC (Chile), ANAC (Argentina), CAA (Reino Unido), FAA (Estados Unidos), EASA (Unión Europea) o cualquier otra autoridad competente.</p></article><article lang="en"><h1>AVIATION DISCLAIMER</h1>
+<p>Last updated: November 23, 2026</p>
+<p>Effective date: December 8, 2026</p>
+<p>This Aviation Disclaimer applies to the use of RhumbNav (the &quot;Application&quot;), operated by Rhumb Labs (the &quot;Company&quot;), and forms part of the Terms of Use. Read it together with the Terms of Use, the Privacy Policy and the Third-Party Notices.</p>
+<h2>1. Informational and support tool only</h2>
+<p>The Application is an informational, planning, organizational and situational awareness tool. It is not certified avionics, not an approved Electronic Flight Bag unless separately authorized by the competent authority, and not a primary means of navigation.</p>
+<h2>2. No replacement for official sources</h2>
+<p>The Application does not replace official aeronautical charts, Aeronautical Information Publications (AIP), NOTAMs, official meteorological briefings, air traffic control instructions, aircraft instruments, the aircraft flight manual, certified planning resources or the pilot&#x27;s judgment.</p>
+<p>Before every flight, the User must consult the current AIP, NOTAMs, official weather and the other official publications that apply to the operation.</p>
+<h2>3. The map is not an aeronautical chart</h2>
+<p>The world base map is produced by the Company from Natural Earth data at small scale. It is a general geographic reference. It is not an official aeronautical chart and does not show terrain elevations, obstacles, minimum altitudes or restricted areas. Coastlines, boundaries, rivers, lakes and place names are simplified and may be inaccurate or outdated. When the User zooms in beyond the map&#x27;s level of detail, the image is enlarged and loses precision.</p>
+<h2>4. Aeronautical data is reference information</h2>
+<p>Airports, runways, frequencies, navigation aids and airspaces come from openAIP and OurAirports, which are community-maintained sources. The Company normalizes and combines them. This data may be incomplete, delayed, inaccurate or outdated, coverage varies by country, and downloaded data does not update on its own. It must always be checked against the official AIP and NOTAMs.</p>
+<h2>5. Weather data</h2>
+<p>Weather data (METAR and TAF) is obtained from CheckWX. It is for reference only, may be delayed, incomplete or unavailable, and does not constitute an official meteorological briefing. The User must obtain an official briefing from the competent authority before flight.</p>
+<h2>6. Position, routes and calculations</h2>
+<p>Position, ground speed, track, Direct-To lines, flight plan legs, distances, bearings, times and fuel figures are calculated on the device from the device&#x27;s location sensors and from the data entered by the User. They depend on the quality of the GPS signal, of the device&#x27;s sensors and of that data. The device&#x27;s compass may report magnetic or true heading depending on the platform. Results may be wrong, and the Application must not be used for terrain or obstacle clearance, collision avoidance or instrument navigation.</p>
+<h2>7. No guarantee of accuracy</h2>
+<p>All data shown by the Application, including maps, airports, airspaces, weather, calculations, routes and operational information, may be incomplete, delayed, outdated or inaccurate. Availability varies by region.</p>
+<h2>8. Pilot responsibility</h2>
+<p>The pilot in command remains solely responsible for the safe operation of the aircraft, legal compliance, pre-flight planning, fuel, weather and route decisions, and operational judgment. Using the Application does not reduce these responsibilities. The pilot must independently verify all relevant information before and during flight.</p>
+<h2>9. No safety-critical use</h2>
+<p>The Application must not be used as the sole basis for navigation, terrain avoidance, collision avoidance, emergency response or any other safety-critical decision.</p>
+<h2>10. Licensed or supervised use</h2>
+<p>Users who carry out real flight operations must hold the licenses, ratings and authorizations required by law, or operate under the supervision of a qualified person.</p>
+<h2>11. Device and connectivity risks</h2>
+<p>Mobile devices may fail, overheat, run out of battery, lose GPS signal or connectivity, or malfunction. The map and local data work without connection, but weather and data downloads need the internet. The User must keep adequate backups and alternatives.</p>
+<h2>12. Limitation of liability</h2>
+<p>To the extent permitted by law, the Company&#x27;s liability arising from the use of or reliance on the Application is limited as set out in the Terms of Use. This does not limit non-waivable rights under applicable law.</p>
+<h2>13. Local law</h2>
+<p>The User is solely responsible for complying with the aviation laws, authority requirements, aircraft limitations and operator procedures that apply to them, including those of the DGAC (Chile), ANAC (Argentina), CAA (United Kingdom), FAA (United States), EASA (European Union) or any other competent authority.</p></article></main>
+  <script>
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
 </body>
 </html>
