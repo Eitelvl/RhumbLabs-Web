@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useLocation, Link } from 'react-router-dom';
+import { useLocation, useSearchParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import TopBar from '../components/TopBar';
 import Footer from '../components/Footer';
@@ -12,6 +12,7 @@ const docs = import.meta.glob('/src/data/legal/*.md', { query: '?raw', import: '
 
 export default function LegalDocPage() {
   const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const pathParts = location.pathname.split('/').filter(Boolean);
   
   // Format the title and strip any .html suffix
@@ -57,7 +58,21 @@ export default function LegalDocPage() {
   // Candidate 3: Fuzzy matching across doc keys
   const cleanTitle = rawTitle.replace(/^(pogo-|rhumbnav-|company-)/i, '');
   
-  let content: string | null = null;
+  // Language: ?lang=es|en, otherwise the browser language. Documents with a
+  // Spanish version live next to the English one as `<name>.es.md`.
+  const langParam = searchParams.get('lang');
+  const browserEs =
+    typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('es');
+  const lang: 'es' | 'en' = langParam === 'es' || (langParam !== 'en' && browserEs) ? 'es' : 'en';
+  const esKey = `/src/data/legal/${filenamePrefix}${cleanTitle}.es.md`;
+  const hasSpanish = Boolean(docs[esKey]);
+  const setLang = (next: 'es' | 'en') => {
+    const params = new URLSearchParams(searchParams);
+    params.set('lang', next);
+    setSearchParams(params, { replace: true });
+  };
+
+  let content: string | null = lang === 'es' && hasSpanish ? (docs[esKey] as string) : null;
   const pathCandidates = [
     `/src/data/legal/${filenamePrefix}${cleanTitle}.md`,
     `/src/data/legal/${rawTitle}.md`,
@@ -65,6 +80,7 @@ export default function LegalDocPage() {
   ];
 
   for (const candidate of pathCandidates) {
+    if (content) break;
     if (docs[candidate]) {
       content = docs[candidate] as string;
       break;
@@ -76,6 +92,7 @@ export default function LegalDocPage() {
     const entries = Object.entries(docs);
     for (const [key, value] of entries) {
       const lowerKey = key.toLowerCase();
+      if (lowerKey.endsWith('.es.md')) continue;
       const lowerClean = cleanTitle.toLowerCase();
       if (
         (isPogo && lowerKey.includes('pogo') && lowerKey.includes(lowerClean)) ||
@@ -103,6 +120,27 @@ export default function LegalDocPage() {
           Back to Legal Center
         </Link>
         
+        {hasSpanish && (
+          <div className="flex justify-end gap-1 mb-6 text-xs font-semibold" role="group" aria-label="Language / Idioma">
+            {(['es', 'en'] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => setLang(code)}
+                aria-pressed={lang === code}
+                lang={code}
+                className={`px-3 py-1.5 rounded-lg border transition-colors ${
+                  lang === code
+                    ? 'border-[#11A8FD] text-text-primary'
+                    : 'border-card-border text-text-secondary hover:text-text-primary'
+                }`}
+              >
+                {code === 'es' ? 'Español' : 'English'}
+              </button>
+            ))}
+          </div>
+        )}
+
         <header className="mb-12">
           <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-text-secondary mb-4">
             <Link to="/legal" className="hover:text-text-primary transition-colors"></Link>
@@ -121,7 +159,7 @@ export default function LegalDocPage() {
           </div>
         ) : content ? (
           <>
-            <div className="markdown-body prose dark:prose-invert prose-slate max-w-none 
+            <div lang={hasSpanish ? lang : 'en'} className="markdown-body prose dark:prose-invert prose-slate max-w-none 
                             prose-headings:text-text-primary prose-p:text-text-secondary prose-li:text-text-secondary
                             prose-a:text-[#11A8FD] hover:prose-a:text-[#11A8FD]/80
                             prose-strong:text-text-primary prose-strong:font-medium">
