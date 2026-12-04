@@ -2,7 +2,7 @@ import { Clock, Download } from 'lucide-react';
 import { ActionLink, SiteCallout } from '../components/MarketingElements';
 import { ProductPage } from '../components/ProductPresentation';
 import { useLanguage } from '../context/LanguageContext';
-import { aris, arisDisplayName } from '../data/products';
+import { aris } from '../data/products';
 
 const downloadUrl = (() => {
   try {
@@ -51,7 +51,7 @@ function PlatformActions() {
 export default function ArisPage() {
   return (
     <ProductPage product={aris} heroActions={<PlatformActions />}>
-      <SiteCallout id="download" title={`Get ${arisDisplayName} for Mac`}
+      <SiteCallout id="download" title="Get Aris for Mac"
         description="Version 0.1.0 · Mac with Apple silicon (M1 or later) · macOS 13 or later. macOS 14.2 or later is recommended to capture system audio without the screen-sharing indicator. Allow about 6 GB of free space for models. Minimum RAM: to be confirmed.">
         {downloadUrl ? <AppleDownload primary /> : (
           <ActionLink to="mailto:support@rhumblabs.com?subject=Aris%20for%20Mac" variant="primary" icon={Clock}>

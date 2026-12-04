@@ -154,7 +154,7 @@ export const aris: Product = {
   tagline: arisTagline,
   overview: 'Aris turns conversations into transcripts and meeting minutes. Audio and notes stay on your Mac.',
   highlights: ['One-click recording', 'Live transcription', 'Meeting minutes in Word', 'On-device processing'],
-  action: `Explore ${arisDisplayName}`,
+  action: 'Explore Aris',
   headline: arisTagline,
   description: 'Aris lives in your Mac’s menu bar. It records your microphone and system audio from any meeting app, including Zoom, Google Meet, Teams, Discord, and browser calls. It only records when you start it and never joins the call.',
   preview: [arisScreenshots[2]],
