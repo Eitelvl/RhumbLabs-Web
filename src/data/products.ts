@@ -6,7 +6,6 @@ type Feature = { icon: LucideIcon; title: string; description: string };
 
 export type Product = {
   name: string;
-  displayName?: string;
   route: '/rhumbnav' | '/pogo' | '/aris';
   device?: 'window';
   terms?: boolean;
@@ -139,12 +138,10 @@ const arisScreenshots: ScreenshotGallery = [
   { light: '/images/aris/screenshots/07-meeting-alert-light.webp', dark: '/images/aris/screenshots/07-meeting-alert-dark.webp', alt: 'Meeting detected alert' },
 ];
 
-export const arisDisplayName = 'Aris (beta)';
 const arisTagline = 'You talk. I take notes.';
 
 export const aris: Product = {
   name: 'Aris',
-  displayName: arisDisplayName,
   route: '/aris',
   device: 'window',
   terms: true,
