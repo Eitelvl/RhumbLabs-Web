@@ -147,7 +147,7 @@ export const aris: Product = {
   terms: true,
   category: 'Meetings',
   icon: '/images/aris-app-icon.png',
-  summary: 'Record, transcribe, and write meeting minutes on your Mac.',
+  summary: 'Record, transcribe, and write meeting minutes.',
   tagline: arisTagline,
   overview: 'Aris turns conversations into transcripts and meeting minutes. Audio and notes stay on your Mac.',
   highlights: ['One-click recording', 'Live transcription', 'Meeting minutes in Word', 'On-device processing'],
