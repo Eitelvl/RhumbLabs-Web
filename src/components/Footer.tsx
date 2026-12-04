@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { SafeImage } from './SafeImage';
+import { arisDisplayName } from '../data/products';
 
 export default function Footer() {
   const location = useLocation();
@@ -46,7 +47,7 @@ export default function Footer() {
               <ul className="space-y-3">
                 <li><Link to="/rhumbnav" className="text-text-secondary hover:text-text-primary transition-colors text-[13px]">RhumbNav</Link></li>
                 <li><Link to="/pogo" className="text-text-secondary hover:text-text-primary transition-colors text-[13px]">Pogo</Link></li>
-                <li><Link to="/aris" className="text-text-secondary hover:text-text-primary transition-colors text-[13px]">Aris</Link></li>
+                <li><Link to="/aris" className="text-text-secondary hover:text-text-primary transition-colors text-[13px]">{arisDisplayName}</Link></li>
               </ul>
             </div>
             <div className="col-span-1 sm:col-span-2 lg:col-span-1">

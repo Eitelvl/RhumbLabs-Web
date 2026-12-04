@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 import { ActionLink, PageIntro, SiteCallout } from '../components/MarketingElements';
 import { SafeImage } from '../components/SafeImage';
 
-import { aris } from '../data/products';
+import { aris, arisDisplayName } from '../data/products';
 
 const groups = [
   {
@@ -33,7 +33,7 @@ const groups = [
     ],
   },
   {
-    name: aris.name, icon: aris.icon, insetIcon: false,
+    name: arisDisplayName, icon: aris.icon, insetIcon: false,
     documents: [
       ['Privacy Policy', '/legal/aris/privacy-policy'],
       ['Terms of Use', '/legal/aris/terms-of-use'],

@@ -6,6 +6,7 @@ type Feature = { icon: LucideIcon; title: string; description: string };
 
 export type Product = {
   name: string;
+  displayName?: string;
   route: '/rhumbnav' | '/pogo' | '/aris';
   device?: 'window';
   terms?: boolean;
@@ -138,10 +139,12 @@ const arisScreenshots: ScreenshotGallery = [
   { light: '/images/aris/screenshots/07-meeting-alert-light.webp', dark: '/images/aris/screenshots/07-meeting-alert-dark.webp', alt: 'Meeting detected alert' },
 ];
 
+export const arisDisplayName = 'Aris (beta)';
 const arisTagline = 'You talk. I take notes.';
 
 export const aris: Product = {
   name: 'Aris',
+  displayName: arisDisplayName,
   route: '/aris',
   device: 'window',
   terms: true,
@@ -151,7 +154,7 @@ export const aris: Product = {
   tagline: arisTagline,
   overview: 'Aris turns conversations into transcripts and meeting minutes. Audio and notes stay on your Mac.',
   highlights: ['One-click recording', 'Live transcription', 'Meeting minutes in Word', 'On-device processing'],
-  action: 'Explore Aris',
+  action: `Explore ${arisDisplayName}`,
   headline: arisTagline,
   description: 'Aris lives in your Mac’s menu bar. It records your microphone and system audio from any meeting app, including Zoom, Google Meet, Teams, Discord, and browser calls. It only records when you start it and never joins the call.',
   preview: [arisScreenshots[2]],

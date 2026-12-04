@@ -17,7 +17,7 @@ function ProductName({ product, heading: Heading }: { product: Product; heading:
       <SafeImage src={product.icon} alt="" width={48} height={48} />
       <div>
         <span className="marketing-label">{product.category}</span>
-        <Heading>{product.name}</Heading>
+        <Heading>{product.displayName ?? product.name}</Heading>
       </div>
     </div>
   );

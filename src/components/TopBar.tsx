@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SafeImage } from './SafeImage';
 import { useLanguage } from '../context/LanguageContext';
+import { arisDisplayName } from '../data/products';
 
 const navigationSections: Record<string, string> = {
   '/': 'home',
@@ -92,7 +93,7 @@ export default function TopBar() {
               <div className="site-product-options bg-bg-secondary border border-border-subtle rounded-2xl p-2 w-48 shadow-2xl flex flex-col gap-1">
                 <Link to="/rhumbnav" className="px-4 py-2 rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-card-element transition-colors">RhumbNav</Link>
                 <Link to="/pogo" className="px-4 py-2 rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-card-element transition-colors">Pogo</Link>
-                <Link to="/aris" className="px-4 py-2 rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-card-element transition-colors">Aris</Link>
+                <Link to="/aris" className="px-4 py-2 rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-card-element transition-colors">{arisDisplayName}</Link>
               </div>
             </div>
           </div>
@@ -149,7 +150,7 @@ export default function TopBar() {
                 <div className="flex flex-col gap-2 pl-4 border-l-2 border-border-subtle ml-2">
                   <Link to="/rhumbnav" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-text-secondary hover:text-text-primary">RhumbNav</Link>
                   <Link to="/pogo" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-text-secondary hover:text-text-primary">Pogo</Link>
-                  <Link to="/aris" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-text-secondary hover:text-text-primary">Aris</Link>
+                  <Link to="/aris" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-text-secondary hover:text-text-primary">{arisDisplayName}</Link>
                 </div>
               </div>
               <Link to="/about" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-medium text-text-secondary hover:text-text-primary">About</Link>
