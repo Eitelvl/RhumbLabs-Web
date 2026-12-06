@@ -38,7 +38,7 @@ function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, docume
     const components = document === 'delete-account' ? {
       a: ({ node: _node, ...props }) => React.createElement('a', {
         ...props,
-        className: props.href?.startsWith('mailto:') ? 'deletion-request-link' : undefined,
+        className: /^mailto:[^?]+\?subject=/.test(props.href ?? '') ? 'deletion-request-link' : undefined,
       }),
     } : undefined;
     return [language, renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm], components }, markdown))];
@@ -72,7 +72,8 @@ function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, docume
   <header><a href="/legal">Rhumb Labs · ${name}</a><button id="language-toggle" type="button" aria-label="${defaultLanguage === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'}">EN / ES</button></header>
   <main><article lang="es">${sections.es}</article><article lang="en">${sections.en}</article></main>
   <script>
-    document.getElementById('language-toggle').addEventListener('click', function () {
+${defaultLanguage === 'es' ? `    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+` : ''}    document.getElementById('language-toggle').addEventListener('click', function () {
       var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
       document.documentElement.dataset.language = next;
       document.documentElement.lang = next;

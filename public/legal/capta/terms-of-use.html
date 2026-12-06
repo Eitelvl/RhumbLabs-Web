@@ -113,6 +113,7 @@
 <h2>11. Governing law</h2>
 <p>These Terms are governed by the laws of the Republic of Chile. Any dispute will be submitted to the competent courts of Chile, without prejudice to the User&#x27;s consumer rights.</p></article></main>
   <script>
+    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
     document.getElementById('language-toggle').addEventListener('click', function () {
       var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
       document.documentElement.dataset.language = next;

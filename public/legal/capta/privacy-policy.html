@@ -119,6 +119,7 @@
 <h2>10. Changes</h2>
 <p>If this Policy changes significantly, the App will ask for acceptance again.</p></article></main>
   <script>
+    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
     document.getElementById('language-toggle').addEventListener('click', function () {
       var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
       document.documentElement.dataset.language = next;
