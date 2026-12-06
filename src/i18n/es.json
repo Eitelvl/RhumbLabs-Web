@@ -1505,7 +1505,16 @@
   "Find help and read the app’s privacy policy and terms of use.": "Encuentra ayuda y consulta la política de privacidad y los términos de uso de la app.",
   "Terms": "Términos",
   "Account deletion": "Eliminación de cuenta",
-  "Choose your app to see how to request account and data deletion.": "Elige tu app para saber cómo solicitar la eliminación de tu cuenta y tus datos.",
+  "See how to delete your account in the app or request deletion by email.": "Consulta cómo eliminar tu cuenta desde la app o solicitar la eliminación por correo.",
+  "Delete your RhumbNav, Pogo or Capta account in the app, or request deletion by email.": "Elimina tu cuenta de RhumbNav, Pogo o Capta desde la app o solicita la eliminación por correo.",
+  "Delete in the app": "Eliminar desde la app",
+  "Open Settings → Account & Security → Delete Account, then confirm.": "Abre Configuración → Cuenta y seguridad → Eliminar cuenta y confirma.",
+  "Open Settings → Your Capta account → Delete my account, then verify your identity. If your version does not offer direct deletion, request it by email.": "Abre Configuración → Tu cuenta Capta → Eliminar mi cuenta y verifica tu identidad. Si tu versión no ofrece el borrado directo, solicítalo por correo.",
+  "Request deletion by email": "Solicitar eliminación por correo",
+  "If you can’t access the app, email support@rhumblabs.com with the app name and the email address associated with your account.": "Si no puedes acceder a la app, escribe a support@rhumblabs.com e indica el nombre de la app y el correo asociado a tu cuenta.",
+  "Support will confirm when your account has been deleted.": "Soporte te confirmará cuando se haya eliminado tu cuenta.",
+  "Open deletion request email": "Redactar solicitud de eliminación",
+  "What each app deletes and keeps": "Datos que elimina y conserva cada app",
   "Request deletion of your Capta account and associated data.": "Solicita la eliminación de tu cuenta de Capta y sus datos asociados.",
   "Capta deletion instructions": "Cómo eliminar tu cuenta de Capta"
 }

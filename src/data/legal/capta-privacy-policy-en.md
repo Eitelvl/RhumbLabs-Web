@@ -1,67 +1,57 @@
 # Capta privacy policy
 
-Last updated: 12/06/2026
+Last updated: 6 December 2026
 
-This Policy describes how Rhumb Labs ("the Company"), processes the personal data of people who use Capta ("the App"). The Company is the data controller and can be contacted at [support@rhumblabs.com](mailto:support@rhumblabs.com).
+Rhumb Labs SpA, Chilean tax ID (RUT) 78.415.842-K, domiciled in Santiago, Metropolitan Region, Chile, is the controller of the personal data it manages when operating Capta (the “App”). You can contact the controller at [support@rhumblabs.com](mailto:support@rhumblabs.com).
 
-This Policy is governed by Chilean Law No. 19,628 on the protection of private life and Law No. 19,496 on consumer protection. Law No. 21,719 on the protection and processing of personal data takes effect on October 15, 2027.
+Processing is governed by Chilean [Law No. 19,628 on the protection of private life](https://www.bcn.cl/leychile/navegar?idNorma=141599). The amendments introduced by Law No. 21,719 take effect on 15 October 2027 under [Law No. 21,855](https://www.diariooficial.interior.gob.cl/publicaciones/2026/11/23/44606/01/2907953.pdf). Law No. 19,496 applies to consumer relationships within its scope.
 
-## 1. Data we process
+## 1. Data we process and where it comes from
 
-- Account data: email and, if the User signs in with Google or Apple, the name that provider shares. With Sign in with Apple the email may be a relay address.
-- Broker profile: name, phone and agency or office, if the User enters them.
-- Listings: the property data the User records (address, commune, surfaces, features, price, notes and comparables) and, if recorded, the owner's name and phone.
-- Location: the device coordinates, read only when the User taps a listing's location button and has granted permission. They are stored as part of that listing. If the User requests an address, the device’s geocoding service may process those coordinates.
-- Legal acceptances: the accepted version of these documents and the date.
-- Device preferences: theme and language.
+- **Account.** Email address, account ID and authentication data. If you choose Google or Apple, we receive the information needed to identify the account from that provider, such as your name if available. Apple may use a relay email address.
+- **Broker profile.** Your name, and your phone number and brokerage or office if you choose to fill in those fields. Completing this profile is optional.
+- **Listings.** Information you enter about properties, such as address, municipality, size, features, price, notes and comparables. This also includes the owner's name and phone number if you add them.
+- **Location.** If you request location and grant permission, the App reads the device coordinates and may save them with the listing. If you request an address from the coordinates, the device's geocoding service may process them. You can enter the address manually.
+- **Acceptance and preferences.** We record the version of the legal documents and the date of acceptance. App preferences, such as theme and language, are stored on your device.
+- **Support and rights requests.** We process your email address, your request and the information you provide to verify it, respond and record the outcome.
 
-The App does not use the device camera, microphone or contacts, and shows no ads.
+The App does not use the camera, microphone or device contacts. It does not display ads or sell personal data.
 
-## 2. Why we use it
+## 2. Why and on what basis we process data
 
-- To create and manage the account and allow access.
-- To store the User’s listings associated with their account on the device.
-- To prepare the sheets, texts and estimates the User requests.
-- To answer support requests and meet legal obligations.
+We use account and profile data to authenticate you, manage your account and provide the features you request. The App uses listing data to prepare sheets, text and estimates on your device. We use contact and support information to answer questions and respond to rights requests. We retain the information necessary to meet applicable legal obligations.
 
-We do not sell personal data or use it to profile third parties.
+Under Law No. 19,628 as currently in force, we process data with the person's express, recorded authorization when required, or where the law authorizes the processing. Once the amendments under Law No. 21,719 take effect, the applicable grounds will depend on the purpose: performance of the contract to provide the service, consent for optional features such as location, and compliance with applicable legal obligations.
 
-## 3. Third-party data recorded by the User
+You can withdraw consent in writing at the contact email and revoke location permission in your device settings. Withdrawal does not affect prior processing and only limits the features that require that consent or permission.
 
-When the User records data about an owner or another person, the User acts as the controller of that data and declares they have that person's authorization. The App stores this data on the User’s device to provide the service.
+## 3. Third-party data entered by users
 
-## 4. Where it is stored
+If you record data about owners, tenants or other people, you are responsible for obtaining authorization where required or having another lawful basis and for responding to requests about that data. Capta stores listings on your device. Rhumb Labs SpA does not receive their contents during ordinary App use. For inquiries about a listing, contact the broker who recorded it.
 
-- On the device, in a local database, to work offline.
-- The account is managed with Firebase Authentication. Profile information and the acceptance record are stored in Cloud Firestore in Santiago, Chile (southamerica-west1 region). Google provides these infrastructure services.
+## 4. Storage, recipients and international processing
 
-Access to each account's data is restricted to its owner by security rules.
+- **On your device.** Listings are stored locally and can be accessed offline. Local copies of the profile and the record of acceptance may also be stored.
+- **Google.** Firebase Authentication manages accounts and processes authentication data in the United States. The profile, record of acceptance and account data held in Cloud Firestore are stored in Santiago, Chile. The function that removes those cloud records after account deletion runs in São Paulo, Brazil, and uses the account ID to perform the deletion. [Firebase privacy and service location information](https://firebase.google.com/support/privacy).
+- **Google or Apple.** If you choose one of these sign-in providers, it takes part in authentication under its own privacy policy.
+- **Other recipients.** Geocoding may send coordinates to the device's location service. If you share a listing sheet, it goes to the recipients you choose. We may disclose data to authorities when legally required.
 
-## 5. Who it is shared with
+## 5. Retention and deletion
 
-- Google, as infrastructure provider and, if the User chooses, sign-in provider.
-- Apple, if the User uses Sign in with Apple.
-- The people the User chooses to send a sheet or text to from the App.
-- Authorities, when required by law.
+We retain account data, the profile and the record of acceptance while the account is active. You can request deletion through the [Capta account deletion page](/capta/delete-account). In versions that support direct deletion, go to **Settings → Your Capta account → Delete my account**.
 
-## 6. Retention
+Deleting from the App also removes that account's listings and preferences from that phone. You can delete listings individually. An email request does not remove listings that remain on your devices. Exports, shared sheets and copies managed by the device's operating system are managed separately.
 
-The User can request account deletion by writing to [support@rhumblabs.com](mailto:support@rhumblabs.com) or at [account deletion page](/capta/delete-account). In versions that support direct deletion, go to Settings → Your Capta account → Delete my account. Deletion covers the account and its associated cloud data. If started from the App, it also clears that account’s listings and preferences on that phone. The User can delete listings individually from the App. Uninstalling the App removes its local data. Shared exports and device-managed backups are managed separately.
+We keep a record of your request for as long as necessary to handle it, document our response and comply with applicable legal obligations.
 
-We may retain a record of the deletion request for as long as needed to process it, document completion, and meet applicable legal obligations.
+## 6. Rights and requests
 
-## 7. User rights
+Under Law No. 19,628 as currently in force, you can request access to your data and information about its source, use and recipients. You can also request correction, deletion or blocking and object to the use of your data for advertising where applicable. Once the amendments under Law No. 21,719 take effect, the rights of access, rectification, erasure, objection, portability and blocking apply in the circumstances set out by that law.
 
-The User can access, correct, delete and object to the processing of their data. To exercise these rights, write to [support@rhumblabs.com](mailto:support@rhumblabs.com).
+To exercise your rights, email [support@rhumblabs.com](mailto:support@rhumblabs.com), explain which right you wish to exercise and include your account email if applicable. You may act through a representative. We only ask for information needed to verify your identity or authority to act. We respond within the statutory deadlines. You can apply to the competent court under Article 16 of Law No. 19,628 as currently in force and, once the amendments take effect, complain to the Chilean Personal Data Protection Agency where applicable.
 
-## 8. Security
+## 7. Security, minors and changes
 
-We use encrypted connections, Firebase authentication and per-account access rules. No system is completely secure; the User should protect access to their device and account.
+We use encrypted connections, Firebase authentication and account-level access controls. If a security incident affects personal data, we will provide any notices required under applicable law.
 
-## 9. Minors
-
-The App is intended for professionals over 18 and does not knowingly process minors' data.
-
-## 10. Changes
-
-If this Policy changes significantly, the App will ask for acceptance again.
+Capta is intended for people aged 18 and over. We will post updates here and seek acceptance again where required.

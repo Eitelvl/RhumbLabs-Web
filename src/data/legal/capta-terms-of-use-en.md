@@ -1,10 +1,10 @@
 # Capta terms and conditions of use
 
-Last updated: 12/06/2026
+Last updated: 6 December 2026
 
-These Terms govern the use of Capta ("the App"), developed by Rhumb Labs ("the Company"), based in Chile. Contact: [support@rhumblabs.com](mailto:support@rhumblabs.com).
+These Terms govern the use of Capta ("the App"), operated by Rhumb Labs SpA ("the Company"), Chilean tax ID (RUT) 78.415.842-K, domiciled in Santiago, Metropolitan Region, Chile. Contact: [support@rhumblabs.com](mailto:support@rhumblabs.com).
 
-By creating an account or using the App, the User accepts these Terms and the Privacy Policy, which is part of them.
+You can read, save or print these Terms before accepting them. You must expressly accept these Terms to activate an account. The [Privacy Policy](/legal/capta/privacy-policy) explains how personal data is processed.
 
 ## 1. What Capta is
 
@@ -16,12 +16,12 @@ Capta does not publish to property portals, does not broker real estate transact
 
 - The User must be at least 18 years old and provide a valid email.
 - Access is available with email and password, Google or Sign in with Apple.
-- The User is responsible for keeping their password confidential and for all activity on their account.
-- The User can request account deletion as described in the Privacy Policy.
+- The User must protect their credentials and notify support if they detect unauthorized use.
+- The User can request account deletion through the [Capta account deletion page](/capta/delete-account).
 
 ## 3. Information the User records
 
-- The User is solely responsible for the information they record, including data about owners, tenants or other people.
+- The User must verify the information they record, including data about owners, tenants or other people.
 - Before recording personal data of third parties (such as an owner's name, phone or email), the User declares they have those people's authorization or another sufficient legal basis, and agrees to use it only to manage the related property.
 - The User will not record false or unlawful information, or information that infringes third-party rights.
 
@@ -34,7 +34,7 @@ Capta does not publish to property portals, does not broker real estate transact
 
 The User agrees not to:
 
-- Use the App for unlawful purposes or to process third-party data without authorization.
+- Use the App for unlawful purposes or to process third-party data without a lawful basis.
 - Try to access other users' accounts or data.
 - Interfere with the operation, security or infrastructure of the App.
 - Copy, decompile or redistribute the App except as permitted by law.
@@ -45,20 +45,20 @@ The App works offline for recording listings. Account and cloud profile features
 
 ## 7. Intellectual property
 
-The App, its design, brand and code belong to the Company. Information recorded by the User belongs to the User, who grants the Company only the license needed to store and process it in order to provide the service.
+The App, its design, brand and code belong to the Company. The User retains their rights in the content they record and must respect third-party rights. The App processes that content to provide the features requested, as described in the Privacy Policy.
 
 ## 8. Liability
 
-To the extent permitted by Chilean law, the Company is not liable for business decisions made based on the App's information or estimates, nor for data loss caused by misuse of the account or device. Nothing in these Terms limits the User's non-waivable consumer rights under Law No. 19,496.
+The User must review estimates and text before relying on them for decisions or publication. The Company’s liability for service failures is determined by applicable law. Non-waivable consumer rights remain in effect, including the right to a remedy or compensation where applicable under Law No. 19,496.
 
 ## 9. Suspension and termination
 
-The Company may suspend or close an account that breaches these Terms, with prior notice where possible. The User may stop using the App and delete their account at any time.
+For a serious or repeated breach of these Terms, the Company may suspend or close an account proportionately. It will explain why and how to ask support for a review. If an urgent security risk or legal obligation prevents advance notice, the Company will notify the User as soon as possible. The User may stop using the App and delete their account at any time.
 
 ## 10. Changes
 
-The Company may modify these Terms. If changes are significant, the App will ask for acceptance again before continued use.
+We will publish the updated version and communicate material changes before applying the new terms. We will ask for acceptance again where required. The User can request account closure if they decide to stop using the service.
 
 ## 11. Governing law
 
-These Terms are governed by the laws of the Republic of Chile. Any dispute will be submitted to the competent courts of Chile, without prejudice to the User's consumer rights.
+These Terms are governed by Chilean law. Where [Law No. 19,496](https://www.bcn.cl/leychile/navegar?idNorma=1160403) applies, you may contact SERNAC or bring a claim before the court with jurisdiction under Chilean law. Electronic contracts are subject to the rules on pre-contract information and confirmation, as well as the right of withdrawal where applicable. For questions or complaints about Capta, contact [support@rhumblabs.com](mailto:support@rhumblabs.com).
