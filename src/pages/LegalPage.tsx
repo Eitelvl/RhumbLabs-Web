@@ -12,15 +12,6 @@ type LegalGroupInfo = {
   documents: [title: string, path: string][];
 };
 
-const company: LegalGroupInfo = {
-  name: 'Rhumb Labs',
-  icon: '/images/rhumb-labs-mark-2026.png',
-  documents: [
-    ['Company Legal', '/legal/company-legal'],
-    ['Company Privacy', '/legal/company-privacy'],
-  ],
-};
-
 const products: LegalGroupInfo[] = [
   {
     name: aris.name, icon: aris.icon,
@@ -73,19 +64,10 @@ export default function LegalPage() {
     <div>
       <TopBar />
       <main className="marketing-page">
-        <div className="marketing-band legal-overview">
-          <PageIntro
-            title="Legal Center"
-            description="Find legal documents, privacy policies, terms, disclaimers, and notices for Rhumb Labs and its products."
-          />
-          <aside className="linear-card legal-group-company" aria-labelledby="legal-company-heading">
-            <div className="legal-group-title">
-              <SafeImage src={company.icon} alt="" width={38} height={38} />
-              <h2 id="legal-company-heading">{company.name}</h2>
-            </div>
-            <LegalDocumentLinks documents={company.documents} />
-          </aside>
-        </div>
+        <PageIntro
+          title="Legal Center"
+          description="Find legal documents, privacy policies, terms, disclaimers, and notices for Rhumb Labs and its products."
+        />
         <section className="marketing-band legal-product-list" aria-label="Products">
           {products.map(({ name, icon, documents }) => (
             <details className="linear-card legal-product" key={name} name="legal-product">

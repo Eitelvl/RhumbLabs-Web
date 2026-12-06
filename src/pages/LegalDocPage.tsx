@@ -11,6 +11,11 @@ import { useLanguage } from '../context/LanguageContext';
 // Load all markdown files from /src/data/legal
 const docs = import.meta.glob<string>('/src/data/legal/*.md', { query: '?raw', import: 'default', eager: true });
 
+const companyDocuments = [
+  ['company-legal', 'Company Legal'],
+  ['company-privacy', 'Company Privacy'],
+] as const;
+
 export default function LegalDocPage() {
   const { language } = useLanguage();
   const { pathname, hash } = useLocation();
@@ -130,6 +135,21 @@ export default function LegalDocPage() {
           <ActionLink to="/legal" icon={ArrowLeft} variant="inline" className="marketing-back">Back to Legal Center</ActionLink>
           <h1>{displayTitle}</h1>
           <p className="legal-document-brand"><Building2 size={16} aria-hidden /><span>{subtitle}</span></p>
+          {isCompany && companyDocuments.some(([slug]) => slug === rawTitle) && (
+            <nav className="marketing-actions legal-company-nav" aria-label="Company documents">
+              {companyDocuments.map(([slug, label]) => (
+                <ActionLink
+                  key={slug}
+                  to={`/legal/${slug}`}
+                  icon={null}
+                  variant={rawTitle === slug ? 'primary' : 'secondary'}
+                  aria-current={rawTitle === slug ? 'page' : undefined}
+                >
+                  {label}
+                </ActionLink>
+              ))}
+            </nav>
+          )}
         </header>
         {content ? (
           <div className="marketing-band legal-document-layout">
