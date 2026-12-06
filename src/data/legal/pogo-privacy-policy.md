@@ -4,7 +4,7 @@
 
 This Privacy Policy describes how RhumbLabs, RUT 19.524.712-9 (the "Company"), collects, uses, stores, and protects the personal data of users of the Pogo (the "Application"). This Privacy Policy should be read in conjunction with the Terms and Conditions of Use of the Application.
 
-By using the Application, the User agrees to the practices described in this document. This policy is currently governed by Chilean Law N° 19.628 on the Protection of Privacy and Law N° 19.496 on Consumer Protection. Law N° 21.719 on the Protection and Processing of Personal Data will take effect on December 1, 2026.
+By using the Application, the User agrees to the practices described in this document. This policy is currently governed by Chilean Law N° 19.628 on the Protection of Privacy and Law N° 19.496 on Consumer Protection. Law N° 21.719 on the Protection and Processing of Personal Data will take effect on October 15, 2027, as provided by Law N° 21.855.
 
 The Company is the data controller responsible for the personal data processed through the Application and can be contacted at: support@rhumblabs.com By using the Application, the User acknowledges having read and understood this Privacy Policy.
 
@@ -88,7 +88,7 @@ The personal data collected is used exclusively for the following purposes:
 
 ## 4. Legal Basis for Processing
 
-Personal data is processed for the following purposes under the applicable grounds provided by current Chilean law. Law N° 21.719 will expand the applicable framework from December 1, 2026:
+Personal data is processed for the following purposes under the applicable grounds provided by current Chilean law. Law N° 21.719 will expand the applicable framework from October 15, 2027:
 
 - Consent: The User actively accepts these terms upon first use of the Application. Location and camera access require explicit permission granted by the User through the device's operating system.
 
@@ -150,7 +150,7 @@ The Application is not directed at children under the age of 13. RhumbLabs does 
 
 ## 10. User Rights
 
-Users may exercise the following rights regarding their personal data under current Chilean law and the options offered by RhumbLabs. Additional rights under Law N° 21.719 will become enforceable when it takes effect on December 1, 2026:
+Users may exercise the following rights regarding their personal data under current Chilean law and the options offered by RhumbLabs. Additional rights under Law N° 21.719 will become enforceable when it takes effect on October 15, 2027:
 
 - Right of access: To request information about what personal data is held and how it is being processed.
 

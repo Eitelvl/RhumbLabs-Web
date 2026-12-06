@@ -10,7 +10,7 @@ The Company is the data controller responsible for the personal data processed t
 
 By using the Application, the User acknowledges having read and understood this Privacy Policy. This Privacy Policy forms an integral part of the Terms of Use of the Application.
 
-This Privacy Policy applies to all Users of the Application, regardless of their country of residence. Where applicable, the Company complies with the requirements of the Chilean Personal Data Protection Law (Ley 21.663), the European General Data Protection Regulation (GDPR), and other applicable data protection regulations.
+This Privacy Policy applies to all Users of the Application, regardless of their country of residence. In Chile, Law No. 19.628 on the protection of private life applies. The amendments introduced by Law No. 21.719 take effect on October 15, 2027, under Law No. 21.855. The European General Data Protection Regulation (GDPR) and other applicable data protection rules also apply where relevant.
 
 ## 1. Data We Collect
 
@@ -83,7 +83,7 @@ The Company uses the personal data collected for the following purposes:
 - Notifying Users in the event of a security breach affecting their account credentials
 
 **2.5 Legal Compliance**
-- Complying with applicable laws and regulations, including Chilean Law 21.663 and, where applicable, the GDPR
+- Complying with applicable data protection laws, including Chilean Law No. 19.628 and, where applicable, the GDPR
 - Responding to lawful requests from competent authorities
 - Retaining data for the periods required by applicable law
 
@@ -102,7 +102,7 @@ The Company does not:
 
 ## 3. Legal Basis for Processing
 
-The Company processes personal data on the following legal bases, in accordance with Chilean Law 21.663 and, where applicable, the GDPR.
+The Company processes personal data on the following grounds where permitted by the law applicable to each processing activity. Under Chilean Law No. 19.628 as currently in force, the Company obtains the data subject’s express authorization when the law requires it.
 
 **3.1 Performance of a Contract**
 The following data is processed because it is necessary to provide the services described in the Terms of Use:
@@ -214,7 +214,7 @@ For further information on how Firebase Analytics and Firebase Crashlytics colle
 The Company is based in Chile and operates under Chilean law. However, some of the third-party service providers listed in Section 4, Google Firebase and Firestore, store and process data on servers located outside Chile and, in some cases, outside the European Union. The Company has entered into or relies on Data Processing Agreements with each third-party provider where applicable law requires.
 
 **5.1 Transfers Outside Chile**
-In accordance with Chilean Law 21.663, personal data may only be transferred to countries or entities that provide adequate levels of data protection. Where such adequacy cannot be confirmed, the Company relies on contractual safeguards with its service providers to ensure that personal data receives equivalent protection.
+The Company applies the safeguards required by the applicable data protection law when transferring personal data outside Chile. Once the amendments introduced by Law No. 21.719 take effect, transfers must meet the requirements of Articles 27 and 28 of Law No. 19.628, including an applicable transfer mechanism.
 
 **5.2 Transfers Outside the European Union**
 For Users residing in the European Union, international transfers of personal data are carried out in accordance with the GDPR, specifically:
@@ -314,7 +314,7 @@ The Company shall not be liable for any unauthorized access resulting from the U
 **7.4 Security Breach Notification**
 In the event of a personal data breach that is likely to result in a risk to the rights and freedoms of Users, the Company will:
 - Notify affected Users as soon as reasonably practicable and within the timeframes required by applicable law.
-- Notify the competent supervisory authority where required by law, including the authority designated under Chilean Law 21.663.
+- Notify the competent authority where required by applicable data protection law.
 - Provide affected Users with information regarding the nature of the breach, the data affected, the consequences, and the measures taken or proposed to address the breach.
 
 Notifications will be sent to the email address registered by the User in accordance with the Electronic Communications section of the Terms of Use.
@@ -396,7 +396,7 @@ If a parent, legal guardian, or any third party becomes aware that a minor is us
 
 **10.5 Compliance with Applicable Law**
 The Company's practices regarding minors are designed to comply with:
-- Chilean Law 21.663 regarding the protection of personal data of minors.
+- Chilean data protection law, including the rules on children’s personal data introduced by Law No. 21.719 once they take effect.
 - The Children's Online Privacy Protection Act (COPPA) where applicable to Users in the United States.
 - The GDPR, which requires explicit parental consent for the processing of personal data of individuals under the age of 16 in the European Union.
 
@@ -404,7 +404,7 @@ In jurisdictions where the applicable age threshold differs from 16; the Company
 
 ## 11. User Rights
 
-Users have the following rights regarding their personal data, in accordance with Chilean Law 21.663 and, where applicable, the GDPR. These rights may be exercised at any time by contacting support@rhumblabs.com
+Users may exercise the rights described below, subject to the conditions of the applicable data protection law. Requests can be sent to support@rhumblabs.com
 
 **11.1 Right of Access**
 The User has the right to obtain confirmation of whether the Company processes their personal data and, if so, to receive a copy of such data along with information about:
@@ -466,14 +466,14 @@ The Company does not currently use automated decision-making or profiling that p
 In addition to the rights described above, Users residing in the European Union have the right to lodge a complaint with the competent data protection supervisory authority in their country of residence. A list of EU supervisory authorities is available at https://edpb.europa.eu/about-edpb/about-edpb/members_en.
 
 **11.10 Rights Specific to Users in Chile**
-Users residing in Chile have the right to file a complaint before the authority designated under Chilean Law 21.663 regarding the processing of their personal data. For questions about the applicable authority, contact support@rhumblabs.com
+In Chile, Users may apply to the competent civil court in the cases provided for by Article 16 of Law No. 19.628 as currently in force. Once the amendments introduced by Law No. 21.719 take effect, Users may complain to the Personal Data Protection Agency where applicable.
 
 **11.11 How to Exercise Your Rights**
 To exercise any of the rights described in this section, the User may:
 - Submit a request to support@rhumblabs.com
 - Use the account management features available within the Application where applicable
 
-The Company will verify the User's identity before processing any rights request to protect against unauthorized access. The Company will respond to all requests within 30 days. In complex cases, this period may be extended by an additional 30 days, in which case the User will be notified of the extension and the reasons for it.
+The Company will verify the User's identity before processing any rights request to protect against unauthorized access. Response times follow Section 14.2. If the law allows an extension and the Company needs one, it will notify the User of the extension and explain why.
 
 All rights requests are free of charge. However, if requests are manifestly unfounded or excessive, the Company reserves the right to charge a reasonable administrative fee or to refuse to act on the request.
 
@@ -555,7 +555,7 @@ For any questions, requests, or concerns regarding this Privacy Policy or the pr
 **14.2 Response Times**
 The Company is committed to responding to all privacy-related inquiries and requests within the following timeframes:
 - General privacy inquiries: within 15 business days of receipt
-- Rights requests as described in Section 11: within 30 calendar days of receipt
+- Rights requests as described in Section 11: within 30 calendar days of receipt or sooner if required by applicable law
 - Security breach notifications: as soon as reasonably practicable and within the timeframes required by applicable law
 
 **14.3 Identity Verification**
@@ -566,7 +566,7 @@ To protect Users against unauthorized access to their personal data, the Company
 The Company will handle identity verification information with the same level of care as all other personal data.
 
 **14.4 Right to Lodge a Complaint: Chile**
-Users residing in Chile who believe that the Company has not complied with applicable data protection law have the right to lodge a complaint before the competent authority designated under Chilean Law 21.663. For information regarding the applicable supervisory authority in Chile, Users may contact support@rhumblabs.com or consult the official government resources available at https://www.bcn.cl.
+Users in Chile can find the avenues for complaints in Section 11.10 of this Privacy Policy.
 
 **14.5 Right to Lodge a Complaint: European Union**
 Users residing in the European Union have the right to lodge a complaint with the data protection supervisory authority in their country of residence, without prejudice to any other administrative or judicial remedy. A complete list of EU supervisory authorities and their contact details is available at: https://edpb.europa.eu/about-edpb/about-edpb/members_en

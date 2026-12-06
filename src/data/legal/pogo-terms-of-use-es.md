@@ -146,7 +146,7 @@ RhumbLabs puede actualizar estos Términos en cualquier momento. Los usuarios se
 
 ## 13. Derecho y jurisdicción aplicable
 
-Estos Términos se rigen por las leyes vigentes de la República de Chile, incluyendo la Ley nº 19.496 sobre protección del consumidor y la Ley nº 19.628 sobre protección de la vida privada. La Ley nº 21.719 sobre protección y tratamiento de datos personales entrará en vigencia el 1 de diciembre de 2026.
+Estos Términos se rigen por las leyes vigentes de la República de Chile, incluyendo la Ley nº 19.496 sobre protección del consumidor y la Ley nº 19.628 sobre protección de la vida privada. La Ley nº 21.719 sobre protección y tratamiento de datos personales entrará en vigencia el 15 de octubre de 2027, conforme a la Ley N° 21.855.
 
 Cualquier disputa derivada de estos Términos estará sujeta a la jurisdicción de los tribunales ordinarios de la ciudad de Santiago, Chile. El usuario puede presentar quejas, reclamaciones o acciones legales ante las autoridades o tribunales correspondientes, incluyendo SERNAC o los tribunales competentes cuando corresponda.
 

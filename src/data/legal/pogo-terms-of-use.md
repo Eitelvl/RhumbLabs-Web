@@ -146,7 +146,7 @@ RhumbLabs may update these Terms at any time. Users will be notified of material
 
 ## 13. Governing Law and Jurisdiction
 
-These Terms are governed by the current laws of the Republic of Chile, including Law N° 19.496 on Consumer Protection and Law N° 19.628 on the Protection of Privacy. Law N° 21.719 on the Protection and Processing of Personal Data will take effect on December 1, 2026. Any disputes arising from these Terms shall be subject to the jurisdiction of the ordinary courts of the city of Santiago, Chile.
+These Terms are governed by the current laws of the Republic of Chile, including Law N° 19.496 on Consumer Protection and Law N° 19.628 on the Protection of Privacy. Law N° 21.719 on the Protection and Processing of Personal Data will take effect on October 15, 2027, as provided by Law N° 21.855. Any disputes arising from these Terms shall be subject to the jurisdiction of the ordinary courts of the city of Santiago, Chile.
 
 The user may file complaints, claims, or legal actions before the appropriate authorities or courts, including SERNAC or the competent courts where applicable. Any internal support channel offered by RhumbLabs does not limit or replace the legal remedies available to the user.
 

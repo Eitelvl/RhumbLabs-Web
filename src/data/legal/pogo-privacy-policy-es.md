@@ -6,7 +6,7 @@ Esta Política de Privacidad describe cómo RhumbLabs, RUT 19.524.712-9 ("la Emp
 
 Esta Política de Privacidad debe leerse junto con los Términos y Condiciones de Uso de la Aplicación. Al utilizar la Aplicación, el Usuario acepta las prácticas descritas en este documento.
 
-Esta política se rige actualmente por las leyes chilenas nº 19.628 sobre protección de la vida privada y nº 19.496 sobre protección del consumidor. La Ley nº 21.719, sobre protección y tratamiento de datos personales, entrará en vigencia el 1 de diciembre de 2026.
+Esta política se rige actualmente por las leyes chilenas nº 19.628 sobre protección de la vida privada y nº 19.496 sobre protección del consumidor. La Ley nº 21.719, sobre protección y tratamiento de datos personales, entrará en vigencia el 15 de octubre de 2027, conforme a la Ley N° 21.855.
 
 La Compañía es la responsable de los datos personales tratados a través de la Aplicación y puede ser contactada en: support@rhumblabs.com. Al utilizar la Aplicación, el Usuario reconoce haber leído y comprendido esta Política de Privacidad.
 
@@ -90,7 +90,7 @@ Los datos personales recopilados se utilizan exclusivamente para los siguientes 
 
 ## 4. Base legal para el procesamiento
 
-El tratamiento de datos personales se realiza para las siguientes finalidades y con las habilitaciones que correspondan según la legislación chilena vigente. La Ley nº 21.719 ampliará el marco aplicable a partir del 1 de diciembre de 2026:
+El tratamiento de datos personales se realiza para las siguientes finalidades y con las habilitaciones que correspondan según la legislación chilena vigente. La Ley nº 21.719 ampliará el marco aplicable a partir del 15 de octubre de 2027:
 
 - Consentimiento: El usuario acepta activamente estos términos en el primer uso de la Aplicación. La ubicación y el acceso a la cámara requieren permiso explícito otorgado por el usuario a través del sistema operativo del dispositivo.
 
@@ -156,7 +156,7 @@ La Aplicación no está dirigida a menores de 13 años. RhumbLabs no recopila co
 
 ## 10. Derechos de usuario
 
-Los usuarios pueden ejercer los siguientes derechos respecto a sus datos personales conforme a la legislación chilena vigente y a las opciones que ofrece RhumbLabs. Los derechos adicionales de la Ley nº 21.719 serán exigibles cuando entre en vigencia el 1 de diciembre de 2026:
+Los usuarios pueden ejercer los siguientes derechos respecto a sus datos personales conforme a la legislación chilena vigente y a las opciones que ofrece RhumbLabs. Los derechos adicionales de la Ley nº 21.719 serán exigibles cuando entre en vigencia el 15 de octubre de 2027:
 
 - Derecho de acceso: Solicitar información sobre qué datos personales se conservan y cómo se están procesando.
 
