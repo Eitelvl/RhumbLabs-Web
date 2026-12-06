@@ -16,6 +16,7 @@ import ArisPage from './pages/ArisPage';
 import PogoDeleteAccountPage from './pages/PogoDeleteAccountPage';
 import RhumbNavDeleteAccountPage from './pages/RhumbNavDeleteAccountPage';
 import DeleteAccountPage from './pages/DeleteAccountPage';
+import CaptaDeleteAccountPage from './pages/CaptaDeleteAccountPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
 import ScrollToTop from './components/ScrollToTop';
@@ -58,7 +59,9 @@ export default function App() {
             <Route path="/aris/terms" element={<LegalDocPage />} />
             <Route path="/aris/terms-of-use" element={<LegalDocPage />} />
             <Route path="/aris/third-party-notices" element={<LegalDocPage />} />
-            <Route path="/capta/delete-account" element={<LegalDocPage />} />
+            <Route path="/capta/delete-account" element={<CaptaDeleteAccountPage />} />
+            <Route path="/legal/capta/delete-account" element={<CaptaDeleteAccountPage />} />
+            <Route path="/static-legal/capta/delete-account" element={<CaptaDeleteAccountPage />} />
             <Route path="/pogo/delete-account" element={<PogoDeleteAccountPage />} />
             <Route path="/pogo-delete-account" element={<PogoDeleteAccountPage />} />
             <Route path="/delete-account" element={<DeleteAccountPage />} />

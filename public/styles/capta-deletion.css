@@ -1,0 +1,123 @@
+.capta-deletion {
+  box-sizing: border-box;
+  width: min(100%, 925px);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 26px);
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.capta-deletion :is(h1, h2, h3, p, ol, ul) { margin: 0; }
+.capta-deletion svg { flex: none; }
+.capta-deletion a { color: inherit; }
+.capta-deletion a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.capta-deletion-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 34px;
+  font-size: .875rem;
+  font-weight: 550;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.capta-deletion-back:hover, .capta-deletion-privacy:hover { text-decoration: underline; }
+.capta-deletion-intro { margin-bottom: 42px; }
+.capta-deletion h1 { font-size: clamp(2.25rem, 5.5vw, 3.75rem); font-weight: 550; line-height: 1.05; letter-spacing: -.043em; }
+.capta-deletion h2 { display: flex; align-items: center; gap: 9px; font-size: 1.5rem; font-weight: 650; line-height: 1.2; }
+.capta-deletion h3 { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; font-weight: 680; line-height: 1.2; }
+.capta-deletion p, .capta-deletion li { color: var(--text-secondary); font-size: .875rem; line-height: 1.55; }
+.capta-deletion strong { color: var(--text-primary); }
+.capta-deletion .capta-deletion-intro p { max-width: 65ch; margin-top: 16px; font-size: 1.075rem; }
+
+.capta-deletion-methods { margin-bottom: 32px; }
+.capta-deletion-grid { display: grid; gap: 17px; }
+.capta-deletion-methods > .capta-deletion-grid { margin-top: 16px; }
+.capta-deletion-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 25px);
+  border: 2px solid var(--card-border);
+  background: var(--bg-secondary);
+  box-shadow: 5px 5px var(--shadow-subtle);
+}
+.capta-deletion-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--card-border);
+  background: var(--card-element);
+}
+.capta-deletion ol { display: grid; gap: 8px; list-style: none; padding: 0; counter-reset: capta-step; }
+.capta-deletion ol li { position: relative; padding-inline-start: 28px; counter-increment: capta-step; }
+.capta-deletion ol li::before {
+  content: counter(capta-step);
+  position: absolute;
+  inset: 1px auto auto 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--card-border);
+  color: var(--text-primary);
+  background: var(--card-element);
+  font-size: .75rem;
+}
+.capta-deletion .capta-deletion-note { padding: 10px; border: 1px solid var(--card-border); background: var(--card-element); }
+.capta-deletion-methods .capta-deletion-note, .capta-deletion .capta-deletion-request { margin-top: auto; }
+.capta-deletion .capta-deletion-request {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 10px;
+  border: 2px solid var(--accent);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  box-shadow: 3px 3px var(--shadow-subtle);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .075em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.capta-deletion .capta-deletion-request:hover { background: var(--text-secondary); border-color: var(--text-secondary); }
+.capta-deletion-data { gap: 16px; }
+.capta-deletion-data ul { display: grid; gap: 5px; list-style: disc; margin-top: 8px; padding-inline-start: 18px; }
+.capta-deletion-privacy { align-self: flex-start; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
+
+.capta-deletion-page { background: var(--bg-primary); }
+.capta-deletion-page body { margin: 0; color: var(--text-primary); }
+.capta-deletion-site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px clamp(16px, 4vw, 46px);
+}
+.capta-deletion-site-header a { color: inherit; font-weight: 750; letter-spacing: -.03em; text-decoration: none; }
+.capta-deletion-site-header button {
+  min-height: 36px;
+  padding: 4px 12px;
+  background: var(--card-element);
+  color: var(--text-primary);
+  font: 650 .75rem Inter, sans-serif;
+  cursor: pointer;
+}
+.capta-deletion-page main { padding-block: clamp(24px, 7vw, 68px); }
+.capta-deletion-page footer { padding: 13px clamp(16px, 4vw, 46px); font-size: .875rem; }
+.capta-deletion-page footer a { color: inherit; }
+.capta-deletion-page[data-language="es"] [lang="en"],
+.capta-deletion-page[data-language="en"] [lang="es"] { display: none; }
+
+@media (min-width: 720px) {
+  .capta-deletion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}

@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronRight, FileText } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronRight, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import TopBar from '../components/TopBar';
 import Footer from '../components/Footer';
@@ -56,21 +56,15 @@ const products: LegalGroupInfo[] = [
   },
 ];
 
-function LegalGroup({ name, icon, documents, isCompany = false }: LegalGroupInfo & { isCompany?: boolean }) {
+function LegalDocumentLinks({ documents }: Pick<LegalGroupInfo, 'documents'>) {
   return (
-    <section className={`linear-card legal-group${isCompany ? ' legal-group-company' : ''}`}>
-      <header>
-        <SafeImage className={isCompany ? 'legal-group-icon-inset' : ''} src={icon} alt="" width={41} height={41} />
-        <h2>{name}</h2>
-      </header>
-      <ul>
-        {documents.map(([title, to]) => (
-          <li key={to}>
-            <Link to={to}><FileText size={17} aria-hidden /><span>{title}</span><ChevronRight size={17} aria-hidden /></Link>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <ul className="legal-document-links">
+      {documents.map(([title, to]) => (
+        <li key={to}>
+          <Link to={to}><FileText size={17} aria-hidden /><span>{title}</span><ChevronRight size={17} aria-hidden /></Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -84,8 +78,28 @@ export default function LegalPage() {
           description="Find legal documents, privacy policies, terms, disclaimers, and notices for Rhumb Labs and its products."
         />
         <div className="marketing-band legal-groups">
-          {products.map(product => <LegalGroup key={product.name} {...product} />)}
-          <LegalGroup {...company} isCompany />
+          <section className="legal-product-list" aria-label="Products">
+            {products.map(({ name, icon, documents }, index) => (
+              <details className="legal-product" key={name} name="legal-product" open={index === 0}>
+                <summary className="legal-product-toggle">
+                  <span className="legal-group-title">
+                    <SafeImage src={icon} alt="" width={38} height={38} />
+                    <span>{name}</span>
+                  </span>
+                  <span className="legal-product-count">{documents.length} <span>documents</span></span>
+                  <ChevronDown size={17} aria-hidden />
+                </summary>
+                <LegalDocumentLinks documents={documents} />
+              </details>
+            ))}
+          </section>
+          <aside className="linear-card legal-group-company" aria-labelledby="legal-company-heading">
+            <div className="legal-group-title">
+              <SafeImage src={company.icon} alt="" width={38} height={38} />
+              <h2 id="legal-company-heading">{company.name}</h2>
+            </div>
+            <LegalDocumentLinks documents={company.documents} />
+          </aside>
         </div>
         <SiteCallout title="Account and data deletion" description="See how to delete your account in the app or request deletion by email.">
           <ActionLink to="/delete-account" icon={ArrowRight}>View instructions</ActionLink>

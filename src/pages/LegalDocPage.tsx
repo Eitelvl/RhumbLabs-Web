@@ -148,11 +148,6 @@ export default function LegalDocPage() {
                          prose-headings:text-text-primary prose-p:text-text-secondary prose-li:text-text-secondary
                          prose-strong:text-text-primary">
               <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
-                a: ({ node: _node, ...props }) => <a {...props} className={
-                  isCapta && cleanTitle === 'delete-account' && /^mailto:[^?]+\?subject=/.test(props.href ?? '')
-                    ? 'linear-button-primary'
-                    : props.className
-                } />,
                 h1: ({ node: _node, ...props }) => <h2 className="legal-document-title" {...props} />,
                 h2: ({ node, ...props }) => <h3 id={sectionIds.get(node?.position?.start.line ?? 0)} {...props} />,
                 h3: ({ node: _node, ...props }) => <h4 {...props} />,

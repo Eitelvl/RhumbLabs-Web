@@ -4,6 +4,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { CaptaDeletionContent } from '../src/components/CaptaDeletionContent.tsx';
 
 const root = process.cwd();
 
@@ -32,45 +33,46 @@ const products = [
 
 function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, document) {
   const otherLanguage = defaultLanguage === 'es' ? 'en' : 'es';
+  const isDeletion = document === 'delete-account';
   const destination = join(root, 'public', (routes[document] ?? `static-legal/${id}/${document}`) + '.html');
   const sections = Object.fromEntries(['es', 'en'].map(language => {
+    if (isDeletion) {
+      return [language, renderToStaticMarkup(React.createElement(CaptaDeletionContent, { language }))];
+    }
     const markdown = readFileSync(join(root, 'src/data/legal', `${id}-${document}-${language}.md`), 'utf8');
-    const components = document === 'delete-account' ? {
-      a: ({ node: _node, ...props }) => React.createElement('a', {
-        ...props,
-        className: /^mailto:[^?]+\?subject=/.test(props.href ?? '') ? 'deletion-request-link' : undefined,
-      }),
-    } : undefined;
-    return [language, renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm], components }, markdown))];
+    const markup = renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, markdown));
+    return [language, `<article lang="${language}">${markup}</article>`];
   }));
 
   const html = `<!doctype html>
-<html lang="${defaultLanguage}" data-language="${defaultLanguage}" class="standalone-legal">
+<html lang="${defaultLanguage}" data-language="${defaultLanguage}" class="${isDeletion ? 'standalone-deletion capta-deletion-page' : 'standalone-legal'}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${titles[document]} — ${name} | Rhumb Labs</title>
+  <title>${titles[document]} — ${name} | Rhumb Labs</title>${isDeletion ? `
+  <meta name="description" content="Request deletion of your Capta account and associated data. Solicita la eliminación de tu cuenta de Capta y los datos asociados.">` : `
   <style>
     :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
     body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
     header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
-    a { color: #11a8fd; }${document === 'delete-account' ? `
-    .deletion-request-link { display: inline-block; padding: 12px 16px; border: 2px solid currentColor; font-weight: 700; }` : ''}
+    a { color: #11a8fd; }
     button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
     main { padding-top: 28px; overflow-wrap: anywhere; }
     h1, h2, h3 { line-height: 1.2; }
     h2 { margin-top: 2em; }
     li { margin: 0.45em 0; }
     [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
-  </style>
+  </style>`}
   <script>
     try { document.documentElement.dataset.language = localStorage.getItem('site-language-v2') === '${otherLanguage}' ? '${otherLanguage}' : '${defaultLanguage}'; document.documentElement.lang = document.documentElement.dataset.language; } catch {}
   </script>
-  <link rel="stylesheet" href="/styles/standalone-2000.css">
+  <link rel="stylesheet" href="/styles/standalone-2000.css">${isDeletion ? `
+  <link rel="stylesheet" href="/styles/capta-deletion.css">` : ''}
 </head>
 <body>
-  <header><a href="/legal">Rhumb Labs · ${name}</a><button id="language-toggle" type="button" aria-label="${defaultLanguage === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'}">EN / ES</button></header>
-  <main><article lang="es">${sections.es}</article><article lang="en">${sections.en}</article></main>
+  <header${isDeletion ? ' class="capta-deletion-site-header"' : ''}><a href="${isDeletion ? '/' : '/legal'}">${isDeletion ? 'RhumbLabs' : `Rhumb Labs · ${name}`}</a><button id="language-toggle" type="button" aria-label="${defaultLanguage === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'}">EN / ES</button></header>
+  <main>${sections.es}${sections.en}</main>${isDeletion ? `
+  <footer><a href="/legal"><span lang="es">Centro legal</span><span lang="en">Legal Center</span></a></footer>` : ''}
   <script>
 ${defaultLanguage === 'es' ? `    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
 ` : ''}    document.getElementById('language-toggle').addEventListener('click', function () {
