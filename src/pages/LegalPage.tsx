@@ -73,26 +73,11 @@ export default function LegalPage() {
     <div>
       <TopBar />
       <main className="marketing-page">
-        <PageIntro
-          title="Legal Center"
-          description="Find legal documents, privacy policies, terms, disclaimers, and notices for Rhumb Labs and its products."
-        />
-        <div className="marketing-band legal-groups">
-          <section className="legal-product-list" aria-label="Products">
-            {products.map(({ name, icon, documents }) => (
-              <details className="linear-card legal-product" key={name} name="legal-product">
-                <summary className="legal-product-toggle">
-                  <span className="legal-group-title">
-                    <SafeImage src={icon} alt="" width={38} height={38} />
-                    <span>{name}</span>
-                  </span>
-                  <span className="legal-product-count">{documents.length} <span>documents</span></span>
-                  <ChevronDown size={17} aria-hidden />
-                </summary>
-                <LegalDocumentLinks documents={documents} />
-              </details>
-            ))}
-          </section>
+        <div className="marketing-band legal-overview">
+          <PageIntro
+            title="Legal Center"
+            description="Find legal documents, privacy policies, terms, disclaimers, and notices for Rhumb Labs and its products."
+          />
           <aside className="linear-card legal-group-company" aria-labelledby="legal-company-heading">
             <div className="legal-group-title">
               <SafeImage src={company.icon} alt="" width={38} height={38} />
@@ -101,6 +86,21 @@ export default function LegalPage() {
             <LegalDocumentLinks documents={company.documents} />
           </aside>
         </div>
+        <section className="marketing-band legal-product-list" aria-label="Products">
+          {products.map(({ name, icon, documents }) => (
+            <details className="linear-card legal-product" key={name} name="legal-product">
+              <summary className="legal-product-toggle">
+                <span className="legal-group-title">
+                  <SafeImage src={icon} alt="" width={38} height={38} />
+                  <span>{name}</span>
+                </span>
+                <span className="legal-product-count">{documents.length} <span>documents</span></span>
+                <ChevronDown size={17} aria-hidden />
+              </summary>
+              <LegalDocumentLinks documents={documents} />
+            </details>
+          ))}
+        </section>
         <SiteCallout title="Account and data deletion" description="See how to delete your account in the app or request deletion by email.">
           <ActionLink to="/delete-account" icon={ArrowRight}>View instructions</ActionLink>
         </SiteCallout>
