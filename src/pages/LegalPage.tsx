@@ -33,6 +33,14 @@ const groups = [
     ],
   },
   {
+    name: 'Capta', icon: '/images/capta-app-icon.png', insetIcon: false,
+    documents: [
+      ['Privacy Policy', '/legal/capta/privacy-policy'],
+      ['Terms of Use', '/legal/capta/terms-of-use'],
+      ['Account deletion', '/capta/delete-account'],
+    ],
+  },
+  {
     name: aris.name, icon: aris.icon, insetIcon: false,
     documents: [
       ['Privacy Policy', '/legal/aris/privacy-policy'],
@@ -68,7 +76,7 @@ export default function LegalPage() {
             </section>
           ))}
         </div>
-        <SiteCallout title="Account and data deletion" description="Find the instructions for RhumbNav and Pogo.">
+        <SiteCallout title="Account and data deletion" description="Choose your app to see how to request account and data deletion.">
           <ActionLink to="/delete-account" icon={ArrowRight}>View instructions</ActionLink>
         </SiteCallout>
       </main>

@@ -97,6 +97,27 @@ export default function DeleteAccountPage() {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
+              className="linear-card p-8 rounded-3xl bg-bg-primary border border-card-border flex flex-col justify-between shadow-[0_10px_30px_var(--shadow-subtle)] hover:border-sky-500/40 transition-colors group"
+            >
+              <div>
+                <img src="/images/capta-app-icon.png" alt="" className="w-12 h-12 mb-6" />
+                <h2 className="text-2xl font-bold text-text-primary mb-3">Capta</h2>
+                <p className="text-sm text-text-secondary font-light leading-relaxed mb-6">
+                  Request deletion of your Capta account and associated data.
+                </p>
+              </div>
+              <Link
+                to="/capta/delete-account"
+                className="linear-button-primary w-full min-h-12 flex items-center justify-center gap-2 text-sm font-medium rounded-xl"
+              >
+                Capta deletion instructions
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </motion.div>
           </div>
 
           {/* Email fallback section */}

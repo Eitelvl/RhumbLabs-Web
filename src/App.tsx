@@ -58,6 +58,7 @@ export default function App() {
             <Route path="/aris/terms" element={<LegalDocPage />} />
             <Route path="/aris/terms-of-use" element={<LegalDocPage />} />
             <Route path="/aris/third-party-notices" element={<LegalDocPage />} />
+            <Route path="/capta/delete-account" element={<LegalDocPage />} />
             <Route path="/pogo/delete-account" element={<PogoDeleteAccountPage />} />
             <Route path="/pogo-delete-account" element={<PogoDeleteAccountPage />} />
             <Route path="/delete-account" element={<DeleteAccountPage />} />

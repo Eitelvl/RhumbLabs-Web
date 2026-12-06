@@ -1503,5 +1503,9 @@
   "Ask about the Mac release": "Consulta por el lanzamiento para Mac",
   "Mac and macOS are trademarks of Apple Inc.": "Mac y macOS son marcas comerciales de Apple Inc.",
   "Find help and read the app’s privacy policy and terms of use.": "Encuentra ayuda y consulta la política de privacidad y los términos de uso de la app.",
-  "Terms": "Términos"
+  "Terms": "Términos",
+  "Account deletion": "Eliminación de cuenta",
+  "Choose your app to see how to request account and data deletion.": "Elige tu app para saber cómo solicitar la eliminación de tu cuenta y tus datos.",
+  "Request deletion of your Capta account and associated data.": "Solicita la eliminación de tu cuenta de Capta y sus datos asociados.",
+  "Capta deletion instructions": "Cómo eliminar tu cuenta de Capta"
 }

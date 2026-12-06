@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
@@ -10,22 +10,42 @@ const root = process.cwd();
 const titles = {
   'privacy-policy': 'Privacy Policy / Política de privacidad',
   'terms-of-use': 'Terms of Use / Términos de uso',
+  'delete-account': 'Account Deletion / Eliminación de cuenta',
   'third-party-notices': 'Third Party Notices / Avisos de terceros',
 };
 
 const products = [
   { id: 'pogo', name: 'Pogo', documents: ['privacy-policy', 'terms-of-use'] },
   { id: 'aris', name: 'Aris', documents: ['privacy-policy', 'terms-of-use', 'third-party-notices'] },
+  {
+    id: 'capta',
+    name: 'Capta',
+    documents: ['privacy-policy', 'terms-of-use', 'delete-account'],
+    routes: {
+      'privacy-policy': 'legal/capta/privacy-policy',
+      'terms-of-use': 'legal/capta/terms-of-use',
+      'delete-account': 'capta/delete-account',
+    },
+    defaultLanguage: 'es',
+  },
 ];
 
-function writeDocument({ id, name }, document, directory) {
+function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, document) {
+  const otherLanguage = defaultLanguage === 'es' ? 'en' : 'es';
+  const destination = join(root, 'public', (routes[document] ?? `static-legal/${id}/${document}`) + '.html');
   const sections = Object.fromEntries(['es', 'en'].map(language => {
     const markdown = readFileSync(join(root, 'src/data/legal', `${id}-${document}-${language}.md`), 'utf8');
-    return [language, renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, markdown))];
+    const components = document === 'delete-account' ? {
+      a: ({ node: _node, ...props }) => React.createElement('a', {
+        ...props,
+        className: props.href?.startsWith('mailto:') ? 'deletion-request-link' : undefined,
+      }),
+    } : undefined;
+    return [language, renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm], components }, markdown))];
   }));
 
   const html = `<!doctype html>
-<html lang="en" data-language="en" class="standalone-legal">
+<html lang="${defaultLanguage}" data-language="${defaultLanguage}" class="standalone-legal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,7 +54,8 @@ function writeDocument({ id, name }, document, directory) {
     :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
     body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
     header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
-    a { color: #11a8fd; }
+    a { color: #11a8fd; }${document === 'delete-account' ? `
+    .deletion-request-link { display: inline-block; padding: 12px 16px; border: 2px solid currentColor; font-weight: 700; }` : ''}
     button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
     main { padding-top: 28px; overflow-wrap: anywhere; }
     h1, h2, h3 { line-height: 1.2; }
@@ -43,12 +64,12 @@ function writeDocument({ id, name }, document, directory) {
     [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
   </style>
   <script>
-    try { document.documentElement.dataset.language = localStorage.getItem('site-language-v2') === 'es' ? 'es' : 'en'; document.documentElement.lang = document.documentElement.dataset.language; } catch {}
+    try { document.documentElement.dataset.language = localStorage.getItem('site-language-v2') === '${otherLanguage}' ? '${otherLanguage}' : '${defaultLanguage}'; document.documentElement.lang = document.documentElement.dataset.language; } catch {}
   </script>
   <link rel="stylesheet" href="/styles/standalone-2000.css">
 </head>
 <body>
-  <header><a href="/legal">Rhumb Labs · ${name}</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
+  <header><a href="/legal">Rhumb Labs · ${name}</a><button id="language-toggle" type="button" aria-label="${defaultLanguage === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'}">EN / ES</button></header>
   <main><article lang="es">${sections.es}</article><article lang="en">${sections.en}</article></main>
   <script>
     document.getElementById('language-toggle').addEventListener('click', function () {
@@ -62,11 +83,10 @@ function writeDocument({ id, name }, document, directory) {
 </body>
 </html>
 `;
-  writeFileSync(join(directory, `${document}.html`), html);
+  mkdirSync(dirname(destination), { recursive: true });
+  writeFileSync(destination, html);
 }
 
 for (const product of products) {
-  const directory = join(root, 'public', 'static-legal', product.id);
-  mkdirSync(directory, { recursive: true });
-  for (const document of product.documents) writeDocument(product, document, directory);
+  for (const document of product.documents) writeDocument(product, document);
 }
