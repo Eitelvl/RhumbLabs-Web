@@ -79,8 +79,8 @@ export default function LegalPage() {
         />
         <div className="marketing-band legal-groups">
           <section className="legal-product-list" aria-label="Products">
-            {products.map(({ name, icon, documents }, index) => (
-              <details className="legal-product" key={name} name="legal-product" open={index === 0}>
+            {products.map(({ name, icon, documents }) => (
+              <details className="linear-card legal-product" key={name} name="legal-product">
                 <summary className="legal-product-toggle">
                   <span className="legal-group-title">
                     <SafeImage src={icon} alt="" width={38} height={38} />

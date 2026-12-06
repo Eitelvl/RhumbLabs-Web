@@ -369,14 +369,14 @@
 
 .legal-groups {
   display: grid;
-  grid-template-columns: minmax(0, 2.3fr) minmax(230px, 1fr);
+  grid-template-columns: minmax(0, 2fr) minmax(230px, 1fr);
   align-items: start;
-  gap: 22px;
+  gap: 24px;
+  max-width: 1080px;
+  margin-inline: auto;
   padding-bottom: 37px;
 }
-.legal-product-list { border-top: 1px solid var(--card-border); }
-.legal-product { border-bottom: 1px solid var(--card-border); }
-.legal-product[open] { background: var(--card-element); }
+.legal-product-list { display: grid; gap: 10px; }
 .legal-product-toggle {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
@@ -411,10 +411,32 @@
   font-size: 14px;
 }
 .legal-document-links li + li { border-top: 1px dashed var(--border-subtle); }
-.marketing-page .legal-group-company .legal-document-links li a { border-bottom: 0; }
-.legal-document-links li a:hover { background: var(--bg-secondary); }
-.legal-group-company .legal-document-links li a:hover { background: var(--card-element); }
+.marketing-page .legal-groups .legal-document-links li a { border-bottom: 0; }
+.legal-document-links li a:hover { background: var(--card-element); }
 .legal-product-toggle:focus-visible, .legal-document-links li a:focus-visible { outline-offset: -2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .legal-product-toggle > svg { transition: transform 220ms ease; }
+  .legal-product[open] .legal-document-links { animation: legal-documents-reveal 220ms ease-out both; }
+
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .legal-product { interpolate-size: allow-keywords; }
+    .legal-product::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size 240ms ease, opacity 200ms ease, content-visibility 240ms allow-discrete;
+    }
+    .legal-product[open]::details-content { block-size: auto; opacity: 1; }
+    .legal-product[open] .legal-document-links { animation: none; }
+  }
+}
+
+@keyframes legal-documents-reveal {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 
 @media (max-width: 700px) {
   .legal-groups { grid-template-columns: minmax(0, 1fr); gap: 16px; }
