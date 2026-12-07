@@ -64,7 +64,7 @@ export default function DeleteAccountPage() {
                 </div>
                 <div>
                   <dt className="font-semibold">Capta</dt>
-                  <dd className="text-text-secondary">Open Settings → Your Capta account → Delete my account, then verify your identity. If your version does not offer direct deletion, request it by email.</dd>
+                  <dd className="text-text-secondary">Open Settings → Your Capta account → Delete my account, then verify your identity.</dd>
                 </div>
               </dl>
             </section>

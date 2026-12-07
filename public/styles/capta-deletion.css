@@ -31,6 +31,7 @@
 .capta-deletion .capta-deletion-intro p { max-width: 65ch; margin-top: 16px; font-size: 1.075rem; }
 
 .capta-deletion-methods { margin-bottom: 32px; }
+.capta-deletion-methods > h2 > svg { color: var(--color-emerald-400, oklch(76.5% 0.177 163.223)); }
 .capta-deletion-grid { display: grid; gap: 17px; }
 .capta-deletion-methods > .capta-deletion-grid { margin-top: 16px; }
 .capta-deletion-card {

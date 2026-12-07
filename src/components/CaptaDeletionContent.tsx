@@ -17,7 +17,7 @@ export const captaDeletionCopy = {
     deleteLabel: 'Delete my account',
     confirm: 'and confirm that you want to delete it. Account deletion is permanent.',
     verify: 'If you signed up by email, enter your Capta password and tap Delete my account again. If you use Google or Apple, sign in again with that provider.',
-    unavailable: 'If your version does not offer direct deletion, use the email option.',
+    inAppTiming: 'After you verify your identity, Capta deletes your account and starts removing the associated data.',
     email: 'Request deletion by email',
     emailIntroduction: 'Use this option if you can no longer access Capta.',
     sendTo: 'Send an email to',
@@ -50,7 +50,7 @@ export const captaDeletionCopy = {
     deleteLabel: 'Eliminar mi cuenta',
     confirm: 'y confirma que quieres eliminarla. La eliminación es permanente.',
     verify: 'Si te registraste por correo, ingresa tu contraseña de Capta y vuelve a tocar Eliminar mi cuenta. Si usas Google o Apple, vuelve a iniciar sesión con el mismo proveedor.',
-    unavailable: 'Si tu versión no ofrece el borrado directo, solicita la eliminación por correo.',
+    inAppTiming: 'Después de que verifiques tu identidad, Capta elimina tu cuenta e inicia el borrado de los datos asociados.',
     email: 'Solicitar eliminación por correo',
     emailIntroduction: 'Usa esta opción si ya no puedes acceder a Capta.',
     sendTo: 'Escribe a',
@@ -96,7 +96,7 @@ export function CaptaDeletionContent({ language }: { language: Language }) {
               <li>{copy.tap} <strong>{copy.deleteLabel}</strong> {copy.confirm}</li>
               <li>{copy.verify}</li>
             </ol>
-            <p className="capta-deletion-note">{copy.unavailable}</p>
+            <p className="capta-deletion-note">{copy.inAppTiming}</p>
           </section>
           <section className="capta-deletion-card">
             <span className="capta-deletion-icon"><Mail size={22} aria-hidden /></span>
