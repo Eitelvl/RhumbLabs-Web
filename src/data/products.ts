@@ -181,11 +181,11 @@ export const aris: Product = {
 };
 
 const rhumbIdScreenshots: ScreenshotGallery = [
-  { light: '/images/rhumbid/screenshots/cards-light.webp', dark: '/images/rhumbid/screenshots/cards-dark.webp', alt: 'Three cards for different settings' },
-  { light: '/images/rhumbid/screenshots/share-light.webp', dark: '/images/rhumbid/screenshots/share-dark.webp', alt: 'Professional card ready to share' },
-  { light: '/images/rhumbid/screenshots/qr-light.webp', dark: '/images/rhumbid/screenshots/qr-dark.webp', alt: 'Share a card with a QR code' },
-  { light: '/images/rhumbid/screenshots/contacts-light.webp', dark: '/images/rhumbid/screenshots/contacts-dark.webp', alt: 'Contacts saved in Rhumb ID' },
-  { light: '/images/rhumbid/screenshots/profile-light.webp', dark: '/images/rhumbid/screenshots/profile-dark.webp', alt: 'John Rhumb’s profile' },
+  { light: '/images/rhumbid/screenshots/cards-light-v2.webp', dark: '/images/rhumbid/screenshots/cards-dark-v2.webp', alt: 'Three cards for different settings' },
+  { light: '/images/rhumbid/screenshots/share-light-v2.webp', dark: '/images/rhumbid/screenshots/share-dark-v2.webp', alt: 'Professional card ready to share' },
+  { light: '/images/rhumbid/screenshots/qr-light-v2.webp', dark: '/images/rhumbid/screenshots/qr-dark-v2.webp', alt: 'Share a card with a QR code' },
+  { light: '/images/rhumbid/screenshots/contacts-light-v2.webp', dark: '/images/rhumbid/screenshots/contacts-dark-v2.webp', alt: 'Contacts saved in Rhumb ID' },
+  { light: '/images/rhumbid/screenshots/profile-light-v2.webp', dark: '/images/rhumbid/screenshots/profile-dark-v2.webp', alt: 'John Rhumb’s profile' },
 ];
 
 export const rhumbId: Product = {
