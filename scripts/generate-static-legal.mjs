@@ -11,6 +11,7 @@ const root = process.cwd();
 const titles = {
   'privacy-policy': 'Privacy Policy / Política de privacidad',
   'terms-of-use': 'Terms of Use / Términos de uso',
+  'subscription-refund-policy': 'Subscription & Refund Policy / Política de suscripción y reembolso',
   'delete-account': 'Account Deletion / Eliminación de cuenta',
   'third-party-notices': 'Third Party Notices / Avisos de terceros',
 };
@@ -21,20 +22,22 @@ const products = [
   {
     id: 'rhumbid',
     name: 'Rhumb ID',
-    documents: ['privacy-policy', 'terms-of-use'],
+    documents: ['privacy-policy', 'terms-of-use', 'subscription-refund-policy'],
     routes: {
       'privacy-policy': 'legal/rhumbid/privacy-policy',
       'terms-of-use': 'legal/rhumbid/terms-of-use',
+      'subscription-refund-policy': 'legal/rhumbid/subscription-refund-policy',
     },
     defaultLanguage: 'es',
   },
   {
     id: 'capta',
     name: 'Capta',
-    documents: ['privacy-policy', 'terms-of-use', 'delete-account'],
+    documents: ['privacy-policy', 'terms-of-use', 'subscription-refund-policy', 'delete-account'],
     routes: {
       'privacy-policy': 'legal/capta/privacy-policy',
       'terms-of-use': 'legal/capta/terms-of-use',
+      'subscription-refund-policy': 'legal/capta/subscription-refund-policy',
       'delete-account': 'capta/delete-account',
     },
     defaultLanguage: 'es',
@@ -44,6 +47,7 @@ const products = [
 function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, document) {
   const otherLanguage = defaultLanguage === 'es' ? 'en' : 'es';
   const isDeletion = document === 'delete-account';
+  const supportsLanguageQuery = !isDeletion && (id === 'rhumbid' || id === 'capta');
   const destination = join(root, 'public', (routes[document] ?? `static-legal/${id}/${document}`) + '.html');
   const sections = Object.fromEntries(['es', 'en'].map(language => {
     if (isDeletion) {
@@ -74,7 +78,7 @@ function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, docume
     [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
   </style>`}
   <script>
-${id === 'rhumbid' ? `    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+${supportsLanguageQuery ? `    const requestedLanguage = new URLSearchParams(location.search).get('lang');
     let preferredLanguage = '${defaultLanguage}';
     try { preferredLanguage = localStorage.getItem('site-language-v2') || preferredLanguage; } catch {}
     const language = requestedLanguage === 'es' || requestedLanguage === 'en' ? requestedLanguage : preferredLanguage;

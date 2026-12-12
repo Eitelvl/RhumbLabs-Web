@@ -11,17 +11,18 @@ const apps = [
   { name: 'RhumbNav', icon: '/images/rhumbnav-app-icon.png', path: '/rhumbnav/delete-account' },
   { name: 'Pogo', icon: '/images/pogo-app-icon.png', path: '/pogo/delete-account' },
   { name: 'Capta', icon: '/images/capta-app-icon.png', path: '/capta/delete-account' },
+  { name: 'Rhumb ID', icon: '/images/rhumbid-app-icon.png', path: 'https://rhumb-id.web.app/delete-account' },
 ];
 
 const email = 'support@rhumblabs.com';
 const request = {
   en: {
     subject: 'Account and Data Deletion Request',
-    body: 'I would like to request the deletion of my account and associated data.\n\nApp name (RhumbNav, Pogo or Capta):\nEmail associated with my account:',
+    body: 'I would like to request the deletion of my account and associated data.\n\nApp name (RhumbNav, Pogo, Capta or Rhumb ID):\nEmail associated with my account:',
   },
   es: {
     subject: 'Solicitud de eliminación de cuenta y datos',
-    body: 'Quiero solicitar la eliminación de mi cuenta y los datos asociados.\n\nNombre de la app (RhumbNav, Pogo o Capta):\nCorreo asociado a mi cuenta:',
+    body: 'Quiero solicitar la eliminación de mi cuenta y los datos asociados.\n\nNombre de la app (RhumbNav, Pogo, Capta o Rhumb ID):\nCorreo asociado a mi cuenta:',
   },
 };
 
@@ -48,7 +49,7 @@ export default function DeleteAccountPage() {
           </div>
           <PageIntro
             title="Account and data deletion"
-            description="Delete your RhumbNav, Pogo or Capta account in the app, or request deletion by email."
+            description="Delete your RhumbNav, Pogo, Capta or Rhumb ID account in the app, or request deletion by email."
           />
 
           <div className="marketing-band grid gap-4 md:grid-cols-2">
@@ -65,6 +66,10 @@ export default function DeleteAccountPage() {
                 <div>
                   <dt className="font-semibold">Capta</dt>
                   <dd className="text-text-secondary">Open Settings → Your Capta account → Delete my account, then verify your identity.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">Rhumb ID</dt>
+                  <dd className="text-text-secondary">Open Profile → Settings → Delete account, then verify your identity.</dd>
                 </div>
               </dl>
             </section>
@@ -87,7 +92,7 @@ export default function DeleteAccountPage() {
 
           <section className="marketing-band mt-8" aria-labelledby="deletion-details">
             <h2 id="deletion-details" className="text-xl mb-2">What each app deletes and keeps</h2>
-            <ul className="grid gap-3 sm:grid-cols-3">
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {apps.map(({ name, icon, path }) => (
                 <li key={name}>
                   <Link to={path} className="linear-card flex items-center gap-3 p-3 hover:bg-card-element">

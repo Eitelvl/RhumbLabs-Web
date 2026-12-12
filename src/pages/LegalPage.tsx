@@ -27,6 +27,7 @@ const products: LegalGroupInfo[] = [
     documents: [
       ['Privacy Policy', '/legal/capta/privacy-policy'],
       ['Terms of Use', '/legal/capta/terms-of-use'],
+      ['Subscription & Refund Policy', '/legal/capta/subscription-refund-policy'],
     ],
   },
   {
@@ -41,7 +42,7 @@ const products: LegalGroupInfo[] = [
     documents: [
       ['Privacy Policy', '/legal/rhumbid/privacy-policy'],
       ['Terms of Use', '/legal/rhumbid/terms-of-use'],
-      ['Account Deletion', 'https://rhumb-id.web.app/delete-account'],
+      ['Subscription & Refund Policy', '/legal/rhumbid/subscription-refund-policy'],
     ],
   },
   {

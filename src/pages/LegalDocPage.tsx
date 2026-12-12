@@ -38,7 +38,7 @@ export default function LegalDocPage() {
   const isCapta = pathParts.includes('capta');
   const isRhumbId = pathParts.includes('rhumbid');
   const requestedLanguage = new URLSearchParams(search).get('lang');
-  const documentLanguage = isRhumbId && (requestedLanguage === 'en' || requestedLanguage === 'es')
+  const documentLanguage = (isRhumbId || isCapta) && (requestedLanguage === 'en' || requestedLanguage === 'es')
     ? requestedLanguage
     : language;
   const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId;
