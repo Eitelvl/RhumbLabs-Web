@@ -12,6 +12,7 @@ const navigationSections: Record<string, string> = {
   '/products': 'products',
   '/rhumbnav': 'products',
   '/pogo': 'products',
+  '/rhumbid': 'products',
   '/aris': 'products',
 };
 

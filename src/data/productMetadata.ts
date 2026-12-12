@@ -1,9 +1,20 @@
 import type { Language } from '../context/LanguageContext';
 import type { Product } from './products';
 
-type Metadata = { title: string; summary: string };
+export type ProductMetadata = { title: string; summary: string; socialImage?: string };
 
 export const productMetadata = {
+  '/rhumbid': {
+    en: {
+      title: 'Rhumb ID — Digital business cards | Rhumb Labs',
+      summary: 'Create digital business cards and share them with a QR code, NFC tag, or web link.',
+      socialImage: 'https://www.rhumblabs.com/images/rhumbid/social-card-v1.png',
+    },
+    es: {
+      title: 'Rhumb ID — Tarjetas de presentación digitales | Rhumb Labs',
+      summary: 'Crea tarjetas de presentación digitales y compártelas por QR, NFC o enlace web.',
+    },
+  },
   '/aris': {
     en: {
       title: 'Aris — Meeting assistant | Rhumb Labs',
@@ -34,4 +45,4 @@ export const productMetadata = {
       summary: 'Planifica vuelos, navega en VFR y lleva tu bitácora digital de piloto con RhumbNav.',
     },
   },
-} satisfies Record<Product['route'], Record<Language, Metadata>>;
+} satisfies Record<Product['route'], Record<Language, ProductMetadata>>;

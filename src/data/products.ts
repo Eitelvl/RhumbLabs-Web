@@ -1,4 +1,4 @@
-import { AudioLines, FileText, Lock, Mic, Award, BookOpen, Calculator, ChartNoAxesCombined, ClipboardList, IdCard, Map, type LucideIcon } from 'lucide-react';
+import { AudioLines, FileText, Lock, Mic, Award, BookOpen, Calculator, ContactRound, ChartNoAxesCombined, ClipboardList, IdCard, Map, QrCode, type LucideIcon } from 'lucide-react';
 
 export type Screenshot = { light: string; dark?: string; alt: string };
 export type ScreenshotGallery = [Screenshot, Screenshot, ...Screenshot[]];
@@ -6,7 +6,7 @@ type Feature = { icon: LucideIcon; title: string; description: string };
 
 export type Product = {
   name: string;
-  route: '/rhumbnav' | '/pogo' | '/aris';
+  route: '/rhumbnav' | '/pogo' | '/aris' | '/rhumbid';
   device?: 'window';
   terms?: boolean;
   category: string;
@@ -180,4 +180,34 @@ export const aris: Product = {
   ],
 };
 
-export const products = [rhumbNav, pogo, aris];
+const rhumbIdScreenshots: ScreenshotGallery = [
+  { light: '/images/rhumbid/screenshots/cards-light.webp', dark: '/images/rhumbid/screenshots/cards-dark.webp', alt: 'Three cards for different settings' },
+  { light: '/images/rhumbid/screenshots/share-light.webp', dark: '/images/rhumbid/screenshots/share-dark.webp', alt: 'Professional card ready to share' },
+  { light: '/images/rhumbid/screenshots/qr-light.webp', dark: '/images/rhumbid/screenshots/qr-dark.webp', alt: 'Share a card with a QR code' },
+  { light: '/images/rhumbid/screenshots/contacts-light.webp', dark: '/images/rhumbid/screenshots/contacts-dark.webp', alt: 'Contacts saved in Rhumb ID' },
+  { light: '/images/rhumbid/screenshots/profile-light.webp', dark: '/images/rhumbid/screenshots/profile-dark.webp', alt: 'John Rhumb’s profile' },
+];
+
+export const rhumbId: Product = {
+  name: 'Rhumb ID',
+  route: '/rhumbid',
+  terms: true,
+  category: 'Digital business cards',
+  icon: '/images/rhumbid-app-icon.png',
+  summary: 'Create digital business cards and share them by QR, NFC, or link.',
+  tagline: 'Designed to connect.',
+  overview: 'Keep a card for work, a card for personal introductions, and a card for the things you do outside work.',
+  highlights: ['Multiple cards', 'QR and NFC sharing', 'Public links', 'Private account backup'],
+  action: 'Explore Rhumb ID',
+  headline: 'The right card for every introduction.',
+  description: 'Build cards for different parts of your life. Choose what to show and let people open the card in their browser.',
+  preview: [rhumbIdScreenshots[0], rhumbIdScreenshots[2], rhumbIdScreenshots[4]],
+  gallery: rhumbIdScreenshots,
+  features: [
+    { icon: IdCard, title: 'Choose what you share', description: 'Make separate professional and personal cards with the links and details you choose.' },
+    { icon: QrCode, title: 'Share in person or online', description: 'Let someone scan your QR code, tap a compatible NFC tag, or open a link directly.' },
+    { icon: ContactRound, title: 'Keep your contacts together', description: 'Save contact details in one place and enable a private backup to recover them on another device.' },
+  ],
+};
+
+export const products = [rhumbNav, pogo, aris, rhumbId];
