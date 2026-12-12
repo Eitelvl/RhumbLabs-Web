@@ -18,7 +18,7 @@ const companyDocuments = [
 
 export default function LegalDocPage() {
   const { language } = useLanguage();
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
   const pathParts = pathname.split('/').filter(Boolean);
   
   // Format the title and strip any .html suffix
@@ -36,7 +36,12 @@ export default function LegalDocPage() {
   const isPogo = pathParts.some(p => p.toLowerCase().includes('pogo'));
   const isAris = pathParts.some(part => /^aris(?:-|$)/i.test(part));
   const isCapta = pathParts.includes('capta');
-  const usesLocalizedDocs = isAris || isPogo || isCapta;
+  const isRhumbId = pathParts.includes('rhumbid');
+  const requestedLanguage = new URLSearchParams(search).get('lang');
+  const documentLanguage = isRhumbId && (requestedLanguage === 'en' || requestedLanguage === 'es')
+    ? requestedLanguage
+    : language;
+  const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId;
   const isCompany = pathParts.some(p => p.toLowerCase().includes('company'));
 
   let subtitle = 'Rhumb Labs';
@@ -53,6 +58,9 @@ export default function LegalDocPage() {
   } else if (isCapta) {
     subtitle = 'Capta';
     filenamePrefix = 'capta-';
+  } else if (isRhumbId) {
+    subtitle = 'Rhumb ID';
+    filenamePrefix = 'rhumbid-';
   } else if (isCompany) {
     subtitle = 'Rhumb Labs';
     filenamePrefix = 'company-';
@@ -60,7 +68,7 @@ export default function LegalDocPage() {
 
   // Format title for display
   const displayTitle = rawTitle === 'company-legal' ? 'Legal information' : rawTitle
-    .replace(/^(pogo-|rhumbnav-|aris-|capta-|company-)/i, '')
+    .replace(/^(pogo-|rhumbnav-|aris-|capta-|rhumbid-|company-)/i, '')
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ')
@@ -71,14 +79,14 @@ export default function LegalDocPage() {
   // Candidate 1: /src/data/legal/${filenamePrefix}${cleanTitle}.md
   // Candidate 2: /src/data/legal/${cleanTitle}.md
   // Candidate 3: Fuzzy matching across doc keys
-  const cleanTitle = rawTitle.replace(/^(pogo-|rhumbnav-|aris-|capta-|company-)/i, '');
+  const cleanTitle = rawTitle.replace(/^(pogo-|rhumbnav-|aris-|capta-|rhumbid-|company-)/i, '');
   
   let content: string | null = null;
-  const pathCandidates = isAris || isCapta ? [
-    `/src/data/legal/${filenamePrefix}${cleanTitle}-${language}.md`,
+  const pathCandidates = isAris || isCapta || isRhumbId ? [
+    `/src/data/legal/${filenamePrefix}${cleanTitle}-${documentLanguage}.md`,
   ] : [
     ...(isPogo && (cleanTitle === 'privacy-policy' || cleanTitle === 'terms-of-use')
-      ? [`/src/data/legal/pogo-${cleanTitle}-${language}.md`]
+      ? [`/src/data/legal/pogo-${cleanTitle}-${documentLanguage}.md`]
       : []),
     `/src/data/legal/${filenamePrefix}${cleanTitle}.md`,
     `/src/data/legal/${rawTitle}.md`,
@@ -92,12 +100,12 @@ export default function LegalDocPage() {
     }
   }
 
-  if (!content && !isAris && !isCapta) {
+  if (!content && !isAris && !isCapta && !isRhumbId) {
     // Try fuzzy match
     const entries = Object.entries(docs);
     for (const [key, value] of entries) {
       const lowerKey = key.toLowerCase();
-      if (lowerKey.startsWith('/src/data/legal/aris-') || lowerKey.startsWith('/src/data/legal/capta-')) continue;
+      if (/^\/src\/data\/legal\/(aris|capta|rhumbid)-/.test(lowerKey)) continue;
       const lowerClean = cleanTitle.toLowerCase();
       if (
         (isPogo && lowerKey.includes('pogo') && lowerKey.includes(lowerClean)) ||
@@ -110,6 +118,8 @@ export default function LegalDocPage() {
     }
   }
 
+  const documentTitle = content?.match(/^# (.+)$/m)?.[1] ?? displayTitle;
+
   const sections = (content ?? '').split('\n').flatMap((line, index) => {
     const heading = line.match(/^## +(.+?)\s*$/);
     return heading ? [{ title: heading[1], line: index + 1 }] : [];
@@ -117,11 +127,11 @@ export default function LegalDocPage() {
   const sectionIds = new Map(sections.map(({ line, id }) => [line, id]));
 
   useEffect(() => {
-    if (!isCapta) return;
+    if (!isCapta && !isRhumbId) return;
     const previous = document.title;
-    document.title = `${content?.match(/^# (.+)$/m)?.[1] ?? displayTitle} | Rhumb Labs`;
+    document.title = `${documentTitle} | Rhumb Labs`;
     return () => { document.title = previous; };
-  }, [content, displayTitle, isCapta]);
+  }, [documentTitle, isCapta, isRhumbId]);
 
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
@@ -133,7 +143,7 @@ export default function LegalDocPage() {
       <main className="marketing-page">
         <header className="marketing-band page-intro legal-document-header">
           <ActionLink to="/legal" icon={ArrowLeft} variant="inline" className="marketing-back">Back to Legal Center</ActionLink>
-          <h1>{displayTitle}</h1>
+          <h1 data-i18n-ignore={isRhumbId || undefined}>{isRhumbId ? documentTitle : displayTitle}</h1>
           <p className="legal-document-brand"><Building2 size={16} aria-hidden /><span>{subtitle}</span></p>
           {isCompany && companyDocuments.some(([slug]) => slug === rawTitle) && (
             <nav className="marketing-actions legal-company-nav" aria-label="Company documents">
@@ -156,14 +166,14 @@ export default function LegalDocPage() {
             {sections.length > 0 && (
               <nav className="linear-card legal-document-index" aria-label="On this page">
                 <h2 className="marketing-label"><List size={17} aria-hidden />On this page</h2>
-                <ul data-i18n-ignore={usesLocalizedDocs ? true : undefined} lang={usesLocalizedDocs ? language : undefined}>
+                <ul data-i18n-ignore={usesLocalizedDocs ? true : undefined} lang={usesLocalizedDocs ? documentLanguage : undefined}>
                   {sections.map(({ title, id }) => (
                     <li key={id}><a href={`#${id}`}><span>{title}</span><ArrowDownRight size={15} aria-hidden /></a></li>
                   ))}
                 </ul>
               </nav>
             )}
-            <article lang={usesLocalizedDocs ? language : undefined} data-i18n-ignore={usesLocalizedDocs ? true : undefined}
+            <article lang={usesLocalizedDocs ? documentLanguage : undefined} data-i18n-ignore={usesLocalizedDocs ? true : undefined}
               className="markdown-body prose dark:prose-invert prose-slate legal-document-copy max-w-none
                          prose-headings:text-text-primary prose-p:text-text-secondary prose-li:text-text-secondary
                          prose-strong:text-text-primary">

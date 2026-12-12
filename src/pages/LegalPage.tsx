@@ -37,6 +37,14 @@ const products: LegalGroupInfo[] = [
     ],
   },
   {
+    name: 'Rhumb ID', icon: '/images/rhumbid-app-icon.png',
+    documents: [
+      ['Privacy Policy', '/legal/rhumbid/privacy-policy'],
+      ['Terms of Use', '/legal/rhumbid/terms-of-use'],
+      ['Account Deletion', 'https://rhumb-id.web.app/delete-account'],
+    ],
+  },
+  {
     name: 'RhumbNav', icon: '/images/rhumbnav-app-icon.png',
     documents: [
       ['Privacy Policy', '/legal/rhumbnav/privacy-policy'],

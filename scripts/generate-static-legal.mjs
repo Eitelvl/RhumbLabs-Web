@@ -19,6 +19,16 @@ const products = [
   { id: 'pogo', name: 'Pogo', documents: ['privacy-policy', 'terms-of-use'] },
   { id: 'aris', name: 'Aris', documents: ['privacy-policy', 'terms-of-use', 'third-party-notices'] },
   {
+    id: 'rhumbid',
+    name: 'Rhumb ID',
+    documents: ['privacy-policy', 'terms-of-use'],
+    routes: {
+      'privacy-policy': 'legal/rhumbid/privacy-policy',
+      'terms-of-use': 'legal/rhumbid/terms-of-use',
+    },
+    defaultLanguage: 'es',
+  },
+  {
     id: 'capta',
     name: 'Capta',
     documents: ['privacy-policy', 'terms-of-use', 'delete-account'],
@@ -64,7 +74,12 @@ function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, docume
     [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
   </style>`}
   <script>
-    try { document.documentElement.dataset.language = localStorage.getItem('site-language-v2') === '${otherLanguage}' ? '${otherLanguage}' : '${defaultLanguage}'; document.documentElement.lang = document.documentElement.dataset.language; } catch {}
+${id === 'rhumbid' ? `    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    let preferredLanguage = '${defaultLanguage}';
+    try { preferredLanguage = localStorage.getItem('site-language-v2') || preferredLanguage; } catch {}
+    const language = requestedLanguage === 'es' || requestedLanguage === 'en' ? requestedLanguage : preferredLanguage;
+    document.documentElement.dataset.language = language === 'en' ? 'en' : 'es';
+    document.documentElement.lang = document.documentElement.dataset.language;` : `    try { document.documentElement.dataset.language = localStorage.getItem('site-language-v2') === '${otherLanguage}' ? '${otherLanguage}' : '${defaultLanguage}'; document.documentElement.lang = document.documentElement.dataset.language; } catch {}`}
   </script>
   <link rel="stylesheet" href="/styles/standalone-2000.css">${isDeletion ? `
   <link rel="stylesheet" href="/styles/capta-deletion.css">` : ''}
