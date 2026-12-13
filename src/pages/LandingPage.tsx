@@ -4,7 +4,7 @@ import { useLocation } from 'react-router-dom';
 import TopBar from '../components/TopBar';
 import Footer from '../components/Footer';
 import { ActionLink, SiteCallout } from '../components/MarketingElements';
-import { ProductDirectory } from '../components/ProductPresentation';
+import { ProductSpotlight } from '../components/ProductPresentation';
 
 export default function LandingPage() {
   const { hash, key } = useLocation();
@@ -29,10 +29,10 @@ export default function LandingPage() {
         </section>
         <section id="products" className="marketing-band home-products">
           <header className="marketing-section-heading">
-            <h2 className="marketing-section-title">Our Products</h2>
+            <h2 className="marketing-section-title">Explore our products</h2>
             <ActionLink to="/products" variant="inline" icon={ArrowRight}>View catalog</ActionLink>
           </header>
-          <ProductDirectory />
+          <ProductSpotlight />
         </section>
         <SiteCallout id="about" title="Have a project in mind?" description="Tell us what you want to build.">
           <ActionLink to="/contact" variant="primary">Let’s talk</ActionLink>

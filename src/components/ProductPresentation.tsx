@@ -1,6 +1,5 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Check, ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ArrowLeft, Check, ChevronRight } from 'lucide-react';
 import { products, type Product, type Screenshot } from '../data/products';
 import { productMetadata } from '../data/productMetadata';
 import { useLanguage } from '../context/LanguageContext';
@@ -12,7 +11,7 @@ import { SafeImage } from './SafeImage';
 import TopBar from './TopBar';
 import Footer from './Footer';
 
-function ProductName({ product, heading: Heading }: { product: Product; heading: 'h2' | 'h3' | 'p' }) {
+function ProductName({ product, heading: Heading }: { product: Product; heading: 'h2' | 'p' }) {
   return (
     <div className="product-name">
       <SafeImage src={product.icon} alt="" width={48} height={48} />
@@ -93,19 +92,38 @@ function ProductDetails({ product }: { product: Product }) {
   );
 }
 
-export function ProductDirectory() {
+export function ProductSpotlight() {
+  const [product, setProduct] = useState<Product>(products[0]);
+  const panelId = useId();
+  const titleId = `${panelId}-title`;
+  const screenshots = product.device === 'window' ? product.spotlightPreview : product.preview;
+
   return (
-    <ul className="product-directory" role="list">
-      {products.map(product => (
-        <li key={product.route}>
-          <Link className="product-directory-link" to={product.route}>
-            <ProductName product={product} heading="h3" />
+    <>
+      <article className="linear-card product-spotlight" id={panelId} aria-labelledby={titleId}>
+        <div className="product-spotlight-copy">
+          <span className="marketing-label">{product.category}</span>
+          <h3 id={titleId}>{product.name}</h3>
+          <div>
+            <p>{product.headline}</p>
             <p>{product.summary}</p>
-            <span className="product-directory-arrow"><ArrowRight size={17} aria-hidden /></span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+          </div>
+          <ActionLink to={product.route} variant="primary">{product.action}</ActionLink>
+        </div>
+        <div className="product-preview">
+          <DevicePreview screenshots={screenshots} device={product.device} dark={product.cardTheme !== 'light'} />
+        </div>
+      </article>
+      <div className="product-spotlight-options" role="group" aria-label="Choose a product">
+        {products.map(option => (
+          <button key={option.route} type="button" aria-pressed={option === product}
+            aria-controls={panelId} onClick={() => setProduct(option)}>
+            <SafeImage src={option.icon} alt="" width={28} height={28} />
+            <span>{option.name}</span>
+          </button>
+        ))}
+      </div>
+    </>
   );
 }
 
@@ -122,8 +140,8 @@ export function ProductGrid() {
           <div className="product-preview">
             <DevicePreview
               screenshots={product.preview}
-              device={product.device ?? 'phone'}
-              dark={(product.cardTheme ?? 'dark') === 'dark'}
+              device={product.device}
+              dark={product.cardTheme !== 'light'}
             />
           </div>
           <ProductDetails product={product} />
@@ -183,7 +201,7 @@ export function ProductPage({ product, heroActions, supportActions, children }: 
           </div>
           <HeroProductPreview
             screenshots={product.preview}
-            device={product.device ?? 'phone'}
+            device={product.device}
             previewId={previewId}
             themeToggle={themeToggle}
           />

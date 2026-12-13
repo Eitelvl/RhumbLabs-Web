@@ -4,10 +4,17 @@ export type Screenshot = { light: string; dark?: string; alt: string };
 export type ScreenshotGallery = [Screenshot, Screenshot, ...Screenshot[]];
 type Feature = { icon: LucideIcon; title: string; description: string };
 
+type ProductPreviews =
+  | { device: 'phone'; preview: [Screenshot, Screenshot, Screenshot] }
+  | {
+      device: 'window';
+      preview: [Screenshot, ...Screenshot[]];
+      spotlightPreview: [Screenshot, Screenshot];
+    };
+
 export type Product = {
   name: string;
   route: '/rhumbnav' | '/pogo' | '/aris' | '/rhumbid' | '/capta';
-  device?: 'window';
   cardTheme?: 'light' | 'dark';
   terms?: boolean;
   category: string;
@@ -19,10 +26,9 @@ export type Product = {
   action: string;
   headline: string;
   description: string;
-  preview: [Screenshot, ...Screenshot[]];
   features: Feature[];
   gallery: ScreenshotGallery;
-};
+} & ProductPreviews;
 
 const rhumbNavScreenshots: ScreenshotGallery = [
   { light: '/images/rhumbnav/screenshots/01-santiago-aeronautical-map.webp', alt: 'Santiago aeronautical map' },
@@ -43,6 +49,7 @@ const rhumbNavScreenshots: ScreenshotGallery = [
 export const rhumbNav: Product = {
   name: 'RhumbNav',
   route: '/rhumbnav',
+  device: 'phone',
   category: 'Aviation',
   icon: '/images/rhumbnav-app-icon.png',
   summary: 'Flight planning, VFR navigation, and a digital logbook.',
@@ -94,6 +101,7 @@ const pogoScreenshots: ScreenshotGallery = [
 export const pogo: Product = {
   name: 'Pogo',
   route: '/pogo',
+  device: 'phone',
   category: 'Climbing',
   icon: '/images/pogo-app-icon.png',
   summary: 'Log your bouldering sessions and track your progress.',
@@ -156,6 +164,7 @@ export const aris: Product = {
   headline: arisTagline,
   description: 'Aris lives in your Mac’s menu bar. It records your microphone and system audio from any meeting app, including Zoom, Google Meet, Teams, Discord, and browser calls. It only records when you start it and never joins the call.',
   preview: [arisScreenshots[2]],
+  spotlightPreview: [arisScreenshots[2], arisScreenshots[1]],
   gallery: arisScreenshots,
   features: [
     {
@@ -192,6 +201,7 @@ const rhumbIdScreenshots: ScreenshotGallery = [
 export const rhumbId: Product = {
   name: 'Rhumb ID',
   route: '/rhumbid',
+  device: 'phone',
   terms: true,
   category: 'Digital business cards',
   icon: '/images/rhumbid-app-icon.png',
@@ -225,6 +235,7 @@ const captaScreenshots: ScreenshotGallery = [
 export const capta: Product = {
   name: 'Capta',
   route: '/capta',
+  device: 'phone',
   cardTheme: 'light',
   terms: true,
   category: 'Real estate',
@@ -246,4 +257,4 @@ export const capta: Product = {
   ],
 };
 
-export const products = [rhumbNav, pogo, aris, rhumbId, capta];
+export const products = [rhumbNav, pogo, capta, rhumbId, aris] as const;
