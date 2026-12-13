@@ -1,4 +1,4 @@
-import { AudioLines, FileText, Lock, Mic, Award, BookOpen, Calculator, ContactRound, ChartNoAxesCombined, ClipboardList, IdCard, Map, QrCode, type LucideIcon } from 'lucide-react';
+import { AudioLines, FileText, Lock, Mic, Award, BookOpen, Calculator, ContactRound, ChartNoAxesCombined, ClipboardList, House, IdCard, Map, QrCode, WifiOff, type LucideIcon } from 'lucide-react';
 
 export type Screenshot = { light: string; dark?: string; alt: string };
 export type ScreenshotGallery = [Screenshot, Screenshot, ...Screenshot[]];
@@ -6,7 +6,7 @@ type Feature = { icon: LucideIcon; title: string; description: string };
 
 export type Product = {
   name: string;
-  route: '/rhumbnav' | '/pogo' | '/aris' | '/rhumbid';
+  route: '/rhumbnav' | '/pogo' | '/aris' | '/rhumbid' | '/capta';
   device?: 'window';
   terms?: boolean;
   category: string;
@@ -210,4 +210,38 @@ export const rhumbId: Product = {
   ],
 };
 
-export const products = [rhumbNav, pogo, aris, rhumbId];
+const captaScreenshots: ScreenshotGallery = [
+  { light: '/images/capta/screenshots/01-captaciones-light.webp', dark: '/images/capta/screenshots/01-captaciones-dark.webp', alt: 'Property records in Capta' },
+  { light: '/images/capta/screenshots/03-captacion-rapida-light.webp', dark: '/images/capta/screenshots/03-captacion-rapida-dark.webp', alt: 'Quick property form' },
+  { light: '/images/capta/screenshots/04-ficha-completa-light.webp', dark: '/images/capta/screenshots/04-ficha-completa-dark.webp', alt: 'Full property form' },
+  { light: '/images/capta/screenshots/06-compartir-pdf-light.webp', dark: '/images/capta/screenshots/06-compartir-pdf-dark.webp', alt: 'Share a property PDF' },
+  { light: '/images/capta/screenshots/05-compartir-texto-light.webp', dark: '/images/capta/screenshots/05-compartir-texto-dark.webp', alt: 'Edit and share listing text' },
+  { light: '/images/capta/screenshots/08-checklist-light.webp', dark: '/images/capta/screenshots/08-checklist-dark.webp', alt: 'Listing checklist' },
+  { light: '/images/capta/screenshots/07-tasacion-light.webp', dark: '/images/capta/screenshots/07-tasacion-dark.webp', alt: 'Property valuation screen' },
+  { light: '/images/capta/screenshots/02-nueva-captacion-light.webp', dark: '/images/capta/screenshots/02-nueva-captacion-dark.webp', alt: 'Start a new property record' },
+];
+
+export const capta: Product = {
+  name: 'Capta',
+  route: '/capta',
+  terms: true,
+  category: 'Real estate',
+  icon: '/images/capta-app-icon.png',
+  summary: 'Record properties on site and share listings as PDFs or text.',
+  tagline: 'Property records from the first visit.',
+  overview: 'Capta helps real estate agents record property details during a visit and prepare a listing for sale or rent.',
+  highlights: ['Quick and full property forms', 'Listing checklist', 'PDF and editable listing text', 'Offline after signing in'],
+  action: 'Explore Capta',
+  headline: 'From property visit to listing.',
+  description: 'Use Capta on site to record property details, check what’s missing, and prepare a PDF or editable listing text to share.',
+  preview: [captaScreenshots[0], captaScreenshots[2], captaScreenshots[3]],
+  gallery: captaScreenshots,
+  features: [
+    { icon: House, title: 'Record a property on site', description: 'Start with the essentials or use the full form for the address, area, features, and sale or rental price.' },
+    { icon: ClipboardList, title: 'Check what’s missing', description: 'Use the checklist to see which details you still need before publishing the listing.' },
+    { icon: FileText, title: 'Share a PDF or listing text', description: 'Edit the listing text, export a PDF for clients, or generate an internal PDF for your own records. Text and PDFs are generated in Spanish.' },
+    { icon: WifiOff, title: 'Work offline in the field', description: 'After you sign in, you can record properties without internet access. Your property records are stored on your device.' },
+  ],
+};
+
+export const products = [rhumbNav, pogo, aris, rhumbId, capta];

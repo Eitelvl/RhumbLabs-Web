@@ -113,10 +113,11 @@ export function ProductGrid({ catalog = false }: { catalog?: boolean }) {
   );
 }
 
-export function ProductPage({ product, heroActions, children }: {
+export function ProductPage({ product, heroActions, supportActions, children }: {
   product: Product;
   heroActions: ReactNode;
-  children: ReactNode;
+  supportActions?: ReactNode;
+  children?: ReactNode;
 }) {
   const { language } = useLanguage();
   const { title, summary } = productMetadata[product.route][language];
@@ -191,6 +192,7 @@ export function ProductPage({ product, heroActions, children }: {
         <SiteCallout title="Support and privacy" description={product.terms ? 'Find help and read the app’s privacy policy and terms of use.' : 'Find help and read the app’s privacy policy.'}>
           <ActionLink to={`/legal${product.route}/privacy-policy`}>Privacy</ActionLink>
           {product.terms && <ActionLink to={`/legal${product.route}/terms-of-use`}>Terms</ActionLink>}
+          {supportActions}
           <ActionLink to="/contact" variant="primary">Get help</ActionLink>
         </SiteCallout>
       </main>

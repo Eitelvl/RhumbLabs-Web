@@ -13,6 +13,7 @@ import ProductsPage from './pages/ProductsPage';
 import RhumbNavPage from './pages/RhumbNavPage';
 import PogoPage from './pages/PogoPage';
 import RhumbIdPage from './pages/RhumbIdPage';
+import CaptaPage from './pages/CaptaPage';
 import ArisPage from './pages/ArisPage';
 import PogoDeleteAccountPage from './pages/PogoDeleteAccountPage';
 import RhumbNavDeleteAccountPage from './pages/RhumbNavDeleteAccountPage';
@@ -55,6 +56,7 @@ export default function App() {
             <Route path="/rhumbnav-delete-account" element={<RhumbNavDeleteAccountPage />} />
             <Route path="/pogo" element={<PogoPage />} />
             <Route path="/rhumbid" element={<RhumbIdPage />} />
+            <Route path="/capta" element={<CaptaPage />} />
             <Route path="/aris" element={<ArisPage />} />
             <Route path="/aris/privacy" element={<LegalDocPage />} />
             <Route path="/aris/privacy-policy" element={<LegalDocPage />} />

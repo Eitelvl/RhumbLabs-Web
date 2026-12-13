@@ -4,6 +4,17 @@ import type { Product } from './products';
 export type ProductMetadata = { title: string; summary: string; socialImage?: string };
 
 export const productMetadata = {
+  '/capta': {
+    en: {
+      title: 'Capta — Property listings for real estate agents | Rhumb Labs',
+      summary: 'Record property details on site, check what’s missing, and share listings as PDFs or editable text.',
+      socialImage: 'https://www.rhumblabs.com/images/capta/social-card-v1.png',
+    },
+    es: {
+      title: 'Capta — Fichas inmobiliarias | Rhumb Labs',
+      summary: 'Registra propiedades en terreno, revisa los datos pendientes y comparte fichas en PDF o como texto editable.',
+    },
+  },
   '/rhumbid': {
     en: {
       title: 'Rhumb ID — Digital business cards | Rhumb Labs',

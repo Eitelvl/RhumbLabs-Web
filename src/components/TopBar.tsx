@@ -14,6 +14,7 @@ const navigationSections: Record<string, string> = {
   '/pogo': 'products',
   '/rhumbid': 'products',
   '/aris': 'products',
+  '/capta': 'products',
 };
 
 export default function TopBar() {
@@ -94,6 +95,7 @@ export default function TopBar() {
                 <Link to="/rhumbnav" className="px-4 py-2 rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-card-element transition-colors">RhumbNav</Link>
                 <Link to="/pogo" className="px-4 py-2 rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-card-element transition-colors">Pogo</Link>
                 <Link to="/aris" className="px-4 py-2 rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-card-element transition-colors">Aris</Link>
+                <Link to="/capta" className="px-4 py-2 rounded-xl text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-card-element transition-colors">Capta</Link>
               </div>
             </div>
           </div>
@@ -151,6 +153,7 @@ export default function TopBar() {
                   <Link to="/rhumbnav" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-text-secondary hover:text-text-primary">RhumbNav</Link>
                   <Link to="/pogo" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-text-secondary hover:text-text-primary">Pogo</Link>
                   <Link to="/aris" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-text-secondary hover:text-text-primary">Aris</Link>
+                  <Link to="/capta" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-text-secondary hover:text-text-primary">Capta</Link>
                 </div>
               </div>
               <Link to="/about" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-medium text-text-secondary hover:text-text-primary">About</Link>
