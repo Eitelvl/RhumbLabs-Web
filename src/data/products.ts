@@ -8,6 +8,7 @@ export type Product = {
   name: string;
   route: '/rhumbnav' | '/pogo' | '/aris' | '/rhumbid' | '/capta';
   device?: 'window';
+  cardTheme?: 'light' | 'dark';
   terms?: boolean;
   category: string;
   icon: string;
@@ -224,6 +225,7 @@ const captaScreenshots: ScreenshotGallery = [
 export const capta: Product = {
   name: 'Capta',
   route: '/capta',
+  cardTheme: 'light',
   terms: true,
   category: 'Real estate',
   icon: '/images/capta-app-icon.png',

@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
-import { ArrowLeft, Check, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { products, type Product, type Screenshot } from '../data/products';
 import { productMetadata } from '../data/productMetadata';
 import { useLanguage } from '../context/LanguageContext';
@@ -92,21 +93,40 @@ function ProductDetails({ product }: { product: Product }) {
   );
 }
 
-export function ProductGrid({ catalog = false }: { catalog?: boolean }) {
+export function ProductDirectory() {
   return (
-    <div className={`product-grid${catalog ? ' product-grid-catalog' : ''}`}>
+    <ul className="product-directory" role="list">
+      {products.map(product => (
+        <li key={product.route}>
+          <Link className="product-directory-link" to={product.route}>
+            <ProductName product={product} heading="h3" />
+            <p>{product.summary}</p>
+            <span className="product-directory-arrow"><ArrowRight size={17} aria-hidden /></span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function ProductGrid() {
+  return (
+    <div className="product-grid">
       {products.map(product => (
         <article className="linear-card product-card" data-product={product.name} key={product.name}>
           <div className="product-card-copy">
-            <ProductName product={product} heading={catalog ? 'h2' : 'h3'} />
-            <p>{catalog ? product.tagline : product.summary}</p>
-            {catalog && <Highlights product={product} />}
+            <ProductName product={product} heading="h2" />
+            <p>{product.summary}</p>
             <ActionLink to={product.route}>{product.action}</ActionLink>
           </div>
           <div className="product-preview">
-            <DevicePreview screenshots={product.preview} device={product.device ?? 'phone'} dark />
+            <DevicePreview
+              screenshots={product.preview}
+              device={product.device ?? 'phone'}
+              dark={(product.cardTheme ?? 'dark') === 'dark'}
+            />
           </div>
-          {!catalog && <ProductDetails product={product} />}
+          <ProductDetails product={product} />
         </article>
       ))}
     </div>

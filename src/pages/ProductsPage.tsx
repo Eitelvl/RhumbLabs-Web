@@ -9,7 +9,7 @@ export default function ProductsPage() {
       <TopBar />
       <main className="marketing-page">
         <PageIntro title="Our Products" description="Explore the apps we build at Rhumb Labs." />
-        <div className="marketing-band product-catalog"><ProductGrid catalog /></div>
+        <div className="marketing-band product-catalog"><ProductGrid /></div>
         <SiteCallout title="Have a project in mind?" description="Tell us what you want to build.">
           <ActionLink to="/contact" variant="primary">Let’s talk</ActionLink>
         </SiteCallout>
