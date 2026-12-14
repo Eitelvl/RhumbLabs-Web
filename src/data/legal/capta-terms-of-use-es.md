@@ -1,6 +1,6 @@
 # Términos y condiciones de uso de Capta
 
-Última actualización: 6 de diciembre de 2026
+Última actualización: 14 de diciembre de 2026
 
 Estos Términos regulan el uso de Capta ("la Aplicación"), operada por Rhumb Labs SpA ("la Empresa"), RUT 78.415.842-K, con domicilio en Santiago, Región Metropolitana, Chile. Contacto: [support@rhumblabs.com](mailto:support@rhumblabs.com).
 
@@ -14,7 +14,7 @@ Capta no publica en portales, no intermedia operaciones inmobiliarias y no prest
 
 ## 2. Cuenta
 
-- El Usuario debe tener al menos 18 años y entregar un correo válido.
+- El Usuario debe tener 18 años o más y entregar un correo válido.
 - El acceso puede hacerse con correo y contraseña, con Google o con Sign in with Apple.
 - El Usuario debe proteger sus credenciales y avisar a soporte si detecta un uso no autorizado.
 - El Usuario puede solicitar la eliminación de su cuenta desde la [página de eliminación de Capta](/capta/delete-account).
@@ -62,3 +62,13 @@ Publicaremos la versión actualizada y comunicaremos los cambios relevantes ante
 ## 11. Ley aplicable
 
 Estos Términos se rigen por las leyes de Chile. Cuando sea aplicable la [Ley N.º 19.496](https://www.bcn.cl/leychile/navegar?idNorma=1160403), puedes acudir al SERNAC o al tribunal competente según las reglas legales. En la contratación electrónica se aplican las reglas sobre información previa y confirmación del contrato, y el derecho de retracto cuando proceda. Para consultas o reclamos sobre Capta, puedes escribir a [support@rhumblabs.com](mailto:support@rhumblabs.com).
+
+## 12. Capta Premium
+
+La descarga de Capta es gratuita. El plan gratis permite guardar hasta cinco captaciones por cuenta en cada dispositivo e incluye checklist, texto de publicación y PDF comercial.
+
+Capta Premium habilita captaciones ilimitadas, tasación por comparables, ficha interna y firma del corredor en el PDF comercial.
+
+En Chile, el precio inicial de Capta Premium en App Store es de $4.990 CLP al mes con renovación automática. La tienda muestra el precio vigente y la confirmación de compra. En Google Play, Capta Premium está sujeto a disponibilidad.
+
+Consulta la [Política de suscripción y reembolso de Capta](/legal/capta/subscription-refund-policy?lang=es) para ver cómo gestionar la renovación, cancelar la suscripción y solicitar un reembolso.

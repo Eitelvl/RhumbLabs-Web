@@ -29,12 +29,17 @@ export const captaDeletionCopy = {
     emailBody: 'I would like to delete my Capta account and associated data.\n\nEmail associated with my account: ',
     data: 'Data deletion and retention',
     deleted: 'What we delete',
-    cloud: 'Your Capta account, broker profile and record of legal acceptance are deleted.',
+    cloud: 'Your Capta account and its associated data in Firebase, including your broker profile and record of legal acceptance, are deleted.',
     local: 'Deleting from the app also removes that account’s listings and preferences from the phone you use to delete it.',
     retained: 'What may remain',
     records: 'We may keep a record of your request for as long as needed to process it, document completion and meet applicable legal obligations.',
     copies: 'Listings on other devices, exported files and shared copies are managed separately. An email request does not clear listings from your phone.',
     confirmation: 'Support will verify your account, respond within the applicable legal timeframe and confirm when deletion is complete.',
+    subscription: 'Capta Premium subscription',
+    renewal: 'If you have an active subscription, it stays active when you delete your Capta account. To stop future renewals, cancel it in the store where you subscribed.',
+    appleCancellation: { label: 'App Store cancellation instructions', url: 'https://support.apple.com/en-us/118428' },
+    googleCancellation: { label: 'Google Play cancellation instructions', url: 'https://support.google.com/googleplay/answer/7018481?hl=en' },
+    subscriptionDeletion: 'To request deletion of subscription data managed in RevenueCat, send a separate request to',
     privacy: 'Read Capta’s privacy policy',
   },
   es: {
@@ -62,12 +67,17 @@ export const captaDeletionCopy = {
     emailBody: 'Quiero eliminar mi cuenta de Capta y sus datos asociados.\n\nCorreo asociado a mi cuenta: ',
     data: 'Eliminación y conservación de datos',
     deleted: 'Datos que se eliminan',
-    cloud: 'Se eliminan tu cuenta de Capta, tu perfil de corredor y la constancia de aceptación de los documentos legales.',
+    cloud: 'Se eliminan tu cuenta de Capta y sus datos asociados en Firebase, incluidos tu perfil de corredor y la constancia de aceptación de los documentos legales.',
     local: 'Al eliminar desde la app también se borran las captaciones y preferencias de esa cuenta en el teléfono desde el que haces el trámite.',
     retained: 'Datos que pueden conservarse',
     records: 'Podemos conservar el registro de la solicitud durante el tiempo necesario para tramitarla, acreditar su cumplimiento y atender las obligaciones legales aplicables.',
     copies: 'Las captaciones de otros dispositivos, los archivos exportados y las copias compartidas se gestionan por separado. Una solicitud por correo no borra las captaciones de tu teléfono.',
     confirmation: 'Soporte verificará tu cuenta, responderá dentro del plazo legal aplicable y te confirmará cuando termine el borrado.',
+    subscription: 'Suscripción Capta Premium',
+    renewal: 'Si tienes una suscripción activa, seguirá activa al eliminar tu cuenta de Capta. Para evitar futuras renovaciones, cancélala en la tienda donde la contrataste.',
+    appleCancellation: { label: 'Instrucciones de cancelación en App Store', url: 'https://support.apple.com/es-cl/118428' },
+    googleCancellation: { label: 'Instrucciones de cancelación en Google Play', url: 'https://support.google.com/googleplay/answer/7018481?hl=es-419' },
+    subscriptionDeletion: 'Para pedir que se eliminen los datos de suscripción administrados en RevenueCat, envía una solicitud por separado a',
     privacy: 'Ver la política de privacidad de Capta',
   },
 };
@@ -125,6 +135,18 @@ export function CaptaDeletionContent({ language }: { language: Language }) {
             <ul><li>{copy.records}</li><li>{copy.copies}</li></ul>
           </div>
         </div>
+        <section>
+          <h3>{copy.subscription}</h3>
+          <ul>
+            <li>{copy.renewal}</li>
+            <li>
+              <a className="underline" href={copy.appleCancellation.url}>{copy.appleCancellation.label}</a>
+              {' · '}
+              <a className="underline" href={copy.googleCancellation.url}>{copy.googleCancellation.label}</a>
+            </li>
+            <li>{copy.subscriptionDeletion} <a className="underline" href={`mailto:${supportEmail}`}>{supportEmail}</a>.</li>
+          </ul>
+        </section>
         <p className="capta-deletion-note">{copy.confirmation}</p>
         <a className="capta-deletion-privacy" href="/legal/capta/privacy-policy">{copy.privacy}</a>
       </section>

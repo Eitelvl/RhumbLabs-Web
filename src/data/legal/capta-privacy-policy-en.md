@@ -9,6 +9,7 @@ Processing is governed by Chilean [Law No. 19,628 on the protection of private l
 ## 1. Data we process and where it comes from
 
 - **Account.** Email address, account ID and authentication data. If you choose Google or Apple, we receive the information needed to identify the account from that provider, such as your name if available. Apple may use a relay email address.
+- **Technical data for authentication and security.** Google Sign-In may process user and device identifiers and service usage data. Firebase may process user identifiers and technical diagnostics. reCAPTCHA may process device identifiers, interaction signals, crash reports, and performance metrics. This data helps authenticate you, prevent abuse, diagnose issues, and keep the services working.
 - **Broker profile.** Your name, and your phone number and brokerage or office if you choose to fill in those fields. Completing this profile is optional.
 - **Listings.** Information you enter about properties, such as address, municipality, size, features, price, notes and comparables. This also includes the owner's name and phone number if you add them.
 - **Location.** If you request location and grant permission, the App reads the device coordinates and may save them with the listing. If you request an address from the coordinates, the device's geocoding service may process them. You can enter the address manually.
@@ -61,4 +62,4 @@ To exercise your rights, email [support@rhumblabs.com](mailto:support@rhumblabs.
 
 We use encrypted connections, Firebase authentication and account-level access controls. If a security incident affects personal data, we will provide any notices required under applicable law.
 
-Capta is intended for people aged 18 and over. We will post updates here and seek acceptance again where required.
+Capta is intended for people aged 18 or older. We will post updates here and seek acceptance again where required.

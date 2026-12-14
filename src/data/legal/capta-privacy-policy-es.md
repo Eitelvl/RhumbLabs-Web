@@ -9,6 +9,7 @@ El tratamiento se rige por la [Ley N.º 19.628 sobre protección de la vida priv
 ## 1. Datos que tratamos y su origen
 
 - **Cuenta.** Correo electrónico, identificador de cuenta y datos de autenticación. Si eliges Google o Apple, recibimos de ese proveedor los datos necesarios para identificar la cuenta, como el nombre si está disponible. Apple puede usar una dirección de correo de retransmisión.
+- **Datos técnicos de autenticación y seguridad.** Google Sign-In puede procesar identificadores de usuario y de dispositivo, además de datos de uso del servicio. Firebase puede procesar identificadores de usuario y diagnósticos técnicos. reCAPTCHA puede procesar identificadores de dispositivo, señales de interacción, informes de fallos y métricas de rendimiento. Estos datos ayudan a autenticarte, prevenir abusos, diagnosticar problemas y mantener el funcionamiento de los servicios.
 - **Perfil del corredor.** Nombre y, si decides completar esos campos, teléfono y corredora u oficina. Completar este perfil es opcional.
 - **Captaciones.** Información que ingresas sobre propiedades, como dirección, comuna, superficies, características, precio, observaciones y comparables. Si los registras, también el nombre y teléfono del propietario.
 - **Ubicación.** Si solicitas usar la ubicación y otorgas el permiso, la Aplicación lee las coordenadas del dispositivo y puede guardarlas con la captación. Si solicitas una dirección a partir de las coordenadas, el servicio de geocodificación del dispositivo puede procesarlas. Puedes ingresar la dirección manualmente.
@@ -61,4 +62,4 @@ Para ejercerlos escribe a [support@rhumblabs.com](mailto:support@rhumblabs.com),
 
 Usamos conexiones cifradas, autenticación de Firebase y reglas de acceso por cuenta. Ante incidentes que afecten datos personales, efectuaremos los avisos exigidos por la legislación aplicable.
 
-Capta está dirigida a personas mayores de 18 años. Publicaremos las actualizaciones aquí y solicitaremos una nueva aceptación cuando corresponda.
+Capta está dirigida a personas de 18 años o más. Publicaremos las actualizaciones aquí y solicitaremos una nueva aceptación cuando corresponda.

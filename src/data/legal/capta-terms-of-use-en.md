@@ -1,6 +1,6 @@
 # Capta terms and conditions of use
 
-Last updated: 6 December 2026
+Last updated: 14 December 2026
 
 These Terms govern the use of Capta ("the App"), operated by Rhumb Labs SpA ("the Company"), Chilean tax ID (RUT) 78.415.842-K, domiciled in Santiago, Metropolitan Region, Chile. Contact: [support@rhumblabs.com](mailto:support@rhumblabs.com).
 
@@ -14,7 +14,7 @@ Capta does not publish to property portals, does not broker real estate transact
 
 ## 2. Account
 
-- The User must be at least 18 years old and provide a valid email.
+- The User must be 18 or older and provide a valid email.
 - Access is available with email and password, Google or Sign in with Apple.
 - The User must protect their credentials and notify support if they detect unauthorized use.
 - The User can request account deletion through the [Capta account deletion page](/capta/delete-account).
@@ -62,3 +62,13 @@ We will publish the updated version and communicate material changes before appl
 ## 11. Governing law
 
 These Terms are governed by Chilean law. Where [Law No. 19,496](https://www.bcn.cl/leychile/navegar?idNorma=1160403) applies, you may contact SERNAC or bring a claim before the court with jurisdiction under Chilean law. Electronic contracts are subject to the rules on pre-contract information and confirmation, as well as the right of withdrawal where applicable. For questions or complaints about Capta, contact [support@rhumblabs.com](mailto:support@rhumblabs.com).
+
+## 12. Capta Premium
+
+Capta is free to download. The free plan lets you save up to five listings per account on each device and includes a checklist, listing copy, and a commercial PDF.
+
+Capta Premium unlocks unlimited listings, comparable-based valuations, an internal listing sheet, and the broker’s signature on the commercial PDF.
+
+In Chile, the initial App Store price for Capta Premium is CLP 4,990 per month with automatic renewal. The store displays the current price and purchase confirmation. Capta Premium on Google Play is subject to availability.
+
+See the [Capta Subscription and Refund Policy](/legal/capta/subscription-refund-policy?lang=en) for details on managing renewal, canceling a subscription, and requesting a refund.
