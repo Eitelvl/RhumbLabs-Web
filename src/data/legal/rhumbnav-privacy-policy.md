@@ -1,10 +1,10 @@
 # PRIVACY POLICY
 
-Last update: 12/05/2026
+Last update: 14/12/2026
 
 Effective Date: Upon publication of the Application
 
-This Privacy Policy describes how Rhumb Labs, RUT: 78.415.842-K (the "Company"), based in Santiago, Chile, collects, uses, stores, and protects the personal data of users of the mobile application RhumbNav (the "Application").
+This Privacy Policy describes how Rhumb Labs SpA, RUT: 78.415.842-K (the "Company"), based in Santiago, Chile, collects, uses, stores, and protects the personal data of users of the mobile application RhumbNav (the "Application").
 
 The Company is the data controller responsible for the personal data processed through the Application and can be contacted at: support@rhumblabs.com
 
@@ -44,18 +44,20 @@ The Application requires access to the User's device location to provide navigat
 
 **1.5 Device and Technical Data**
 The Company may automatically collect:
-- Device type and operating system
-- Application version
-- Unique device identifiers
-- Connection and session data for multi-device synchronization
+- Device type, operating system, application version, and device or installation identifiers
+- Connection and session data used for application functionality and security
+- Application interactions and session information through Firebase Analytics
+- Crash reports, error logs, and diagnostic information through Firebase Crashlytics
+
+These data are used for analytics, application functionality, and security. The Company does not use them for advertising.
 
 **1.6 Payment Data**
-Payment transactions are processed exclusively through Google Play Billing or Apple App Store. The Company does not directly collect or store payment card information. Only transaction status and subscription tier are retained by the Company.
+During Early Access, the Application offers no in-app purchases. When RhumbNav Premium becomes available, payments are processed exclusively through Google Play Billing or the Apple App Store. The relevant store supplies purchase and subscription records to RevenueCat, which processes them on behalf of the Company. The Company uses subscription status to manage Premium access. Neither the Company nor RevenueCat receives payment card information from the store. See Section 4.1.
 
 **1.7 Communications Data**
 If the User contacts the Company via email, the Company retains the content of such communications for support and legal purposes.
 
-The categories of data collected may vary depending on the User's subscription tier. Users on the **Free Plan** may have access to limited features, which may result in a reduced scope of data collection. Users on the **Paid Plan** have access to the full range of features described in this Privacy Policy.
+The categories of data collected may vary depending on the User's subscription tier. Users on the **Free Plan** may have access to limited features, which may result in a reduced scope of data collection. During Early Access, all features are available free of charge. After Early Access, some features described in this Privacy Policy will require **RhumbNav Premium**.
 
 ## 2. How We Use Your Data
 
@@ -88,7 +90,7 @@ The Company uses the personal data collected for the following purposes:
 - Retaining data for the periods required by applicable law
 
 **2.6 Communications**
-- Sending service-related notifications, including changes to these Terms or the Privacy Policy
+- Sending service-related notices by email or within the Application, including changes to the Terms of Use or this Privacy Policy
 - Responding to User inquiries submitted through the contact channels provided
 - Sending information about subscription status, renewals, and pricing changes
 
@@ -139,10 +141,10 @@ Users residing in the European Union have the right to know the specific legal b
 
 The Company shares personal data with the following third-party service providers solely to the extent necessary to operate and maintain the Application. The Company does not sell personal data to third parties.
 
-**4.1 Mapbox**
-- **Purpose:** Map rendering and navigation visualization.
-- **Data shared:** Location data and map interaction data.
-- **Privacy Policy:** https://www.mapbox.com/legal/privacy
+**4.1 RevenueCat**
+- **Purpose:** RevenueCat, Inc. (United States), acting as a processor on behalf of the Company, uses the RevenueCat SDK (purchases_flutter) to verify purchases and determine whether RhumbNav Premium is active across the User's devices.
+- **Data shared:** The RhumbNav account identifier (Firebase UID), purchase and subscription history supplied by the store, and technical data including device model, operating system, application version, language, store country, and IP address. RevenueCat does not receive payment card information, logbook data, pilot profile data, or location data.
+- **Privacy Policy:** https://www.revenuecat.com/privacy
 
 **4.2 OpenAIP**
 - **Purpose:** Provision of aeronautical data including airspace information.
@@ -155,8 +157,9 @@ The Company shares personal data with the following third-party service provider
 - **Privacy Policy:** https://ourairports.com/privacy.html
 
 **4.4 Google Firebase / Firestore**
-- **Purpose:** Data storage, real-time synchronization, and user authentication.
-- **Data shared:** Account data, flight and operational data, device, and technical data.
+- **Purpose:** Cloud storage and synchronization of account data through Cloud Firestore. Signed-in Users can also download up to three country map packages through Firebase Storage. Firebase App Check protects these downloads.
+- **Data shared:** Account and saved data synchronized through Firestore, including flight and operational data, along with device and technical data needed to operate Firebase services. The download request exposes the device's IP address to Google. The map is rendered on the device.
+- **Synchronization:** Automatic synchronization runs at most once per day. Users can also select **Sync now** in Settings. Changes are kept on the device between synchronizations. Once RhumbNav Premium is available, cloud synchronization requires Premium. A Free Plan User can restore previously saved cloud data once at sign-in. Subsequent changes are kept on the device and are not uploaded. Existing cloud data is retained if the subscription expires, subject to Section 6.
 - *Note: Firebase services are operated by Google LLC and may store data on servers located outside Chile and the European Union. See Section 5 for further information on international data transfers.*
 - **Privacy Policy:** https://firebase.google.com/support/privacy
 
@@ -167,23 +170,23 @@ The Company shares personal data with the following third-party service provider
 
 **4.6 Google Play Billing**
 - **Purpose:** Processing subscription payments for Android Users.
-- **Data shared:** Transaction status and subscription tier. Payment card information is processed exclusively by Google and is not accessible to the Company.
+- **Data shared:** When Premium purchases are available, Google Play supplies purchase and subscription records to RevenueCat as described in Section 4.1. Payment card information is handled by Google and is not accessible to the Company or RevenueCat.
 - **Privacy Policy:** https://payments.google.com/payments/apis-secure/get_legal_document?ldo=0&ldt=privacynotice
 
 **4.7 Apple App Store**
 - **Purpose:** Processing subscription payments for iOS Users.
-- **Data shared:** Transaction status and subscription tier. Payment card information is processed exclusively by Apple and is not accessible to the Company.
+- **Data shared:** When Premium purchases are available, the App Store supplies purchase and subscription records to RevenueCat as described in Section 4.1. Payment card information is handled by Apple and is not accessible to the Company or RevenueCat.
 - **Privacy Policy:** https://www.apple.com/legal/privacy
 
 **4.8 CheckWX**
-- **Purpose:** Provision of real-time weather data including METARs, TAFs, and other aeronautical meteorological information.
+- **Purpose:** Provision of METAR and TAF reports for reference.
 - **Data shared:** Airport ICAO codes or identifiers manually entered by the User to retrieve weather information. No GPS location data is transmitted to CheckWX. The Company does not share personal identifying information with CheckWX.
-- *Note: Weather data provided through CheckWX is for reference purposes only and does not constitute an official meteorological briefing, as stated in the Aviation Disclaimer of the Terms of Use.*
+- *Note: Weather data provided through CheckWX is for reference purposes only and does not constitute an official meteorological briefing, as stated in the [Aviation Disclaimer](/legal/rhumbnav/aviation-disclaimer).*
 - **Privacy Policy:** https://checkwxapi.com/privacy
 
 **4.9 Firebase Analytics**
 - **Purpose:** Usage analytics, product improvement, and feature measurement.
-- **Data shared:** Anonymized or aggregated usage data, session information, and feature interaction data. No personally identifiable information is shared.
+- **Data shared:** Application interactions, session information, and device or installation identifiers used for analytics and product improvement.
 - **Privacy Policy:** https://firebase.google.com/support/privacy
 
 **4.10 Firebase Crashlytics**
@@ -201,7 +204,7 @@ The Company shares personal data with the following third-party service provider
 - **Data shared:** No confidential user information is stored or processed through this service. Only application-level configuration parameters are managed remotely.
 - **Privacy Policy:** https://firebase.google.com/support/privacy
 
-For further information on how Firebase Analytics and Firebase Crashlytics collect and process data through tracking technologies, see Section 12 of this Privacy Policy.
+For further information on how Firebase Analytics and Firebase Crashlytics process usage and diagnostic data, see Section 12 of this Privacy Policy.
 
 **4.13 General Provisions Regarding Third Parties**
 - The Company selects third-party providers that offer sufficient guarantees regarding data protection.
@@ -211,7 +214,7 @@ For further information on how Firebase Analytics and Firebase Crashlytics colle
 
 ## 5. International Data Transfers
 
-The Company is based in Chile and operates under Chilean law. However, some of the third-party service providers listed in Section 4, Google Firebase and Firestore, store and process data on servers located outside Chile and, in some cases, outside the European Union. The Company has entered into or relies on Data Processing Agreements with each third-party provider where applicable law requires.
+The Company is based in Chile and operates under Chilean law. However, some of the third-party service providers listed in Section 4, including Google Firebase and RevenueCat, may store or process data outside Chile and, where applicable, outside the European Union. The Company has entered into or relies on Data Processing Agreements with each third-party provider where applicable law requires.
 
 **5.1 Transfers Outside Chile**
 The Company applies the safeguards required by the applicable data protection law when transferring personal data outside Chile. Once the amendments introduced by Law No. 21.719 take effect, transfers must meet the requirements of Articles 27 and 28 of Law No. 19.628, including an applicable transfer mechanism.
@@ -232,7 +235,7 @@ The Company does not control the server locations used by third-party providers.
 
 **5.5 List of Countries**
 Where Data May Be Processed Based on the current infrastructure of the Application's third-party providers, personal data may be processed in, but not limited to, the following countries:
-- United States (Google Firebase, Mapbox, CheckWX)
+- United States (Google Firebase, RevenueCat, CheckWX)
 - European Union member states (where Google operates regional servers)
 - Other countries where Google maintains data center infrastructure
 
@@ -244,46 +247,46 @@ The Company retains personal data only for as long as necessary to fulfil the pu
 
 **6.1 Account and Registration Data**
 - Retained for the duration of the User's account.
-- Upon voluntary account deletion, account data will be permanently deleted within a period not exceeding 30 days from the date of deletion request.
+- Deleting the account from Settings in the Application immediately and permanently deletes the account in Firebase Authentication and its data in Firestore. The Company keeps no backup from which the account or its data can be recovered.
 
 **6.2 Pilot Profile and License Data**
 - Retained for the duration of the User's account.
-- Deleted within 30 days of account deletion unless the User requests earlier deletion.
+- In-app account deletion immediately and permanently deletes the pilot profile, licenses, ratings, and medical certificate data associated with the account in Firestore and on the device used to delete the account.
 
 **6.3 Flight and Operational Data**
 - Retained for the duration of the User's account.
-- Upon account deletion, flight logs, flight plans, and related operational data will be permanently deleted within 30 days.
-- Users may export their flight data at any time prior to account deletion using the data export feature available within the Application.
+- In-app account deletion immediately and permanently removes account data from Firestore and the device used to delete the account. On that device, this includes the logbook, aircraft, plans, custom waypoints, checklists, and account settings. Downloaded maps and country packages remain on the device as non-personal data.
+- Before deletion, Users can select **Export my data first** to export the logbook as a CSV file and aircraft in RhumbNav format. This in-app feature requires Premium once Premium is available. Users can always request a copy of their data free of charge by emailing [support@rhumblabs.com](mailto:support@rhumblabs.com).
 
 **6.4 Location Data**
-- Real-time location data used for navigation is not stored on the Company's servers unless explicitly saved by the User as part of a flight plan or log entry.
-- Location data saved as part of a flight plan or log entry is retained for the duration of the User's account and deleted within 30 days of account deletion.
+- Real-time location data used for navigation is processed on the device and is not stored on the Company's servers.
+- Location data saved in a flight plan or logbook entry may be synchronized as described in Section 4.4. It is retained for the duration of the account and deleted immediately and permanently with the associated data when the User deletes the account in the Application.
 
 **6.5 Device and Technical Data**
-- Retained for a maximum of 12 months from the date of collection, after which it is deleted or anonymized.
+- Device and technical data held by the Company are retained for a maximum of 12 months from collection, after which they are deleted or anonymized. Records held in provider systems, including Crashlytics and Analytics records, follow the applicable provider retention policies. The Company responds to emailed deletion requests concerning those records as described in Section 6.11.
 
 **6.6 Payment and Subscription Data**
-- Transaction status and subscription history are retained for a minimum of 6 years from the date of the transaction, in accordance with Chilean tax and accounting regulations.
+- Transaction status and subscription history are retained for a minimum of 6 years from the date of the transaction, in accordance with Chilean tax and accounting regulations. The applicable store and RevenueCat keep their respective purchase and subscription records. Deleting a RhumbNav account does not cancel a store subscription. Users may email [support@rhumblabs.com](mailto:support@rhumblabs.com) to request deletion of subscription data managed in RevenueCat, subject to applicable retention requirements.
 - Payment card information is not stored by the Company. Retention of payment card data is governed exclusively by Google LLC and Apple Inc. under their respective privacy policies.
 
 **6.7 Data Retained for Legal, Security, or Fraud Prevention Purposes**
 - As stated in the User Accounts and Termination sections of the Terms of Use, and in particular in accordance with Section 17 of the Terms of Use governing account termination, certain data may be retained beyond the standard periods described above where necessary for legal proceedings, security investigations, or fraud prevention.
 - In such cases, data will be retained for no longer than 2 years from the date of account deletion or termination, after which it will be permanently deleted.
-- Retention beyond standard periods is permitted only where strictly necessary for legal obligations, security investigations, fraud prevention, technical backups, regulatory compliance, or legal defense purposes.
+- Retention beyond standard periods is permitted only where strictly necessary for legal obligations, security investigations, fraud prevention, regulatory compliance, or legal defense purposes.
 
 **6.8 Communications Data**
 - Emails and support communications are retained for a maximum of 3 years from the date of the communication, for legal defense and quality assurance purposes.
 
 **6.9 Data of Users Under 16**
-- If the Company becomes aware that a User is under the age of 16, all personal data associated with that account will be permanently deleted within 30 days of discovery, without any retention period.
+- If the Company becomes aware that a User is under the age of 16, the account and associated data are permanently deleted upon termination as described in Section 10.2.
 
 **6.10 Anonymized and Aggregated Data**
 - Data that has been fully anonymized or aggregated and can no longer be linked to an individual User is not subject to the retention periods described above and may be retained indefinitely for statistical and operational purposes.
 
 **6.11 User Rights Regarding Retention**
 - Users may request the deletion of their personal data at any time, subject to the exceptions described in this section.
-- Deletion requests can be submitted through the Application or by contacting support@rhumblabs.com
-- The Company will respond to deletion requests within 30 days of receipt.
+- Users can delete their account through the Application or submit a request by emailing [support@rhumblabs.com](mailto:support@rhumblabs.com).
+- The Company responds to emailed deletion requests within 30 days of receipt, or sooner if required by applicable law. This timeframe concerns the response to the request, including requests about records held by service providers. It does not delay in-app account deletion.
 
 ## 7. Data Security
 
@@ -295,7 +298,6 @@ The Company and its service providers implement the following technical security
 - **Encryption at rest:** Personal data stored through Firebase / Firestore is encrypted at rest by Google LLC in accordance with their security standards.
 - **Authentication:** User access is protected through Firebase Authentication, which supports secure credential management and session control.
 - **Access controls:** Access to personal data within the Company is restricted to authorized personnel only, on a need-to-know basis.
-- **Secure backups:** Data backups are performed regularly and stored securely to ensure continuity of service.
 
 **7.2 Organizational Measures**
 - Personal data is accessed only by Company personnel who require it to perform their functions.
@@ -341,13 +343,11 @@ Location data is used exclusively for the following purposes:
 RhumbNav operates with a local-first architecture. Data is processed and stored primarily on the User's device.
 - Real-time location data used for navigation is processed locally on the User's device and is not transmitted to or stored on the Company's servers.
 - Location data is only stored remotely when the User explicitly saves it as part of a flight plan or logbook entry within the Application.
-- Remote backup and synchronization through Firebase / Firestore are performed only when the User activates this functionality, is signed into their account, and has access to the corresponding premium features.
+- Saved flight plans and logbook entries may be synchronized to Firebase / Firestore as described in Section 4.4.
 - Stored location data is subject to the retention periods described in Section 6 of this Privacy Policy.
 
 **8.4 Sharing of Location Data**
-Location data may be shared with Mapbox solely for the purpose of rendering maps and providing navigation services. This sharing is limited to what is necessary for the service. Mapbox's data practices are governed by their own privacy policy, available at https://www.mapbox.com/legal/privacy.
-
-The Company does not share location data with any other third party.
+RhumbMap, the Company's own map engine, renders maps on the device. The Application does not send the device's location to any map provider or query third-party tile servers or OpenStreetMap servers. The only location data sent off the device is information the User saves in a flight plan or logbook entry that is synchronized with the User's account through Firebase as described in Section 4.4.
 
 **8.5 User Control Over Location Data**
 The User always has full control over location permissions:
@@ -377,6 +377,9 @@ RhumbNav does not access the camera continuously or in the background.
 **9.4 Data Shared**
 No personal data is collected or shared through camera usage. QR code content processed by the Application is handled locally on the device and is not transmitted to the Company or any third party.
 
+**9.5 Local Notification Permission**
+On Android 13 and later and on iOS, the Application may request optional notification permission. The Application calculates and schedules reminders for license, rating, and medical certificate expiry on the device using dates in the pilot profile. Android also uses the `RECEIVE_BOOT_COMPLETED` permission to reschedule reminders after the device restarts. The Application does not send reminder data to a server or third party and does not use push or marketing notifications.
+
 ## 10. Minors
 
 **10.1 Age Restriction**
@@ -385,7 +388,7 @@ The Application is not intended for use by individuals under the age of 16. The 
 **10.2 Detection of Minor Users**
 The Company does not currently implement automated age verification mechanisms beyond the User's declaration at registration. However, if the Company becomes aware through any means that a User is under the age of 16, the following actions will be taken:
 - The User's account will be suspended and subsequently terminated.
-- All personal data will be permanently deleted within 30 days of discovery.
+- The Company will permanently delete the account and its associated data upon termination, as described in Section 6.
 - No backup or archived copy of the minor data will be retained beyond what is strictly required by applicable law.
 
 **10.3 Parental or Guardian Notification**
@@ -404,7 +407,7 @@ In jurisdictions where the applicable age threshold differs from 16; the Company
 
 ## 11. User Rights
 
-Users may exercise the rights described below, subject to the conditions of the applicable data protection law. Requests can be sent to support@rhumblabs.com
+Users may exercise the rights described below, subject to applicable data protection law, free of charge by emailing [support@rhumblabs.com](mailto:support@rhumblabs.com).
 
 **11.1 Right of Access**
 The User has the right to obtain confirmation of whether the Company processes their personal data and, if so, to receive a copy of such data along with information about:
@@ -414,12 +417,12 @@ The User has the right to obtain confirmation of whether the Company processes t
 - The applicable retention periods
 - The existence of any automated decision-making
 
-The Company will respond to access requests within 30 days of receipt.
+The User may request access and a copy of their data by email, including if they do not have the Application or a Premium subscription. Section 14.2 sets out the response timeframe.
 
 **11.2 Right to Rectification**
 The User has the right to request the correction of inaccurate or incomplete personal data held by the Company. Some data, such as pilot profiles and license information, can be corrected directly within the Application. For data that cannot be corrected within the Application, the User may submit a rectification request to support@rhumblabs.com
 
-The Company will process rectification requests within 30 days of receipt.
+The Company responds to emailed rectification requests within the timeframe in Section 14.2.
 
 **11.3 Right to Erasure (Right to be Forgotten)**
 The User has the right to request the permanent deletion of their personal data in the following circumstances:
@@ -428,7 +431,7 @@ The User has the right to request the permanent deletion of their personal data 
 - The User objects to processing and there are no overriding legitimate grounds
 - The data has been unlawfully processed
 
-The User may delete their account directly within the Application, which will initiate the deletion process described in Section 6 of this Privacy Policy. For specific data deletion requests, the User may contact support@rhumblabs.com
+The User may permanently delete their account directly from the Application as described in Section 6 of this Privacy Policy. For specific data deletion requests, the User may contact support@rhumblabs.com
 
 The right to erasure does not apply where processing is necessary for:
 - Compliance with a legal obligation
@@ -438,7 +441,7 @@ The right to erasure does not apply where processing is necessary for:
 **11.4 Right to Data Portability**
 The User has the right to receive their personal data in a structured, commonly used, and machine-readable format, and to transmit that data to another service provider where technically feasible.
 
-The Application includes a data export feature that allows Users to export their flight logs and operational data directly. For additional data portability requests, the User may contact support@rhumblabs.com. The Company will fulfill portability requests within 30 days of receipt.
+After Early Access, the Application’s direct export feature will require RhumbNav Premium. Users can exercise their data portability rights free of charge by emailing [support@rhumblabs.com](mailto:support@rhumblabs.com), including if they do not have the Application or a Premium subscription. Section 14.2 sets out the response timeframe.
 
 **11.5 Right to Restriction of Processing**
 The User has the right to request that the Company restricts the processing of their personal data in the following circumstances:
@@ -447,7 +450,7 @@ The User has the right to request that the Company restricts the processing of t
 - The Company no longer needs the data but the User requires it for legal claims
 - The User has objected to processing pending verification of whether the Company's legitimate grounds override the User's interests
 
-During the restriction period, the Company will only store the data and will not process it for any other purpose without the User's consent. The Company will respond to restriction requests within 30 days of receipt.
+During the restriction period, the Company will only store the data and will not process it for any other purpose without the User's consent. The Company responds to emailed restriction requests within the timeframe in Section 14.2.
 
 **11.6 Right to Object**
 The User has the right to object at any time to the processing of their personal data where such processing is based on legitimate interest, as described in Section 3.4 of this Privacy Policy. Upon receiving an objection, the Company will cease processing the data unless it can demonstrate compelling legitimate grounds that override the User's interests, rights, and freedoms.
@@ -475,40 +478,28 @@ To exercise any of the rights described in this section, the User may:
 
 The Company will verify the User's identity before processing any rights request to protect against unauthorized access. Response times follow Section 14.2. If the law allows an extension and the Company needs one, it will notify the User of the extension and explain why.
 
-All rights requests are free of charge. However, if requests are manifestly unfounded or excessive, the Company reserves the right to charge a reasonable administrative fee or to refuse to act on the request.
+All rights requests submitted by email are free of charge.
 
 ## 12. Cookies and Tracking Technologies
 
 **12.1 General Statement**
-The Application is a mobile application and does not use cookies in the traditional sense associated with websites. However, the Application and its third-party service providers may use similar tracking technologies to ensure the correct functioning of the Application and to collect usage data.
+The Application does not use traditional web cookies. The Application and its service providers may process technical identifiers, usage information, and diagnostics for application functionality, security, and analytics.
 
 **12.2 Technologies Used**
-The Application may use the following technologies:
-
-- **Device identifiers:** Unique identifiers associated with the User's device, used for multi-device synchronization and session management through Firebase Authentication.
-- **Session tokens:** Temporary tokens generated upon login to maintain the User's authenticated session within the Application. These tokens expire automatically upon logout or after a defined period of inactivity.
-- **Local storage:** The Application may store data locally on the User's device to enable offline functionality. This data remains on the device and is not transmitted to the Company's servers unless explicitly synchronized by the User. On iOS devices, the Application complies with Apple's App Tracking Transparency framework. Users will be prompted to provide consent for tracking where required by applicable platform policies. Users may revoke tracking consent at any time through the device's Settings.
-- **Analytics and diagnostics:** The Application may use Firebase Analytics or similar tools to collect anonymized usage data, including feature usage patterns, session duration, and error reports. This data is used exclusively for improving the Application and is not linked to individually identifiable Users. Firebase Analytics data is collected in anonymized or aggregated form wherever possible and is not used to identify individual Users.
+- **Device and installation identifiers:** Used for application functionality, session management, diagnostics, analytics, and security.
+- **Session tokens:** Used to maintain authenticated sessions through Firebase Authentication.
+- **Local storage:** Supports offline functionality. Information saved by the User may be synchronized with their account as described in Section 4.4.
+- **Analytics and diagnostics:** Firebase Analytics processes interactions with the Application and session information. Firebase Crashlytics processes crash reports, error logs, and technical information such as application version and installation identifiers.
 
 **12.3 Third-Party Tracking**
-The following third-party providers integrated into the Application may collect data through their own tracking technologies:
-- **Google Firebase:** May collect device identifiers, session data, and anonymized usage statistics. Governed by Google's Privacy Policy at https://policies.google.com/privacy.
-- **Mapbox:** May collect interaction data related to map usage. Governed by Mapbox's Privacy Policy at https://www.mapbox.com/legal/privacy.
-- **Firebase Analytics:** Collects anonymized usage statistics, session data, and feature interaction metrics for product improvement purposes. Governed by Google's Privacy Policy at https://policies.google.com/privacy.
-- **Firebase Crashlytics:** Collects technical device data, error logs, installation identifiers, and application version at the time of a crash for diagnostic and stability purposes. Governed by Google's Privacy Policy at https://policies.google.com/privacy.
-- **Firebase App Check:** Processes device integrity signals to verify application authenticity. No personally identifiable user data is collected. Governed by Google's Privacy Policy at https://policies.google.com/privacy.
-- **Firebase Remote Config:** Manages remote application configuration parameters. Does not collect or store confidential user information. Governed by Google's Privacy Policy at https://policies.google.com/privacy.
-
-The Company does not control the tracking practices of third-party providers beyond the data shared by the Company as described in Section 4 of this Privacy Policy.
+The providers listed in Section 4 may process technical data to perform their services, including analytics, crash reporting, application integrity checks, and subscription verification. RevenueCat data is used to determine Premium access across devices, not for advertising or cross-app tracking.
 
 **12.4 Advertising and Cross-App Tracking**
-The Company does not use tracking technologies for advertising purposes. The Application does not serve advertisements or share data with advertising networks or data brokers. The Application does not engage in cross-app tracking, meaning it does not track the User's activity across other applications or websites for commercial purposes.
+The Application does not serve advertisements or share data with advertising networks or data brokers. The Application does not track Users across other companies' applications or websites and does not request App Tracking Transparency (ATT) permission on iOS.
 
 **12.5 User Control Over Tracking Technologies**
-Users can limit certain tracking technologies through the following means:
-- **Device settings:** Both iOS and Android provide system-level controls to limit app tracking and the use of advertising identifiers. These settings can be accessed through the device's privacy or security settings.
-- **Analytics opt-out:** Where technically available within the Application, Users may opt out of anonymized analytics data collection through the Application's settings.
-- **Local storage:** Data stored locally on the device can be cleared by uninstalling the Application. Note that uninstalling the Application does not automatically delete data stored on the Company's servers, which requires a separate account deletion request.
+- **Analytics opt-out:** Where available in the Application, Users can opt out of analytics collection in Settings.
+- **Local storage:** Local data can be removed by uninstalling the Application. To delete the account and data stored in Firebase, Users can delete the account in the Application or submit a request as described in Section 6.11.
 
 **12.6 Do Not Track**
 The Application does not currently respond to Do Not Track (DNT) signals, as there is no universally accepted standard for how mobile applications should respond to such signals. The Company will monitor developments in this area and update this section accordingly.
@@ -546,8 +537,8 @@ Where changes to this Privacy Policy are required by applicable law or by a deci
 **14.1 Data Controller**
 Contact Information The data controller responsible for personal data processed through the Application is:
 
-Rhumb Labs
-RUT: 78.415.842-k
+Rhumb Labs SpA
+RUT: 78.415.842-K
 Address: Santiago, Chile.
 
 For any questions, requests, or concerns regarding this Privacy Policy or the processing of personal data, the User may contact the Company through: support@rhumblabs.com
@@ -555,7 +546,7 @@ For any questions, requests, or concerns regarding this Privacy Policy or the pr
 **14.2 Response Times**
 The Company is committed to responding to all privacy-related inquiries and requests within the following timeframes:
 - General privacy inquiries: within 15 business days of receipt
-- Rights requests as described in Section 11: within 30 calendar days of receipt or sooner if required by applicable law
+- Rights requests submitted by email as described in Section 11: within 30 calendar days of receipt or sooner if required by applicable law
 - Security breach notifications: as soon as reasonably practicable and within the timeframes required by applicable law
 
 **14.3 Identity Verification**
