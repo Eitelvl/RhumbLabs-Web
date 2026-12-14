@@ -1,6 +1,6 @@
 # Política de privacidad de Capta
 
-Última actualización: 6 de diciembre de 2026
+Última actualización: 14 de diciembre de 2026
 
 Rhumb Labs SpA, RUT 78.415.842-K, con domicilio en Santiago, Región Metropolitana, Chile, es responsable del tratamiento de los datos personales que administra al operar Capta (la «Aplicación»). Puedes contactar al responsable en [support@rhumblabs.com](mailto:support@rhumblabs.com).
 
@@ -13,6 +13,7 @@ El tratamiento se rige por la [Ley N.º 19.628 sobre protección de la vida priv
 - **Captaciones.** Información que ingresas sobre propiedades, como dirección, comuna, superficies, características, precio, observaciones y comparables. Si los registras, también el nombre y teléfono del propietario.
 - **Ubicación.** Si solicitas usar la ubicación y otorgas el permiso, la Aplicación lee las coordenadas del dispositivo y puede guardarlas con la captación. Si solicitas una dirección a partir de las coordenadas, el servicio de geocodificación del dispositivo puede procesarlas. Puedes ingresar la dirección manualmente.
 - **Aceptación y preferencias.** Registramos la versión de los documentos legales y la fecha de aceptación. Las preferencias de la Aplicación, como el tema y el idioma, se guardan en el dispositivo.
+- **Suscripción Capta Premium.** Usamos el identificador de tu cuenta de Capta y los datos de compra que facilita la tienda, como el producto adquirido, el identificador de la transacción, las fechas de compra y renovación, la fecha de vencimiento y el estado de la suscripción.
 - **Soporte y derechos.** Tratamos el correo, la solicitud y los datos que nos entregues para verificarla, atenderla y dejar constancia de la respuesta.
 
 La Aplicación no usa la cámara, el micrófono ni los contactos del dispositivo. Tampoco muestra publicidad ni vende datos personales.
@@ -20,6 +21,8 @@ La Aplicación no usa la cámara, el micrófono ni los contactos del dispositivo
 ## 2. Finalidades y fundamento del tratamiento
 
 Tratamos los datos de cuenta y perfil para autenticarte, administrar tu cuenta y ofrecer las funciones que solicites. La Aplicación usa las captaciones para preparar fichas, textos y estimaciones en el dispositivo. Usamos la información de contacto y de soporte para responder consultas y solicitudes de derechos. Conservamos los antecedentes necesarios para cumplir las obligaciones legales que correspondan.
+
+Usamos los datos de Premium para verificar y restaurar compras, habilitar las funciones del plan, resolver consultas, prevenir fraudes y analizar el rendimiento de las suscripciones. No usamos el historial de compras para publicidad ni para seguir tu actividad en aplicaciones o sitios de otras empresas.
 
 Bajo la Ley N.º 19.628 vigente, tratamos los datos con autorización expresa y registrada del titular cuando la ley la exige, o cuando una ley autoriza el tratamiento. Una vez vigentes las modificaciones de la Ley N.º 21.719, las bases aplicables seguirán la finalidad del tratamiento: ejecución del contrato para prestar el servicio, consentimiento para funciones opcionales como el uso de ubicación, y cumplimiento de obligaciones legales cuando corresponda.
 
@@ -34,6 +37,8 @@ Si registras datos de propietarios, arrendatarios u otras personas, eres respons
 - **En tu dispositivo.** Las captaciones se guardan localmente y pueden consultarse sin conexión. El perfil y la constancia de aceptación también pueden tener una copia local.
 - **Google.** Firebase Authentication administra las cuentas y procesa datos de autenticación en Estados Unidos. El perfil, la constancia de aceptación y los datos de la cuenta almacenados en Cloud Firestore se guardan en Santiago, Chile. La función que elimina esos registros de la nube tras la baja de la cuenta se ejecuta en São Paulo, Brasil, y usa el identificador de la cuenta para realizar el borrado. [Información sobre privacidad y ubicación de los servicios de Firebase](https://firebase.google.com/support/privacy).
 - **Google o Apple.** Si eliges iniciar sesión con uno de ellos, ese proveedor interviene en la autenticación conforme a su respectiva política de privacidad.
+- **Tiendas de aplicaciones.** Apple o Google, según dónde contrates Premium, gestionan el cobro, la facturación, las renovaciones y la cancelación conforme a sus propias políticas. Rhumb Labs y RevenueCat no reciben el número de tu tarjeta ni tus credenciales de pago.
+- **RevenueCat.** RevenueCat, Inc. procesa el identificador de tu cuenta y los datos de compra por cuenta de Rhumb Labs para verificar transacciones y gestionar el acceso a Premium. Puede tratar estos datos fuera de Chile. Recibimos eventos de cambios en la suscripción y sincronizamos el estado de acceso con Firebase para la cuenta correspondiente. [Información sobre el tratamiento de datos de RevenueCat](https://www.revenuecat.com/dpa).
 - **Otros destinatarios.** La geocodificación puede comunicar coordenadas al servicio de ubicación del dispositivo. Si compartes una ficha, se envía a los destinatarios que elijas. Podemos comunicar datos a las autoridades cuando exista una obligación legal.
 
 ## 5. Conservación y eliminación
@@ -41,6 +46,8 @@ Si registras datos de propietarios, arrendatarios u otras personas, eres respons
 Los datos de la cuenta, del perfil y de aceptación se conservan mientras la cuenta esté activa. Puedes solicitar su eliminación desde la [página de eliminación de cuenta de Capta](/capta/delete-account). En las versiones con borrado directo, abre **Configuración → Tu cuenta Capta → Eliminar mi cuenta**.
 
 El borrado desde la Aplicación también elimina las captaciones y preferencias de esa cuenta en ese teléfono. Puedes borrar captaciones individualmente. Una solicitud por correo no borra las fichas que quedaron en tus dispositivos. Las exportaciones, las fichas compartidas y las copias que gestione el sistema del dispositivo se administran por separado.
+
+Los datos de compra se conservan durante el tiempo necesario para gestionar el acceso y atender consultas o reclamaciones, y durante los plazos que exija la ley. Para solicitar la eliminación de los datos de suscripción que administramos en RevenueCat, escribe a [support@rhumblabs.com](mailto:support@rhumblabs.com). Si eliminas tu cuenta de Capta, gestiona por separado la cancelación de la suscripción desde la tienda en la que la contrataste. La tienda administra sus propios registros de compra.
 
 Conservamos el registro de tu solicitud mientras sea necesario para tramitarla, acreditar la respuesta y cumplir las obligaciones legales aplicables.
 
