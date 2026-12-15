@@ -35,12 +35,23 @@ const products = [
     },
     defaultLanguage: 'es',
   },
+  {
+    id: 'yahoraque',
+    name: '¿Y ahora qué? / What Now?',
+    documents: ['privacy-policy', 'terms-of-use', 'delete-account'],
+    routes: {
+      'privacy-policy': 'legal/yahoraque/privacy-policy',
+      'terms-of-use': 'legal/yahoraque/terms-of-use',
+      'delete-account': 'yahoraque/delete-account',
+    },
+    defaultLanguage: 'es',
+  },
 ];
 
 function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, document) {
   const otherLanguage = defaultLanguage === 'es' ? 'en' : 'es';
-  const isDeletion = document === 'delete-account';
-  const supportsLanguageQuery = !isDeletion && (id === 'rhumbid' || id === 'capta');
+  const isDeletion = id === 'capta' && document === 'delete-account';
+  const supportsLanguageQuery = !isDeletion && (id === 'rhumbid' || id === 'capta' || id === 'yahoraque');
   const destination = join(root, 'public', (routes[document] ?? `static-legal/${id}/${document}`) + '.html');
   const titles = legalDocumentTitles[document];
   const sections = Object.fromEntries(['es', 'en'].map(language => {
@@ -48,7 +59,7 @@ function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, docume
       return [language, renderToStaticMarkup(React.createElement(CaptaDeletionContent, { language }))];
     }
     const markdown = readFileSync(join(root, 'src/data/legal', `${id}-${document}-${language}.md`), 'utf8');
-    const content = formatLegalMarkdown(markdown, titles[language], language);
+    const content = id === 'yahoraque' ? markdown : formatLegalMarkdown(markdown, titles[language], language);
     const markup = renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, content));
     return [language, `<article lang="${language}">${markup}</article>`];
   }));

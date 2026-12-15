@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" data-language="es" class="standalone-legal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy / Política de privacidad — ¿Y ahora qué? / What Now? | Rhumb Labs</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
+  </style>
+  <script>
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    let preferredLanguage = 'es';
+    try { preferredLanguage = localStorage.getItem('site-language-v2') || preferredLanguage; } catch {}
+    const language = requestedLanguage === 'es' || requestedLanguage === 'en' ? requestedLanguage : preferredLanguage;
+    document.documentElement.dataset.language = language === 'en' ? 'en' : 'es';
+    document.documentElement.lang = document.documentElement.dataset.language;
+  </script>
+  <link rel="stylesheet" href="/styles/standalone-2000.css">
+</head>
+<body>
+  <header><a href="/legal">Rhumb Labs · ¿Y ahora qué? / What Now?</a><button id="language-toggle" type="button" aria-label="Cambiar a inglés">EN / ES</button></header>
+  <main><article lang="es"><h1>Política de privacidad de ¿Y ahora qué?</h1>
+<p>Rhumb Labs opera ¿Y ahora qué? (What Now? en inglés). Puedes contactar al equipo en <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> para consultas sobre esta política o tus datos.</p>
+<h2>Qué datos tratamos y para qué</h2>
+<p>Puedes jugar como invitado. La app guarda en el dispositivo los nombres de los participantes, sus avatares y el progreso necesario para retomar una partida. Las predicciones de una partida guardada también pueden quedar en el dispositivo. La app no envía el contenido de la partida a Rhumb Labs. Las copias de seguridad del sistema pueden incluir el progreso según la configuración del dispositivo.</p>
+<p>Si creas una cuenta, Firebase Authentication procesa el correo electrónico, el nombre para mostrar, un identificador de cuenta y los datos necesarios para autenticarte y proteger el acceso. Si eliges Google o Apple, ese proveedor procesa el inicio de sesión y devuelve la información de perfil autorizada. Puedes usar Ocultar mi correo electrónico de Apple cuando el proveedor lo ofrezca. Usamos estos datos para gestionar tu acceso, restablecer una contraseña y ayudarte con solicitudes de soporte o eliminación.</p>
+<h2>Cámara, configuración y diagnóstico</h2>
+<p>La cámara es opcional y se usa para crear un avatar temporal. La selfie se guarda en la memoria de caché de la app. No se sube a Rhumb Labs ni se usa para identificar a nadie. Puedes revocar el permiso en los ajustes del dispositivo.</p>
+<p>Firebase Remote Config entrega parámetros de funcionamiento y puede procesar identificadores de instalación e información técnica, como la versión de la app y la plataforma. La copia local de la configuración permite jugar cuando no hay conexión.</p>
+<p>Las opciones de analítica de uso y reportes de errores se gestionan por separado en Ajustes. Están desactivadas de forma predeterminada. Si las habilitas, Google Analytics para Firebase puede recibir eventos generales de uso y Firebase Crashlytics puede recibir información técnica de fallos, como versión, modelo, sistema operativo y trazas. No incluimos nombres, fotos, respuestas de juego ni direcciones de correo en esos eventos. Puedes cambiar tu elección en cualquier momento.</p>
+<h2>Proveedores, transferencias y conservación</h2>
+<p>Google presta los servicios de Firebase. El proveedor de acceso que elijas trata la autenticación conforme a su propia política. Estos proveedores pueden tratar datos fuera de tu país. No vendemos datos de la cuenta ni usamos los datos de la partida para publicidad.</p>
+<p>Los datos de acceso se conservan mientras exista la cuenta y durante el tiempo necesario para resolver obligaciones legales o de seguridad aplicables. Los datos técnicos se conservan según la configuración de los servicios y sus plazos de eliminación. El progreso local puede permanecer hasta que inicies una partida nueva, borres los datos de la app o la desinstales. Los respaldos del sistema siguen sus propios plazos.</p>
+<h2>Tus opciones y derechos</h2>
+<p>Puedes corregir el nombre de tu cuenta en Ajustes y desactivar la analítica o los reportes de errores. Puedes pedir acceso, corrección o eliminación de tus datos, o ejercer otros derechos aplicables, escribiendo a <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a>. Podemos pedirte confirmar que controlas la cuenta para proteger tu información.</p>
+<p>Para eliminarla desde la aplicación, abre Ajustes → Cuenta → Eliminar mi cuenta. Si ya no tienes la app, envía la solicitud al mismo correo de soporte. No envíes contraseñas, códigos ni fotos. Si actualizamos esta política, publicaremos la versión nueva en la aplicación y en la página de privacidad.</p></article><article lang="en"><h1>What Now? Privacy Policy</h1>
+<p>Rhumb Labs operates What Now? (¿Y ahora qué? in Spanish). Contact <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> with questions about this policy or your data.</p>
+<h2>What we handle and why</h2>
+<p>You can play as a guest. The app stores player names, avatars, and the progress needed to resume a game on your device. Predictions in a saved game may also remain on the device. The app does not send game content to Rhumb Labs. System backups may include saved progress, depending on your device settings.</p>
+<p>If you create an account, Firebase Authentication handles your email address, display name, account identifier, and information needed to authenticate you and secure access. If you choose Google or Apple, that provider handles sign-in and returns profile information you authorize. You can use Hide My Email when Apple offers it. We use this information to manage access, reset passwords, and respond to support or deletion requests.</p>
+<h2>Camera, configuration, and diagnostics</h2>
+<p>The camera is optional and takes a selfie for a temporary game avatar. The selfie is cached by the app. Rhumb Labs does not receive it or use it to identify anyone. You can revoke camera access through device settings.</p>
+<p>Firebase Remote Config delivers app settings and may process installation identifiers and technical details, such as app version and platform. The bundled configuration keeps gameplay available when you are offline.</p>
+<p>Usage analytics and crash reports have separate switches in Settings. Both are off by default. If enabled, Google Analytics for Firebase may receive general usage events, and Firebase Crashlytics may receive technical crash details such as app version, device model, operating system, and stack traces. These events do not include player names, photos, game answers, or email addresses. You can change your choices at any time.</p>
+<h2>Providers, transfers, and retention</h2>
+<p>Google provides the Firebase services. The sign-in provider you choose handles authentication under its own privacy policy. These providers may process data outside your country. We do not sell account data or use gameplay data for advertising.</p>
+<p>We retain sign-in data while an account exists and as needed to address applicable legal or security obligations. Technical data follows the service settings and retention periods. Local progress may remain until you start a new game, clear app data, or uninstall the app. System backups follow their own retention schedules.</p>
+<h2>Your choices and rights</h2>
+<p>You can correct your display name in Settings and turn off analytics or crash reporting. To request access, correction, or deletion, or to exercise other applicable rights, contact <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a>. We may need to verify control of the account to protect your information.</p>
+<p>To delete your account inside the app, open Settings → Account → Delete my account. If you no longer have the app, email the same support address. Do not send passwords, codes, or photos. If we update this policy, we will make the current version available in the app and on the privacy page.</p></article></main>
+  <script>
+    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
+</body>
+</html>

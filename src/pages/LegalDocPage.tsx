@@ -38,11 +38,12 @@ export default function LegalDocPage() {
   const isAris = pathParts.some(part => /^aris(?:-|$)/i.test(part));
   const isCapta = pathParts.includes('capta');
   const isRhumbId = pathParts.includes('rhumbid');
+  const isYAhoraQue = pathParts.includes('yahoraque');
   const requestedLanguage = new URLSearchParams(search).get('lang');
-  const documentLanguage = (isRhumbId || isCapta) && (requestedLanguage === 'en' || requestedLanguage === 'es')
+  const documentLanguage = (isRhumbId || isCapta || isYAhoraQue) && (requestedLanguage === 'en' || requestedLanguage === 'es')
     ? requestedLanguage
     : language;
-  const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId;
+  const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId || isYAhoraQue;
   const isCompany = pathParts.some(p => p.toLowerCase().includes('company'));
 
   let subtitle = 'Rhumb Labs';
@@ -62,12 +63,15 @@ export default function LegalDocPage() {
   } else if (isRhumbId) {
     subtitle = 'Rhumb ID';
     filenamePrefix = 'rhumbid-';
+  } else if (isYAhoraQue) {
+    subtitle = '¿Y ahora qué? / What Now?';
+    filenamePrefix = 'yahoraque-';
   } else if (isCompany) {
     subtitle = 'Rhumb Labs';
     filenamePrefix = 'company-';
   }
 
-  const cleanTitle = rawTitle.replace(/^(pogo-|rhumbnav-|aris-|capta-|rhumbid-|company-)/i, '');
+  const cleanTitle = rawTitle.replace(/^(pogo-|rhumbnav-|aris-|capta-|rhumbid-|yahoraque-|company-)/i, '');
   const displayTitle = (legalDocumentTitles[rawTitle] ?? legalDocumentTitles[cleanTitle])?.[documentLanguage] ?? cleanTitle
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -80,7 +84,7 @@ export default function LegalDocPage() {
   // Candidate 2: /src/data/legal/${cleanTitle}.md
   // Candidate 3: Fuzzy matching across doc keys
   let content: string | null = null;
-  const pathCandidates = isAris || isCapta || isRhumbId ? [
+  const pathCandidates = isAris || isCapta || isRhumbId || isYAhoraQue ? [
     `/src/data/legal/${filenamePrefix}${cleanTitle}-${documentLanguage}.md`,
   ] : [
     ...(isPogo && (cleanTitle === 'privacy-policy' || cleanTitle === 'terms-of-use')
@@ -98,12 +102,12 @@ export default function LegalDocPage() {
     }
   }
 
-  if (!content && !isAris && !isCapta && !isRhumbId) {
+  if (!content && !isAris && !isCapta && !isRhumbId && !isYAhoraQue) {
     // Try fuzzy match
     const entries = Object.entries(docs);
     for (const [key, value] of entries) {
       const lowerKey = key.toLowerCase();
-      if (/^\/src\/data\/legal\/(aris|capta|rhumbid)-/.test(lowerKey)) continue;
+      if (/^\/src\/data\/legal\/(aris|capta|rhumbid|yahoraque)-/.test(lowerKey)) continue;
       const lowerClean = cleanTitle.toLowerCase();
       if (
         (isPogo && lowerKey.includes('pogo') && lowerKey.includes(lowerClean)) ||

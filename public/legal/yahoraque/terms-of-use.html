@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" data-language="es" class="standalone-legal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Use / Términos de uso — ¿Y ahora qué? / What Now? | Rhumb Labs</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
+  </style>
+  <script>
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    let preferredLanguage = 'es';
+    try { preferredLanguage = localStorage.getItem('site-language-v2') || preferredLanguage; } catch {}
+    const language = requestedLanguage === 'es' || requestedLanguage === 'en' ? requestedLanguage : preferredLanguage;
+    document.documentElement.dataset.language = language === 'en' ? 'en' : 'es';
+    document.documentElement.lang = document.documentElement.dataset.language;
+  </script>
+  <link rel="stylesheet" href="/styles/standalone-2000.css">
+</head>
+<body>
+  <header><a href="/legal">Rhumb Labs · ¿Y ahora qué? / What Now?</a><button id="language-toggle" type="button" aria-label="Cambiar a inglés">EN / ES</button></header>
+  <main><article lang="es"><h1>Términos de uso de ¿Y ahora qué?</h1>
+<p>¿Y ahora qué? es una aplicación de entretenimiento de Rhumb Labs para elegir planes y jugar de a dos. Al usarla aceptas estos términos. Para consultas, escribe a <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a>.</p>
+<h2>Uso de la app</h2>
+<p>Puedes jugar como invitado o iniciar sesión con un método disponible. Si creas una cuenta, mantén protegidos tus datos de acceso. Puedes cerrar sesión o eliminar tu cuenta desde Ajustes. El juego local puede funcionar sin conexión. Los servicios de autenticación, configuración remota y diagnóstico requieren conexión para intercambiar datos.</p>
+<p>Los retos son voluntarios. Puedes omitir una misión o dejar el juego en cualquier momento. Durante un viaje en automóvil, la persona que conduce debe concentrarse en la conducción. Los pasajeros pueden usar los controles y las dinámicas de observación permitidas. Jueguen las actividades compartidas cuando estén en un lugar seguro y el vehículo esté estacionado.</p>
+<h2>Destinos y servicios externos</h2>
+<p>La app sugiere actividades y lugares. Verifica por separado sus horarios, acceso, requisitos y precios. Si decides contratar una actividad o comprar algo, las condiciones son las del comercio correspondiente. Las dinámicas, los puntos y los premios del juego son para uso personal y no tienen valor monetario.</p>
+<h2>Licencia y conducta</h2>
+<p>Rhumb Labs te concede una licencia personal para usar la app conforme a estos términos y a las condiciones de la tienda desde la que la instalaste. Mantén los avisos de derechos de autor y respeta los derechos de terceros. Usa el servicio de manera lícita y evita acciones que comprometan el acceso de otras personas, abusen de la autenticación o interfieran con la app.</p>
+<h2>Cambios y derechos del consumidor</h2>
+<p>Podemos actualizar las funciones y el contenido del juego. Estos términos se aplican en la medida permitida por la ley. Conservas los derechos que te otorgue la normativa aplicable. La política de privacidad explica el tratamiento de tu información y las opciones para gestionarla.</p></article><article lang="en"><h1>What Now? Terms of Use</h1>
+<p>What Now? is an entertainment app by Rhumb Labs for choosing plans and playing together. Your use of the app is subject to these terms. Contact <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> with questions.</p>
+<h2>Using the app</h2>
+<p>You can play as a guest or sign in with an available method. If you create an account, keep your credentials secure. You can sign out or delete your account in Settings. The local game works offline. Sign-in, remote configuration, and diagnostics need a connection to exchange data.</p>
+<p>Challenges are optional. You can skip a mission or stop playing at any time. In a moving car, the driver must focus on driving. Passengers can handle the controls and take part in suitable observation games. Play shared activities in a safe place with the vehicle parked.</p>
+<h2>Destinations and external services</h2>
+<p>The app suggests activities and venues. Confirm opening times, access, requirements, and prices separately. Any purchase or booking is subject to the provider&#x27;s terms. Game challenges, points, and prizes are for personal use and have no monetary value.</p>
+<h2>License and conduct</h2>
+<p>Rhumb Labs grants you a personal license to use the app under these terms and those of the store from which you installed it. Keep copyright notices intact and respect the rights of others. Use the service lawfully and avoid compromising other people&#x27;s access, abusing sign-in, or interfering with the app.</p>
+<h2>Changes and consumer rights</h2>
+<p>We may update features and game content. These terms apply to the extent permitted by law. You retain all rights granted by applicable consumer law. Our privacy policy explains how we handle your information and your available choices.</p></article></main>
+  <script>
+    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
+</body>
+</html>

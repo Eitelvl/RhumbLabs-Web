@@ -52,6 +52,7 @@ export default function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/support" element={<ContactPage />} />
             <Route path="/rhumbnav" element={<RhumbNavPage />} />
+            <Route path="/yahoraque/delete-account" element={<LegalDocPage />} />
             <Route path="/rhumbnav/delete-account" element={<RhumbNavDeleteAccountPage />} />
             <Route path="/rhumbnav-delete-account" element={<RhumbNavDeleteAccountPage />} />
             <Route path="/pogo" element={<PogoPage />} />
