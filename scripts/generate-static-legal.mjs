@@ -5,16 +5,9 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { CaptaDeletionContent } from '../src/components/CaptaDeletionContent.tsx';
+import { formatLegalMarkdown, legalDocumentTitles } from '../src/data/legalPresentation.ts';
 
 const root = process.cwd();
-
-const titles = {
-  'privacy-policy': 'Privacy Policy / Política de privacidad',
-  'terms-of-use': 'Terms of Use / Términos de uso',
-  'subscription-refund-policy': 'Subscription & Refund Policy / Política de suscripción y reembolso',
-  'delete-account': 'Account Deletion / Eliminación de cuenta',
-  'third-party-notices': 'Third Party Notices / Avisos de terceros',
-};
 
 const products = [
   { id: 'pogo', name: 'Pogo', documents: ['privacy-policy', 'terms-of-use'] },
@@ -49,12 +42,14 @@ function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, docume
   const isDeletion = document === 'delete-account';
   const supportsLanguageQuery = !isDeletion && (id === 'rhumbid' || id === 'capta');
   const destination = join(root, 'public', (routes[document] ?? `static-legal/${id}/${document}`) + '.html');
+  const titles = legalDocumentTitles[document];
   const sections = Object.fromEntries(['es', 'en'].map(language => {
     if (isDeletion) {
       return [language, renderToStaticMarkup(React.createElement(CaptaDeletionContent, { language }))];
     }
     const markdown = readFileSync(join(root, 'src/data/legal', `${id}-${document}-${language}.md`), 'utf8');
-    const markup = renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, markdown));
+    const content = formatLegalMarkdown(markdown, titles[language], language);
+    const markup = renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, content));
     return [language, `<article lang="${language}">${markup}</article>`];
   }));
 
@@ -63,7 +58,7 @@ function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, docume
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${titles[document]} — ${name} | Rhumb Labs</title>${isDeletion ? `
+  <title>${titles.en} / ${titles.es} — ${name} | Rhumb Labs</title>${isDeletion ? `
   <meta name="description" content="Request deletion of your Capta account and associated data. Solicita la eliminación de tu cuenta de Capta y los datos asociados.">` : `
   <style>
     :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }

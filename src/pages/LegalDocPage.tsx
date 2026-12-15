@@ -7,6 +7,7 @@ import TopBar from '../components/TopBar';
 import Footer from '../components/Footer';
 import { ActionLink } from '../components/MarketingElements';
 import { useLanguage } from '../context/LanguageContext';
+import { formatLegalMarkdown, legalDocumentTitles } from '../data/legalPresentation';
 
 // Load all markdown files from /src/data/legal
 const docs = import.meta.glob<string>('/src/data/legal/*.md', { query: '?raw', import: 'default', eager: true });
@@ -66,9 +67,8 @@ export default function LegalDocPage() {
     filenamePrefix = 'company-';
   }
 
-  // Format title for display
-  const displayTitle = rawTitle === 'company-legal' ? 'Legal information' : rawTitle
-    .replace(/^(pogo-|rhumbnav-|aris-|capta-|rhumbid-|company-)/i, '')
+  const cleanTitle = rawTitle.replace(/^(pogo-|rhumbnav-|aris-|capta-|rhumbid-|company-)/i, '');
+  const displayTitle = (legalDocumentTitles[rawTitle] ?? legalDocumentTitles[cleanTitle])?.[documentLanguage] ?? cleanTitle
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ')
@@ -79,8 +79,6 @@ export default function LegalDocPage() {
   // Candidate 1: /src/data/legal/${filenamePrefix}${cleanTitle}.md
   // Candidate 2: /src/data/legal/${cleanTitle}.md
   // Candidate 3: Fuzzy matching across doc keys
-  const cleanTitle = rawTitle.replace(/^(pogo-|rhumbnav-|aris-|capta-|rhumbid-|company-)/i, '');
-  
   let content: string | null = null;
   const pathCandidates = isAris || isCapta || isRhumbId ? [
     `/src/data/legal/${filenamePrefix}${cleanTitle}-${documentLanguage}.md`,
@@ -118,20 +116,22 @@ export default function LegalDocPage() {
     }
   }
 
-  const documentTitle = content?.match(/^# (.+)$/m)?.[1] ?? displayTitle;
+  const displayContent = content && formatLegalMarkdown(content, displayTitle, documentLanguage);
 
-  const sections = (content ?? '').split('\n').flatMap((line, index) => {
+  const sections = (displayContent ?? '').split('\n').flatMap((line, index) => {
     const heading = line.match(/^## +(.+?)\s*$/);
     return heading ? [{ title: heading[1], line: index + 1 }] : [];
   }).map((section, index) => ({ ...section, id: `document-section-${index + 1}` }));
   const sectionIds = new Map(sections.map(({ line, id }) => [line, id]));
 
   useEffect(() => {
-    if (!isCapta && !isRhumbId) return;
+    if (!content) return;
     const previous = document.title;
-    document.title = `${documentTitle} | Rhumb Labs`;
+    document.title = subtitle === 'Rhumb Labs'
+      ? `${displayTitle} | Rhumb Labs`
+      : `${displayTitle} — ${subtitle} | Rhumb Labs`;
     return () => { document.title = previous; };
-  }, [documentTitle, isCapta, isRhumbId]);
+  }, [content, displayTitle, subtitle]);
 
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
@@ -143,7 +143,7 @@ export default function LegalDocPage() {
       <main className="marketing-page">
         <header className="marketing-band page-intro legal-document-header">
           <ActionLink to="/legal" icon={ArrowLeft} variant="inline" className="marketing-back">Back to Legal Center</ActionLink>
-          <h1 data-i18n-ignore={isRhumbId || undefined}>{isRhumbId ? documentTitle : displayTitle}</h1>
+          <h1 lang={documentLanguage} data-i18n-ignore>{displayTitle}</h1>
           <p className="legal-document-brand"><Building2 size={16} aria-hidden /><span>{subtitle}</span></p>
           {isCompany && companyDocuments.some(([slug]) => slug === rawTitle) && (
             <nav className="marketing-actions legal-company-nav" aria-label="Company documents">
@@ -178,10 +178,10 @@ export default function LegalDocPage() {
                          prose-headings:text-text-primary prose-p:text-text-secondary prose-li:text-text-secondary
                          prose-strong:text-text-primary">
               <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
-                h1: ({ node: _node, ...props }) => <h2 className="legal-document-title" {...props} />,
+                h1: ({ node: _node, ...props }) => <h2 className="legal-document-title" lang={documentLanguage} data-i18n-ignore {...props} />,
                 h2: ({ node, ...props }) => <h3 id={sectionIds.get(node?.position?.start.line ?? 0)} {...props} />,
                 h3: ({ node: _node, ...props }) => <h4 {...props} />,
-              }}>{content}</ReactMarkdown>
+              }}>{displayContent}</ReactMarkdown>
             </article>
           </div>
         ) : (
