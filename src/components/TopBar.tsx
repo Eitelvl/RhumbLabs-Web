@@ -10,12 +10,6 @@ const navigationSections: Record<string, string> = {
   '/': 'home',
   '/about': 'about',
   '/contact': 'contact',
-  '/products': 'products',
-  '/rhumbnav': 'products',
-  '/pogo': 'products',
-  '/rhumbid': 'products',
-  '/aris': 'products',
-  '/capta': 'products',
 };
 
 export default function TopBar() {
@@ -33,7 +27,9 @@ export default function TopBar() {
     cleanPath.includes('data-deletion');
 
   const isHomeRoute = cleanPath === '/';
-  const activeSection = isLegalRoute ? 'legal' : navigationSections[cleanPath];
+  const isProductsRoute = cleanPath === '/products' || products.some(({ route }) => route === cleanPath);
+  const activeSection = isLegalRoute ? 'legal' : isProductsRoute ? 'products' : navigationSections[cleanPath];
+  const productsCurrent = isProductsRoute ? 'location' : undefined;
 
   const { language, toggleLanguage } = useLanguage();
   
@@ -87,7 +83,7 @@ export default function TopBar() {
         <div className="site-navigation hidden md:flex items-center gap-8 bg-card-element border border-card-border backdrop-blur-md rounded-full px-6 py-2 shadow-2xl relative">
           <Link to="/#home" onClick={(e) => scrollToSection(e, 'home')} className={getLinkClasses('home')}>Home</Link>
           <div className="site-product-navigation relative group">
-            <Link to="/products" className={`${getLinkClasses('products')} flex items-center gap-1`}>
+            <Link to="/products" aria-current={productsCurrent} className={`${getLinkClasses('products')} flex items-center gap-1`}>
               Products
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="opacity-70 transition-transform group-hover:rotate-180"><path d="m6 9 6 6 6-6"/></svg>
             </Link>
@@ -150,7 +146,7 @@ export default function TopBar() {
             <div className="py-6 px-6 flex flex-col gap-4">
               <Link to="/#home" onClick={(e) => scrollToSection(e, 'home')} className="text-xl font-medium text-text-secondary hover:text-text-primary">Home</Link>
               <div className="flex flex-col gap-2">
-                <Link to="/products" onClick={() => setIsMobileMenuOpen(false)} className="text-xl font-medium text-text-secondary hover:text-text-primary">Products</Link>
+                <Link to="/products" aria-current={productsCurrent} onClick={() => setIsMobileMenuOpen(false)} className={getLinkClasses('products')}>Products</Link>
                 <div className="flex flex-col gap-2 pl-4 border-l-2 border-border-subtle ml-2">
                   {products.map(({ name, route }) => (
                     <Link key={route} to={route} onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium text-text-secondary hover:text-text-primary">

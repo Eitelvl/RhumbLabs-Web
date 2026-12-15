@@ -235,7 +235,7 @@ a.linear-card:hover { border-color: var(--focus); }
   text-transform: uppercase;
 }
 
-.site-navigation .site-nav-active {
+:is(.site-navigation, .site-mobile-menu) .site-nav-active {
   background: var(--accent);
   color: var(--accent-foreground);
   filter: none;
@@ -282,7 +282,7 @@ a.linear-card:hover { border-color: var(--focus); }
 }
 .site-mobile-menu { border-block: 1px dashed var(--border-subtle); }
 .site-mobile-menu a { display: block; }
-.site-mobile-menu a:hover { background: var(--card-element); }
+.site-mobile-menu a:hover:not(.site-nav-active) { background: var(--card-element); }
 .site-footer {
   border-top: 2px solid var(--card-border);
   background: var(--card-element);
