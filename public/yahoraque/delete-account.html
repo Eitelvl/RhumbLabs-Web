@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es" data-language="es" class="standalone-legal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Deletion / Eliminación de cuenta — ¿Y ahora qué? / What Now? | Rhumb Labs</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
+  </style>
+  <script>
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    let preferredLanguage = 'es';
+    try { preferredLanguage = localStorage.getItem('site-language-v2') || preferredLanguage; } catch {}
+    const language = requestedLanguage === 'es' || requestedLanguage === 'en' ? requestedLanguage : preferredLanguage;
+    document.documentElement.dataset.language = language === 'en' ? 'en' : 'es';
+    document.documentElement.lang = document.documentElement.dataset.language;
+  </script>
+  <link rel="stylesheet" href="/styles/standalone-2000.css">
+</head>
+<body>
+  <header><a href="/legal">Rhumb Labs · ¿Y ahora qué? / What Now?</a><button id="language-toggle" type="button" aria-label="Cambiar a inglés">EN / ES</button></header>
+  <main><article lang="es"><h1>Eliminar tu cuenta de ¿Y ahora qué?</h1>
+<h2>Desde la aplicación</h2>
+<p>Abre Ajustes → Cuenta → Eliminar mi cuenta. Confirma la acción y vuelve a identificarte si se te solicita. Eliminaremos el perfil de acceso, incluidos el correo de cuenta, el nombre para mostrar y el identificador de autenticación. Si iniciaste sesión con Apple, también revocaremos la autorización de la app.</p>
+<h2>Si ya no tienes la aplicación</h2>
+<p>Escribe a <a href="mailto:support@rhumblabs.com?subject=Eliminar%20cuenta%20de%20%C2%BFY%20ahora%20qu%C3%A9%3F">support@rhumblabs.com</a> con el asunto «Eliminar cuenta de ¿Y ahora qué?». Indica el correo con el que inicias sesión. Si usas un correo privado de Apple, incluye la dirección asociada a la cuenta si la conoces. Te indicaremos cómo confirmar que eres titular de la cuenta. No envíes contraseñas, códigos ni documentos personales por iniciativa propia.</p>
+<h2>Datos en el dispositivo</h2>
+<p>La eliminación de la cuenta es permanente. Las partidas locales se guardan aparte del perfil de acceso. Puedes borrar los datos de la app en el dispositivo o desinstalarla para quitar esa copia. Las copias de seguridad del sistema pueden tener plazos propios. Los registros que deban conservarse por motivos legales o de seguridad se retendrán solo durante el tiempo aplicable.</p></article><article lang="en"><h1>Delete your What Now? account</h1>
+<h2>In the app</h2>
+<p>Open Settings → Account → Delete my account. Confirm and sign in again if prompted. We will remove the sign-in profile, including the account email, display name, and authentication identifier. If you signed in with Apple, we will also revoke the app authorization.</p>
+<h2>If you no longer have the app</h2>
+<p>Email <a href="mailto:support@rhumblabs.com?subject=Delete%20my%20What%20Now%3F%20account">support@rhumblabs.com</a> with the subject “Delete my What Now? account.” Give the email address you use to sign in. If you use an Apple private relay address, include it if you know it. We will explain how to verify ownership. Do not send passwords, codes, or identity documents unless we have explained a secure verification process.</p>
+<h2>Data on your device</h2>
+<p>Deleting your account is permanent. Local games are stored separately from the sign-in profile. Clear the app&#x27;s data or uninstall it to remove that local copy. Device backups may have separate retention periods. Any records needed for legal or security reasons are kept only for the applicable period.</p></article></main>
+  <script>
+    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
+</body>
+</html>

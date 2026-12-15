@@ -55,6 +55,14 @@ const products: LegalGroupInfo[] = [
       ['Third Party Notices', '/legal/rhumbnav/third-party-notices'],
     ],
   },
+  {
+    name: '¿Y ahora qué? / What Now?', icon: '/images/yahoraque-app-icon.png',
+    documents: [
+      ['Privacy Policy', '/legal/yahoraque/privacy-policy'],
+      ['Terms of Use', '/legal/yahoraque/terms-of-use'],
+      ['Account Deletion', '/yahoraque/delete-account'],
+    ],
+  },
 ];
 
 function LegalDocumentLinks({ documents }: Pick<LegalGroupInfo, 'documents'>) {
