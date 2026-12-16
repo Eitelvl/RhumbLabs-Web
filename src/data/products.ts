@@ -3,9 +3,10 @@ import { AudioLines, FileText, Lock, Mic, Award, BookOpen, Calculator, ContactRo
 export type Screenshot = { light: string; dark?: string; alt: string };
 export type ScreenshotGallery = [Screenshot, Screenshot, ...Screenshot[]];
 type Feature = { icon: LucideIcon; title: string; description: string };
+type PhonePreview = [Screenshot, Screenshot, Screenshot];
 
 type ProductPreviews =
-  | { device: 'phone'; preview: [Screenshot, Screenshot, Screenshot] }
+  | { device: 'phone'; preview: PhonePreview; spotlightPreview?: PhonePreview }
   | {
       device: 'window';
       preview: [Screenshot, ...Screenshot[]];
@@ -60,6 +61,7 @@ export const rhumbNav: Product = {
   headline: 'Plan and navigate with clarity.',
   description: 'RhumbNav is a new light EFB shaped by real flight experience, bringing flight planning, navigation, and in-flight awareness into one seamless experience.',
   preview: [rhumbNavScreenshots[0], rhumbNavScreenshots[6], rhumbNavScreenshots[8]],
+  spotlightPreview: [rhumbNavScreenshots[5], rhumbNavScreenshots[6], rhumbNavScreenshots[8]],
   gallery: rhumbNavScreenshots,
   features: [
     {

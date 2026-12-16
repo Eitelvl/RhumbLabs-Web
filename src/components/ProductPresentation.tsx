@@ -96,7 +96,7 @@ export function ProductSpotlight() {
   const [product, setProduct] = useState<Product>(products[0]);
   const panelId = useId();
   const titleId = `${panelId}-title`;
-  const screenshots = product.device === 'window' ? product.spotlightPreview : product.preview;
+  const screenshots = product.spotlightPreview ?? product.preview;
 
   return (
     <>
@@ -151,17 +151,18 @@ export function ProductGrid() {
   );
 }
 
-export function ProductPage({ product, heroActions, supportActions, children }: {
+export function ProductPage({ product, heroActions, supportActions, initialScreenshotTheme = 'light', children }: {
   product: Product;
   heroActions: ReactNode;
   supportActions?: ReactNode;
+  initialScreenshotTheme?: 'light' | 'dark';
   children?: ReactNode;
 }) {
   const { language } = useLanguage();
   const { title, summary } = productMetadata[product.route][language];
   const previewId = useId();
   const trackId = `${product.name.toLowerCase()}-screenshot-track`;
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(initialScreenshotTheme === 'dark');
   const themeToggle: ScreenshotThemeToggleProps = {
     dark,
     onToggle: () => setDark(value => !value),

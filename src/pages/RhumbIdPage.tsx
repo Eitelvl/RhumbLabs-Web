@@ -7,7 +7,20 @@ export default function RhumbIdPage() {
     <ProductPage
       product={rhumbId}
       heroActions={(
-        <ActionLink to="https://rhumb-id.web.app" variant="primary">Open web beta</ActionLink>
+        <>
+          <ActionLink
+            to="https://play.google.com/store/apps/details?id=com.rhumbid.rhumblabs"
+            variant="primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Google Play</ActionLink>
+          <ActionLink
+            to="https://apps.apple.com/mx/app/rhumb-id/id6845588693"
+            target="_blank"
+            rel="noopener noreferrer"
+          >App Store</ActionLink>
+          <ActionLink to="https://rhumb-id.web.app" variant="inline">Open web app</ActionLink>
+        </>
       )}
     >
       <div className="marketing-band">

@@ -4,7 +4,7 @@ import { rhumbNav } from '../data/products';
 
 export default function RhumbNavPage() {
   return (
-    <ProductPage product={rhumbNav} heroActions={
+    <ProductPage product={rhumbNav} initialScreenshotTheme="dark" heroActions={
       <span className="product-status marketing-label"><Smartphone size={16} aria-hidden />Coming Soon on Android and iOS</span>
     }>
       <section className="marketing-band app-note">
