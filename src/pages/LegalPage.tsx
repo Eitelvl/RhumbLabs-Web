@@ -56,7 +56,7 @@ const products: LegalGroupInfo[] = [
     ],
   },
   {
-    name: '¿Y ahora qué? / What Now?', icon: '/images/yahoraque-app-icon.png',
+    name: '¿Y ahora qué?', icon: '/images/yahoraque-app-icon.png',
     documents: [
       ['Privacy Policy', '/legal/yahoraque/privacy-policy'],
       ['Terms of Use', '/legal/yahoraque/terms-of-use'],
