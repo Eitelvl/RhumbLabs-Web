@@ -31,19 +31,19 @@ export type Product = {
 } & ProductPreviews;
 
 const rhumbNavScreenshots: ScreenshotGallery = [
-  { light: '/images/rhumbnav/screenshots/01-santiago-aeronautical-map.webp', alt: 'Santiago aeronautical map' },
-  { light: '/images/rhumbnav/screenshots/02-scel-weather.webp', alt: 'SCEL airport weather' },
-  { light: '/images/rhumbnav/screenshots/03-scel-airport-info.webp', alt: 'SCEL airport information' },
-  { light: '/images/rhumbnav/screenshots/04-aircraft-checklists.webp', alt: 'Aircraft checklists' },
-  { light: '/images/rhumbnav/screenshots/05-sctb-navigation-log.webp', alt: 'SCTB navigation log' },
-  { light: '/images/rhumbnav/screenshots/06-valparaiso-santiago-route.webp', alt: 'Valparaíso–Santiago route map' },
-  { light: '/images/rhumbnav/screenshots/07-e6b-flight-computer.webp', alt: 'E6B flight computer' },
-  { light: '/images/rhumbnav/screenshots/08-holding-pattern.webp', alt: 'Holding pattern' },
-  { light: '/images/rhumbnav/screenshots/09-licenses-and-ratings.webp', alt: 'Licenses and ratings' },
-  { light: '/images/rhumbnav/screenshots/10-flight-logbook.webp', alt: 'Flight logbook' },
-  { light: '/images/rhumbnav/screenshots/11-flight-list.webp', alt: 'Flight list' },
-  { light: '/images/rhumbnav/screenshots/12-weight-and-balance-load.webp', alt: 'Weight and balance load details' },
-  { light: '/images/rhumbnav/screenshots/13-weight-and-balance-cg-envelope.webp', alt: 'Weight and balance CG envelope' },
+  { light: '/images/rhumbnav/screenshots/01-santiago-aeronautical-map-v2-light.webp', dark: '/images/rhumbnav/screenshots/01-santiago-aeronautical-map-v2-dark.webp', alt: 'Santiago aeronautical map' },
+  { light: '/images/rhumbnav/screenshots/02-scel-weather-v2-light.webp', dark: '/images/rhumbnav/screenshots/02-scel-weather-v2-dark.webp', alt: 'SCEL airport weather' },
+  { light: '/images/rhumbnav/screenshots/03-scel-airport-info-v2-light.webp', dark: '/images/rhumbnav/screenshots/03-scel-airport-info-v2-dark.webp', alt: 'SCEL airport information' },
+  { light: '/images/rhumbnav/screenshots/04-aircraft-checklists-v2-light.webp', dark: '/images/rhumbnav/screenshots/04-aircraft-checklists-v2-dark.webp', alt: 'Aircraft checklists' },
+  { light: '/images/rhumbnav/screenshots/05-sctb-navigation-log-v2-light.webp', dark: '/images/rhumbnav/screenshots/05-sctb-navigation-log-v2-dark.webp', alt: 'SCTB navigation log' },
+  { light: '/images/rhumbnav/screenshots/06-valparaiso-santiago-route-v2-light.webp', dark: '/images/rhumbnav/screenshots/06-valparaiso-santiago-route-v2-dark.webp', alt: 'Valparaíso–Santiago route map' },
+  { light: '/images/rhumbnav/screenshots/07-e6b-flight-computer-v2-light.webp', dark: '/images/rhumbnav/screenshots/07-e6b-flight-computer-v2-dark.webp', alt: 'E6B flight computer' },
+  { light: '/images/rhumbnav/screenshots/08-holding-pattern-v2-light.webp', dark: '/images/rhumbnav/screenshots/08-holding-pattern-v2-dark.webp', alt: 'Holding pattern' },
+  { light: '/images/rhumbnav/screenshots/09-licenses-and-ratings-v2-light.webp', dark: '/images/rhumbnav/screenshots/09-licenses-and-ratings-v2-dark.webp', alt: 'Licenses and ratings' },
+  { light: '/images/rhumbnav/screenshots/10-flight-logbook-v2-light.webp', dark: '/images/rhumbnav/screenshots/10-flight-logbook-v2-dark.webp', alt: 'Flight logbook' },
+  { light: '/images/rhumbnav/screenshots/11-flight-list-v2-light.webp', dark: '/images/rhumbnav/screenshots/11-flight-list-v2-dark.webp', alt: 'Flight list' },
+  { light: '/images/rhumbnav/screenshots/12-weight-and-balance-load-v2-light.webp', dark: '/images/rhumbnav/screenshots/12-weight-and-balance-load-v2-dark.webp', alt: 'Weight and balance load details' },
+  { light: '/images/rhumbnav/screenshots/13-weight-and-balance-cg-envelope-v2-light.webp', dark: '/images/rhumbnav/screenshots/13-weight-and-balance-cg-envelope-v2-dark.webp', alt: 'Weight and balance CG envelope' },
 ];
 
 export const rhumbNav: Product = {
