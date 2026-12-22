@@ -136,8 +136,6 @@
 .product-spotlight-copy p:first-child { margin-bottom: 3px; font-weight: 650; color: var(--text-primary); }
 .product-spotlight-copy .marketing-action { margin-top: 4px; }
 .product-spotlight .product-preview {
-  --preview-width: min(58%, 445px);
-  --preview-phone-width: min(17.6cqw, 135px);
   container: spotlight-preview / inline-size;
   position: relative;
   row-gap: 12px;
@@ -146,6 +144,18 @@
 .product-spotlight :is(.product-preview-phones, .product-preview-window) {
   position: relative;
   z-index: 1;
+}
+.product-spotlight .product-preview-phones {
+  --spotlight-center-width: 17.8cqw;
+  --spotlight-side-width: 13.5cqw;
+  --spotlight-phone-gap: 1.2cqw;
+  grid-template-columns: var(--spotlight-side-width) var(--spotlight-center-width) var(--spotlight-side-width);
+  column-gap: var(--spotlight-phone-gap);
+  width: max-content;
+}
+.product-spotlight .product-preview[data-device="phone"] .product-preview-phones .device-mockup {
+  width: 100%;
+  transform: none;
 }
 .product-spotlight .product-preview-window {
   display: grid;
@@ -258,18 +268,29 @@
 .spotlight-node-bottom { top: 73%; left: 23%; width: 30%; }
 .spotlight-node-end { top: 83%; left: 76%; width: 27%; }
 @container spotlight-preview (max-width: 610px) {
-  .product-spotlight .product-preview-phones {
-    --preview-width: 64%;
-    --preview-phone-width: min(20cqw, 135px);
-  }
   .product-spotlight .product-preview-window { width: 64%; }
   .spotlight-brand { left: .8%; width: 17%; }
   .spotlight-constellation { right: 1%; width: 17%; }
 }
+@container spotlight-preview (width > 490px) {
+  .product-spotlight .product-preview[data-device="phone"] .spotlight-brand {
+    left: 2.1%;
+    width: 21%;
+  }
+  .product-spotlight .product-preview[data-device="phone"] .spotlight-constellation {
+    right: 2%;
+    width: 21%;
+  }
+  .product-spotlight .product-preview[data-device="phone"] .spotlight-artwork::before {
+    left: 12%;
+    right: 11%;
+  }
+}
 @container spotlight-preview (max-width: 490px) {
   .product-spotlight .product-preview-phones {
-    --preview-width: min(92%, 380px);
-    --preview-phone-width: min(29cqw, 135px);
+    --spotlight-center-width: min(33.6cqw, 135px);
+    --spotlight-side-width: min(25.5cqw, 103px);
+    --spotlight-phone-gap: min(2.27cqw, 9px);
   }
   .product-spotlight .product-preview-window { width: min(92%, 430px); }
   .spotlight-artwork {

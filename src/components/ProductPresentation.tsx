@@ -137,7 +137,7 @@ export function ProductSpotlight() {
           </div>
           <ActionLink to={product.route} variant="primary">{product.action}</ActionLink>
         </div>
-        <div className="product-preview">
+        <div className="product-preview" data-device={product.device}>
           <DevicePreview screenshots={screenshots} device={product.device} dark={product.cardTheme !== 'light'} />
           <SpotlightArtwork product={product} />
         </div>
