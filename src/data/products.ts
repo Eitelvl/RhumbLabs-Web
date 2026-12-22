@@ -157,13 +157,13 @@ export const pogo: Product = {
 };
 
 const arisScreenshots: ScreenshotGallery = [
-  { light: '/images/aris/screenshots/01-home-light.webp', dark: '/images/aris/screenshots/01-home-dark.webp', alt: 'Ready to record' },
-  { light: '/images/aris/screenshots/02-recording-light.webp', dark: '/images/aris/screenshots/02-recording-dark.webp', alt: 'Recording with a live transcript' },
-  { light: '/images/aris/screenshots/03-minutes-light.webp', dark: '/images/aris/screenshots/03-minutes-dark.webp', alt: 'Meeting minutes and next steps' },
-  { light: '/images/aris/screenshots/04-transcript-light.webp', dark: '/images/aris/screenshots/04-transcript-dark.webp', alt: 'Transcript with separate speakers' },
-  { light: '/images/aris/screenshots/05-settings-light.webp', dark: '/images/aris/screenshots/05-settings-dark.webp', alt: 'AI features and appearance controls' },
-  { light: '/images/aris/screenshots/06-menu-bar-light.webp', dark: '/images/aris/screenshots/06-menu-bar-dark.webp', alt: 'Menu bar recording controls' },
-  { light: '/images/aris/screenshots/07-meeting-alert-light.webp', dark: '/images/aris/screenshots/07-meeting-alert-dark.webp', alt: 'Meeting detected alert' },
+  { light: '/images/aris/screenshots/en/01-home-light.webp', dark: '/images/aris/screenshots/en/01-home-dark.webp', alt: 'Ready to record' },
+  { light: '/images/aris/screenshots/en/02-recording-light.webp', dark: '/images/aris/screenshots/en/02-recording-dark.webp', alt: 'Recording with a live transcript' },
+  { light: '/images/aris/screenshots/en/03-minutes-light.webp', dark: '/images/aris/screenshots/en/03-minutes-dark.webp', alt: 'Meeting minutes and next steps' },
+  { light: '/images/aris/screenshots/en/04-transcript-light.webp', dark: '/images/aris/screenshots/en/04-transcript-dark.webp', alt: 'Transcript with separate speakers' },
+  { light: '/images/aris/screenshots/en/05-settings-light.webp', dark: '/images/aris/screenshots/en/05-settings-dark.webp', alt: 'AI features and appearance controls' },
+  { light: '/images/aris/screenshots/en/06-menu-bar-light.webp', dark: '/images/aris/screenshots/en/06-menu-bar-dark.webp', alt: 'Menu bar recording controls' },
+  { light: '/images/aris/screenshots/en/07-meeting-alert-light.webp', dark: '/images/aris/screenshots/en/07-meeting-alert-dark.webp', alt: 'Meeting detected alert' },
 ];
 
 const arisTagline = 'You talk. I take notes.';
