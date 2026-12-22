@@ -1,4 +1,8 @@
-import { AudioLines, FileText, Lock, Mic, Award, BookOpen, Calculator, ContactRound, ChartNoAxesCombined, ClipboardList, House, IdCard, Map, QrCode, WifiOff, type LucideIcon } from 'lucide-react';
+import {
+  AudioLines, Award, BookOpen, Calculator, ChartNoAxesCombined, ClipboardCheck, ClipboardList,
+  Compass, ContactRound, FileText, House, IdCard, ListChecks, Lock, Map, Mic, Mountain, Nfc,
+  Plane, QrCode, ScanLine, Target, Trophy, WifiOff, type LucideIcon,
+} from 'lucide-react';
 
 export type Screenshot = { light: string; dark?: string; alt: string };
 export type ScreenshotGallery = [Screenshot, Screenshot, ...Screenshot[]];
@@ -20,6 +24,13 @@ export type Product = {
   terms?: boolean;
   category: string;
   icon: string;
+  spotlightArtwork: {
+    color: string;
+    primary: LucideIcon;
+    top: LucideIcon;
+    bottom: LucideIcon;
+    end: LucideIcon;
+  };
   summary: string;
   tagline: string;
   overview: string;
@@ -53,6 +64,9 @@ export const rhumbNav: Product = {
   device: 'phone',
   category: 'Aviation',
   icon: '/images/rhumbnav-app-icon.png',
+  spotlightArtwork: {
+    color: '#235eaa', primary: Plane, top: Compass, bottom: Calculator, end: BookOpen,
+  },
   summary: 'Flight planning, VFR navigation, and a digital logbook.',
   tagline: 'Aviation precision in your pocket.',
   overview: 'The all-in-one flight planning, navigation, and logbook platform designed exclusively for modern pilots. Beautifully complex, incredibly simple to use.',
@@ -106,6 +120,9 @@ export const pogo: Product = {
   device: 'phone',
   category: 'Climbing',
   icon: '/images/pogo-app-icon.png',
+  spotlightArtwork: {
+    color: '#762ec7', primary: Mountain, top: Target, bottom: ChartNoAxesCombined, end: Trophy,
+  },
   summary: 'Log your bouldering sessions and track your progress.',
   tagline: 'Climb higher, track smarter.',
   overview: 'Log your bouldering sessions, visualize your progress over time, and stay motivated. Built specifically for the climbing community.',
@@ -158,6 +175,9 @@ export const aris: Product = {
   terms: true,
   category: 'Meetings',
   icon: '/images/aris-app-icon.png',
+  spotlightArtwork: {
+    color: '#d74c3b', primary: Mic, top: AudioLines, bottom: FileText, end: ListChecks,
+  },
   summary: 'Record, transcribe, and write meeting minutes.',
   tagline: arisTagline,
   overview: 'Aris turns conversations into transcripts and meeting minutes. Audio and notes stay on your Mac.',
@@ -207,6 +227,9 @@ export const rhumbId: Product = {
   terms: true,
   category: 'Digital business cards',
   icon: '/images/rhumbid-app-icon.png',
+  spotlightArtwork: {
+    color: '#647b9c', primary: IdCard, top: QrCode, bottom: ContactRound, end: Nfc,
+  },
   summary: 'Create digital business cards and share them by QR, NFC, or link.',
   tagline: 'Designed to connect.',
   overview: 'Keep a card for work, a card for personal introductions, and a card for the things you do outside work.',
@@ -242,6 +265,9 @@ export const capta: Product = {
   terms: true,
   category: 'Real estate',
   icon: '/images/capta-app-icon.png',
+  spotlightArtwork: {
+    color: '#656b50', primary: House, top: ClipboardCheck, bottom: FileText, end: ScanLine,
+  },
   summary: 'Record properties on site and share listings as PDFs or text.',
   tagline: 'Property records from the first visit.',
   overview: 'Capta helps real estate agents record property details during a visit and prepare a listing for sale or rent.',

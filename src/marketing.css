@@ -136,16 +136,160 @@
 .product-spotlight-copy p:first-child { margin-bottom: 3px; font-weight: 650; color: var(--text-primary); }
 .product-spotlight-copy .marketing-action { margin-top: 4px; }
 .product-spotlight .product-preview {
-  --preview-width: 445px;
-  --preview-phone-width: 135px;
-  padding: 14px clamp(9px, 2vw, 27px);
+  --preview-width: min(58%, 445px);
+  --preview-phone-width: min(17.6cqw, 135px);
+  container: spotlight-preview / inline-size;
+  position: relative;
+  row-gap: 12px;
+  padding: 14px 0;
+}
+.product-spotlight :is(.product-preview-phones, .product-preview-window) {
+  position: relative;
+  z-index: 1;
 }
 .product-spotlight .product-preview-window {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(6px, 1.3vw, 18px);
-  width: min(100%, 690px);
+  width: min(60%, 530px);
+  padding-block: 10px;
+}
+.product-spotlight .product-preview-window .device-mockup {
+  width: 110%;
+}
+.product-spotlight .product-preview-window .device-mockup:first-child {
+  transform: translate(12%, -6%);
+  z-index: 1;
+}
+.product-spotlight .product-preview-window .device-mockup:nth-child(2) {
+  transform: translate(-12%, 6%);
+}
+.spotlight-artwork {
+  --spotlight-ink: color-mix(in srgb, var(--spotlight-color) 70%, var(--text-primary));
+  --spotlight-line: color-mix(in srgb, var(--spotlight-color) 55%, var(--card-element));
+  position: absolute;
+  inset: 0;
+  color: var(--spotlight-ink);
+  pointer-events: none;
+}
+.spotlight-artwork::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 11%;
+  right: 10%;
+  border-top: 1px dashed var(--spotlight-line);
+  opacity: .7;
+}
+.spotlight-brand {
+  position: absolute;
+  inset: 22% auto 22% 1.8%;
+  width: 18%;
+  display: grid;
+  place-items: center;
+}
+.spotlight-brand::before, .spotlight-brand::after {
+  content: '';
+  position: absolute;
+  width: 84%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--spotlight-color) 38%, var(--card-element));
+  transform: rotate(45deg);
+}
+.spotlight-brand::after {
+  width: 70%;
+  border-style: dashed;
+}
+.spotlight-brand-plaque {
+  position: relative;
+  z-index: 1;
+  width: 76%;
+  aspect-ratio: 1;
+  padding: .55cqw;
+  border: 1px solid var(--card-border);
+  background: var(--bg-primary);
+  box-shadow: .48cqw .48cqw var(--shadow-subtle);
+  transform: rotate(-4deg);
+}
+.spotlight-brand-plaque img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.spotlight-constellation {
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  right: 1.6%;
+  width: 18.5%;
+}
+.spotlight-constellation-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--spotlight-line);
+}
+.spotlight-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: var(--bg-primary);
+  border: 1px solid color-mix(in srgb, var(--spotlight-color) 60%, var(--card-element));
+  border-radius: 50%;
+  box-shadow: .25cqw .25cqw color-mix(in srgb, var(--spotlight-color) 12%, transparent);
+}
+.spotlight-node svg {
+  display: block;
+  width: 58%;
+  height: 58%;
+}
+.spotlight-node-primary {
+  top: 45%;
+  left: 57%;
+  width: 42%;
+  background: radial-gradient(var(--bg-primary) 57%, color-mix(in srgb, var(--spotlight-color) 9%, var(--card-element)) 58%);
+}
+.spotlight-node-top { top: 16%; left: 27%; width: 28%; }
+.spotlight-node-bottom { top: 73%; left: 23%; width: 30%; }
+.spotlight-node-end { top: 83%; left: 76%; width: 27%; }
+@container spotlight-preview (max-width: 610px) {
+  .product-spotlight .product-preview-phones {
+    --preview-width: 64%;
+    --preview-phone-width: min(20cqw, 135px);
+  }
+  .product-spotlight .product-preview-window { width: 64%; }
+  .spotlight-brand { left: .8%; width: 17%; }
+  .spotlight-constellation { right: 1%; width: 17%; }
+}
+@container spotlight-preview (max-width: 490px) {
+  .product-spotlight .product-preview-phones {
+    --preview-width: min(92%, 380px);
+    --preview-phone-width: min(29cqw, 135px);
+  }
+  .product-spotlight .product-preview-window { width: min(92%, 430px); }
+  .spotlight-artwork {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    justify-self: center;
+    width: min(90%, 340px);
+    height: clamp(88px, 28cqw, 116px);
+  }
+  .spotlight-brand, .spotlight-constellation {
+    position: relative;
+    inset: auto;
+    height: 100%;
+  }
+  .spotlight-brand { width: min(56%, 82px, 21cqw); }
+  .spotlight-constellation { width: min(70%, 108px); }
 }
 .product-spotlight-options {
   display: flex;
@@ -570,7 +714,6 @@
   .marketing-section-heading { flex-wrap: wrap; margin-bottom: 12px; }
   .product-spotlight { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .product-spotlight .product-preview { border-left: 0; border-top: 1px dashed var(--border-subtle); }
-  .product-spotlight .product-preview-phones { max-width: 320px; }
   .product-spotlight-options button { flex-basis: 84px; font-size: 12px; }
   .product-spotlight-options img { width: 23px; height: 23px; }
   .marketing-band .product-card-copy { padding: 11px; min-height: 166px; }

@@ -1,4 +1,4 @@
-import { useEffect, useId, useState, type ReactNode } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, Check, ChevronRight } from 'lucide-react';
 import { products, type Product, type Screenshot } from '../data/products';
 import { productMetadata } from '../data/productMetadata';
@@ -92,6 +92,33 @@ function ProductDetails({ product }: { product: Product }) {
   );
 }
 
+function SpotlightArtwork({ product }: { product: Product }) {
+  const { color, primary: Primary, top: Top, bottom: Bottom, end: End } = product.spotlightArtwork;
+  const style = { '--spotlight-color': color } as CSSProperties;
+
+  return (
+    <div className="spotlight-artwork" style={style} aria-hidden="true">
+      <div className="spotlight-brand">
+        <div className="spotlight-brand-plaque">
+          <SafeImage key={product.icon} src={product.icon} alt="" width={144} height={144} />
+        </div>
+      </div>
+      <div className="spotlight-constellation">
+        <svg className="spotlight-constellation-lines" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+          <path d="M27 16 L57 45 L76 83 L23 73 L57 45 M27 16 L23 73"
+            fill="none" stroke="currentColor" strokeWidth={1} strokeDasharray="2.5 2.2" vectorEffect="non-scaling-stroke" />
+          <path d="M57 45 L97 45 M23 73 L1 73" fill="none" stroke="currentColor" strokeWidth={0.65}
+            strokeDasharray="1.5 2" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <span className="spotlight-node spotlight-node-top"><Top strokeWidth={1.25} /></span>
+        <span className="spotlight-node spotlight-node-primary"><Primary strokeWidth={1.25} /></span>
+        <span className="spotlight-node spotlight-node-bottom"><Bottom strokeWidth={1.25} /></span>
+        <span className="spotlight-node spotlight-node-end"><End strokeWidth={1.25} /></span>
+      </div>
+    </div>
+  );
+}
+
 export function ProductSpotlight() {
   const [product, setProduct] = useState<Product>(products[0]);
   const panelId = useId();
@@ -112,6 +139,7 @@ export function ProductSpotlight() {
         </div>
         <div className="product-preview">
           <DevicePreview screenshots={screenshots} device={product.device} dark={product.cardTheme !== 'light'} />
+          <SpotlightArtwork product={product} />
         </div>
       </article>
       <div className="product-spotlight-options" role="group" aria-label="Choose a product">
