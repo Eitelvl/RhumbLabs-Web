@@ -8,10 +8,18 @@ export default function CaptaPage() {
     <ProductPage
       product={capta}
       heroActions={(
-        <span className="product-status marketing-label">
-          <Smartphone size={16} aria-hidden />
-          Coming Soon on Android and iOS
-        </span>
+        <>
+          <ActionLink
+            to="https://play.google.com/store/apps/details?id=com.rhumblabs.capta"
+            variant="primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Google Play</ActionLink>
+          <span className="product-status marketing-label">
+            <Smartphone size={16} aria-hidden />
+            Coming Soon on iOS
+          </span>
+        </>
       )}
       supportActions={(
         <>
