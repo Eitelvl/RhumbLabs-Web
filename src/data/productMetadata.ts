@@ -29,11 +29,11 @@ export const productMetadata = {
   '/aris': {
     en: {
       title: 'Aris — Meeting assistant | Rhumb Labs',
-      summary: 'Record meetings from the macOS menu bar, follow live transcripts, and generate meeting minutes. Aris processes meeting data on your Mac.',
+      summary: 'Record calls, get transcripts and minutes after the meeting, and ask what was said. Aris processes everything on your Mac.',
     },
     es: {
       title: 'Aris — Asistente de reuniones | Rhumb Labs',
-      summary: 'Graba reuniones desde la barra de menús de macOS, sigue la transcripción en vivo y genera actas. Aris procesa los datos de las reuniones en tu Mac.',
+      summary: 'Graba llamadas, recibe la transcripción y el acta al terminar y pregunta qué se dijo. Aris procesa todo en tu Mac.',
     },
   },
   '/pogo': {
