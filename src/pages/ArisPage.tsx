@@ -48,11 +48,52 @@ function PlatformActions() {
   return isMac ? <>{mac}{windows}</> : <>{windows}{mac}</>;
 }
 
+const capabilities = [
+  {
+    title: 'Record at your own pace',
+    description: 'Start or stop recording from your Mac’s menu bar. Pause and pick up where you left off. Aris can remind you when a meeting seems to start.',
+  },
+  {
+    title: 'See who said what',
+    description: 'Read what was said in Spanish or English. Add names to the transcript and keep the original audio on your Mac.',
+  },
+  {
+    title: 'Bring in past meetings',
+    description: 'Turn a recording you already have into minutes and a transcript. You can also import meeting notes from Word or text files and ask about them.',
+  },
+  {
+    title: 'Organize meetings',
+    description: 'Keep related meetings together in folders so they’re easy to find. Drag them to move them, change their names, or delete them when you’re done.',
+  },
+  {
+    title: 'Get started',
+    description: 'Follow the guided setup, revisit How it works, and switch between light and dark mode.',
+  },
+];
+
+function ArisCapabilities() {
+  return (
+    <section className="marketing-band app-note" aria-labelledby="aris-capabilities-title">
+      <h2 id="aris-capabilities-title">Everything Aris does</h2>
+      <ul className="aris-capabilities">
+        {capabilities.map(({ title, description }) => (
+          <li key={title}>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ul>
+      <p>Let everyone know before you record. AI can make mistakes, so review the minutes.</p>
+    </section>
+  );
+}
+
 export default function ArisPage() {
   return (
     <ProductPage product={aris} heroActions={<PlatformActions />}>
+      <ArisCapabilities />
       <SiteCallout id="download" title="Get Aris for Mac"
-        description="Version 0.1.0 · Mac with Apple silicon (M1 or later) · macOS 13 or later. macOS 14.2 or later is recommended to capture system audio without the screen-sharing indicator. Allow about 6 GB of free space for models. Minimum RAM: to be confirmed.">
+        description="Requires a Mac with an Apple chip (M1 or later) and macOS 13 or later. The interface is in Spanish. Leave about 6 GB free for the one-time 5.3 GB download. Minimum RAM to be confirmed.">
         {downloadUrl ? <AppleDownload primary /> : (
           <ActionLink to="mailto:support@rhumblabs.com?subject=Aris%20for%20Mac" variant="primary" icon={Clock}>
             Ask about the Mac release

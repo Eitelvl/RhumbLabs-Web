@@ -11,20 +11,17 @@ La ficha está en `/aris`. Utiliza el mismo catálogo, navegación y traduccione
 
 Antes del lanzamiento quedan por confirmar la RAM mínima, la disponibilidad del instalador notarizado y el alojamiento final. Los documentos legales requieren revisión de un abogado.
 
-## Regenerar las capturas
+## Detalles de grabación y compatibilidad
 
-Usa Chrome, Playwright y `cwebp`, con las dependencias del frontend de Aris ya instaladas. Compila únicamente el frontend de Aris en un directorio temporal y sírvelo en el puerto 4174. Ejecuta estos comandos desde el repositorio web. Ajusta `ARIS_SOURCE` si el repositorio de Aris está en otra carpeta.
+- Aris graba el micrófono y el audio del sistema en pistas separadas. Puedes iniciar, pausar, reanudar o finalizar desde la ventana, la barra de menús o el panel que abre ⌃⌥⌘A. El aviso de reunión depende de la versión de macOS y el inicio siempre es manual.
+- El acta completa incluye resumen, decisiones, próximos pasos y detalles por tema. El audio se copia a `~/Aris/Audios`. Al guardar el acta completa o el resumen en Word, Aris propone el nombre de la reunión y tú eliges la ubicación.
+- Puedes importar grabaciones en .m4a, .mp3, .wav y otros formatos. Para actas existentes, Aris acepta Word, texto y Markdown. Puedes arrastrar reuniones entre carpetas y cambiar el nombre o borrar tanto reuniones como carpetas.
+- Para grabar el audio del sistema sin el indicador de pantalla compartida, se recomienda macOS 14.2 o posterior.
 
-```sh
-ARIS_SOURCE="/ruta/al/repositorio/Aris"
-ARIS_CAPTURE_TEMP="$(mktemp -d)"
-npm --prefix "$ARIS_SOURCE" run build -- --outDir "$ARIS_CAPTURE_TEMP/app"
-npm install --prefix "$ARIS_CAPTURE_TEMP" --no-save playwright
-python3 -m http.server 4174 --bind 127.0.0.1 --directory "$ARIS_CAPTURE_TEMP/app" &
-ARIS_CAPTURE_SERVER=$!
-NODE_PATH="$ARIS_CAPTURE_TEMP/node_modules" node scripts/aris-screenshots/capture.mjs
-kill "$ARIS_CAPTURE_SERVER"
-npm run check:assets
-```
+## Capturas de la página
 
-El script simula los comandos de Tauri con reuniones de demostración. Abre las vistas reales del frontend, incluida la configuración con el control de apariencia de la barra lateral y los dos estados del panel de la barra de menús.
+Las capturas de Aris están en `/images/aris/screenshots/en/`, dentro de `public`. La página usa las mismas 16 imágenes en ambos idiomas, con textos alternativos traducidos. Las dos variantes de cada vista son claro y oscuro.
+
+Para la actualización de diciembre, la fuente es la raíz de `Productos/Aris/Imagenes` en OneDrive. Copia los 16 WebP de la raíz, verifica que sean idénticos byte por byte y ejecuta `npm run check:assets`.
+
+Los scripts de `scripts/aris-screenshots/` corresponden a la interfaz de noviembre. Deben actualizarse para la interfaz y la API actuales antes de volver a usarlos.

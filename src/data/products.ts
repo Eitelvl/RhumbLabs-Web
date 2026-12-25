@@ -1,6 +1,6 @@
 import {
   AudioLines, Award, BookOpen, Calculator, ChartNoAxesCombined, ClipboardCheck, ClipboardList,
-  Compass, ContactRound, FileText, House, IdCard, ListChecks, Lock, Map, Mic, Mountain, Nfc,
+  Compass, ContactRound, FileText, House, IdCard, ListChecks, Lock, Map, MessageCircle, Mic, Mountain, Nfc,
   Plane, QrCode, ScanLine, Target, Trophy, WifiOff, type LucideIcon,
 } from 'lucide-react';
 
@@ -157,13 +157,14 @@ export const pogo: Product = {
 };
 
 const arisScreenshots: ScreenshotGallery = [
-  { light: '/images/aris/screenshots/en/01-home-light.webp', dark: '/images/aris/screenshots/en/01-home-dark.webp', alt: 'Ready to record' },
-  { light: '/images/aris/screenshots/en/02-recording-light.webp', dark: '/images/aris/screenshots/en/02-recording-dark.webp', alt: 'Recording with a live transcript' },
-  { light: '/images/aris/screenshots/en/03-minutes-light.webp', dark: '/images/aris/screenshots/en/03-minutes-dark.webp', alt: 'Meeting minutes and next steps' },
-  { light: '/images/aris/screenshots/en/04-transcript-light.webp', dark: '/images/aris/screenshots/en/04-transcript-dark.webp', alt: 'Transcript with separate speakers' },
-  { light: '/images/aris/screenshots/en/05-settings-light.webp', dark: '/images/aris/screenshots/en/05-settings-dark.webp', alt: 'AI features and appearance controls' },
-  { light: '/images/aris/screenshots/en/06-menu-bar-light.webp', dark: '/images/aris/screenshots/en/06-menu-bar-dark.webp', alt: 'Menu bar recording controls' },
-  { light: '/images/aris/screenshots/en/07-meeting-alert-light.webp', dark: '/images/aris/screenshots/en/07-meeting-alert-dark.webp', alt: 'Meeting detected alert' },
+  { light: '/images/aris/screenshots/en/01-home-light.webp?v=20261225', dark: '/images/aris/screenshots/en/01-home-dark.webp?v=20261225', alt: 'Meetings organized in the sidebar' },
+  { light: '/images/aris/screenshots/en/02-recording-light.webp?v=20261225', dark: '/images/aris/screenshots/en/02-recording-dark.webp?v=20261225', alt: 'Recording with a timer and separate audio levels' },
+  { light: '/images/aris/screenshots/en/03-minutes-light.webp?v=20261225', dark: '/images/aris/screenshots/en/03-minutes-dark.webp?v=20261225', alt: 'Detailed minutes with decisions and next steps' },
+  { light: '/images/aris/screenshots/en/04-questions-light.webp', dark: '/images/aris/screenshots/en/04-questions-dark.webp', alt: 'Answer with a link to the transcript' },
+  { light: '/images/aris/screenshots/en/05-transcript-light.webp', dark: '/images/aris/screenshots/en/05-transcript-dark.webp', alt: 'Transcript with named speakers' },
+  { light: '/images/aris/screenshots/en/06-welcome-light.webp', dark: '/images/aris/screenshots/en/06-welcome-dark.webp', alt: 'First step of the guided setup' },
+  { light: '/images/aris/screenshots/en/07-menu-bar-light.webp', dark: '/images/aris/screenshots/en/07-menu-bar-dark.webp', alt: 'Menu bar panel with a button to start a meeting' },
+  { light: '/images/aris/screenshots/en/08-meeting-alert-light.webp', dark: '/images/aris/screenshots/en/08-meeting-alert-dark.webp', alt: 'Recording prompt when Aris detects a meeting' },
 ];
 
 const arisTagline = 'You talk. I take notes.';
@@ -178,36 +179,36 @@ export const aris: Product = {
   spotlightArtwork: {
     color: '#d74c3b', primary: Mic, top: AudioLines, bottom: FileText, end: ListChecks,
   },
-  summary: 'Record, transcribe, and write meeting minutes.',
+  summary: 'Record calls, get minutes, and ask what was said.',
   tagline: arisTagline,
-  overview: 'Aris turns conversations into transcripts and meeting minutes. Audio and notes stay on your Mac.',
-  highlights: ['One-click recording', 'Live transcription', 'Meeting minutes in Word', 'On-device processing'],
+  overview: 'Revisit a decision or find out who’s taking the next step without replaying the whole meeting.',
+  highlights: ['Record any call', 'Get meeting minutes', 'Ask the meeting', 'Everything stays on your Mac'],
   action: 'Explore Aris',
   headline: arisTagline,
-  description: 'Aris lives in your Mac’s menu bar. It records your microphone and system audio from any meeting app, including Zoom, Google Meet, Teams, Discord, and browser calls. It only records when you start it and never joins the call.',
+  description: 'Focus on the conversation. After the call, Aris gives you minutes and a transcript so you can come back to what matters.',
   preview: [arisScreenshots[2]],
-  spotlightPreview: [arisScreenshots[2], arisScreenshots[1]],
+  spotlightPreview: [arisScreenshots[2], arisScreenshots[3]],
   gallery: arisScreenshots,
   features: [
     {
       icon: Mic,
-      title: 'Record from the menu bar',
-      description: 'Start, pause, or resume in one click. Use ⌃⌥⌘A to open the panel. On supported macOS versions, Aris can ask if you want to record when a meeting starts. Let everyone know before you record.',
-    },
-    {
-      icon: AudioLines,
-      title: 'Follow the live transcript',
-      description: 'Read along as people speak. The final transcript separates voices, lets you name the speakers, and filters out filler words and echo.',
+      title: 'Record any call',
+      description: 'Keep a recording of the conversation without inviting a bot to the call. You decide when to start.',
     },
     {
       icon: FileText,
       title: 'Get meeting minutes',
-      description: 'Read a summary, see what was agreed or still needs discussion, and find out who owns each next step. Export the minutes to Word. Find audio in ~/Aris/Audios and minutes in ~/Aris/Actas.',
+      description: 'See what was decided and what comes next. Read the full minutes or a short recap, then save a copy in Word wherever you like.',
+    },
+    {
+      icon: MessageCircle,
+      title: 'Ask the meeting',
+      description: 'Who’s sending the proposal? Ask Aris. It can take you straight to the moment it came up.',
     },
     {
       icon: Lock,
-      title: 'Keep meetings on your Mac',
-      description: 'Whisper.cpp transcribes and llama.cpp with Qwen2.5 7B writes the minutes on your Mac. Download the models once (about 5 GB, verified by Aris). Aris works offline after setup, with no account or AI subscription. Delete meetings from the app when you’re done. Aris follows your Mac’s appearance by default, and you can switch between light and dark.',
+      title: 'Everything stays on your Mac',
+      description: 'Your recordings and notes stay on your Mac. Once set up, Aris works offline and needs no account or subscription.',
     },
   ],
 };
