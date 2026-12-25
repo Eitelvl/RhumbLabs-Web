@@ -50,20 +50,20 @@ function PlatformActions() {
 
 const capabilities = [
   {
-    title: 'Recording controls',
-    description: 'Start, pause, resume, or finish from the window, the menu bar, or the panel you open with ⌃⌥⌘A. On supported macOS versions, Aris can alert you when a meeting seems to start. It never records automatically.',
+    title: 'Record at your own pace',
+    description: 'Start or stop recording from your Mac’s menu bar. Pause and pick up where you left off. Aris can remind you when a meeting seems to start.',
   },
   {
-    title: 'Transcripts with named voices',
-    description: 'After the meeting, Aris transcribes on your Mac in Spanish or English. It separates voices so you can name each speaker. A copy of the audio goes in ~/Aris/Audios.',
+    title: 'See who said what',
+    description: 'Read what was said in Spanish or English. Add names to the transcript and keep the original audio on your Mac.',
   },
   {
-    title: 'Import meetings',
-    description: 'Import audio (.m4a, .mp3, .wav, and more) to get a transcript and minutes. Add minutes in Word, plain text, or Markdown and ask questions about them.',
+    title: 'Bring in past meetings',
+    description: 'Turn a recording you already have into minutes and a transcript. You can also import meeting notes from Word or text files and ask about them.',
   },
   {
     title: 'Organize meetings',
-    description: 'Create folders and drag and drop meetings to move them. Rename or delete meetings and folders.',
+    description: 'Keep related meetings together in folders so they’re easy to find. Drag them to move them, change their names, or delete them when you’re done.',
   },
   {
     title: 'Get started',
@@ -93,7 +93,7 @@ export default function ArisPage() {
     <ProductPage product={aris} heroActions={<PlatformActions />}>
       <ArisCapabilities />
       <SiteCallout id="download" title="Get Aris for Mac"
-        description="Version 0.1.0 · Mac with Apple silicon (M1 or later) · macOS 13 or later · Interface in Spanish. macOS 14.2 or later is recommended to capture system audio without the screen-sharing indicator. Allow about 6 GB of free space for models. Minimum RAM to be confirmed.">
+        description="Requires a Mac with an Apple chip (M1 or later) and macOS 13 or later. The interface is in Spanish. Leave about 6 GB free for the one-time 5.3 GB download. Minimum RAM to be confirmed.">
         {downloadUrl ? <AppleDownload primary /> : (
           <ActionLink to="mailto:support@rhumblabs.com?subject=Aris%20for%20Mac" variant="primary" icon={Clock}>
             Ask about the Mac release
