@@ -179,11 +179,12 @@ export function ProductGrid() {
   );
 }
 
-export function ProductPage({ product, heroActions, supportActions, initialScreenshotTheme = 'light', children }: {
+export function ProductPage({ product, heroActions, supportActions, initialScreenshotTheme = 'light', galleryTitle, children }: {
   product: Product;
   heroActions: ReactNode;
   supportActions?: ReactNode;
   initialScreenshotTheme?: 'light' | 'dark';
+  galleryTitle?: string;
   children?: ReactNode;
 }) {
   const { language } = useLanguage();
@@ -249,6 +250,7 @@ export function ProductPage({ product, heroActions, supportActions, initialScree
         <section className="marketing-band app-gallery">
           <ScreenshotCarousel
             productName={product.name}
+            title={galleryTitle}
             screenshots={product.gallery}
             device={product.device}
             trackId={trackId}

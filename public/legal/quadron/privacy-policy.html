@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-language="en" class="standalone-legal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy / Política de privacidad — Quadron | Rhumb Labs</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
+  </style>
+  <script>
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    let preferredLanguage = 'en';
+    try { preferredLanguage = localStorage.getItem('site-language-v2') || preferredLanguage; } catch {}
+    const language = requestedLanguage === 'es' || requestedLanguage === 'en' ? requestedLanguage : preferredLanguage;
+    document.documentElement.dataset.language = language === 'en' ? 'en' : 'es';
+    document.documentElement.lang = document.documentElement.dataset.language;
+  </script>
+  <link rel="stylesheet" href="/styles/standalone-2000.css">
+</head>
+<body>
+  <header><a href="/legal">Rhumb Labs · Quadron</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
+  <main><article lang="es"><h1>Política de privacidad de Quadron</h1>
+<p>Rhumb Labs SpA, con domicilio en Santiago, Chile, opera Quadron y es responsable del tratamiento de los datos personales que administra. Puedes escribir a <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> para consultas sobre privacidad o tu cuenta.</p>
+<h2>Datos que trata Quadron</h2>
+<p>Quadron guarda en tu dispositivo el historial de partidas, puntajes, combos, progreso, recompensas, ajustes y avisos leídos. Puedes jugar sin conexión.</p>
+<p>Al abrir una función en línea, Firebase Authentication crea un identificador de invitado que se usa como código de jugador. Quadron lo utiliza para gestionar tu perfil, puntajes globales y de temporada, amistades y solicitudes, retos y resultados. Puedes elegir un nombre visible y un avatar del juego. Quadron no te pide un correo electrónico para jugar.</p>
+<p>Quienes usen las funciones en línea pueden ver los puntajes que publiques y tu perfil. Tus amistades y los participantes de un reto pueden ver las invitaciones, puntajes y resultados que compartas con ellos. Tu código de jugador permite que otros te envíen una solicitud de amistad.</p>
+<h2>Uso de los datos y proveedores</h2>
+<p>Usamos esta información para operar el juego y sus funciones en línea, asociar el progreso y los puntajes al jugador correcto, responder consultas y proteger el servicio.</p>
+<p>Google trata los datos en línea de Quadron mediante Firebase Authentication y Cloud Firestore. La base de Firestore está en Santiago, Chile. La autenticación y su infraestructura pueden tratar información en otras regiones. Firebase puede tratar datos técnicos como direcciones IP y registros del servicio para operar y proteger sus servicios.</p>
+<p>Quadron no vende datos personales, no los usa para publicidad y no incluye SDK de anuncios ni de analítica.</p>
+<h2>Conservación y eliminación</h2>
+<p>Conservamos la actividad en línea mientras exista tu cuenta de invitado. Los puntajes de temporadas pasadas siguen disponibles en sus rankings hasta que se elimine la cuenta. Los datos locales quedan en el dispositivo hasta que los elimines o los restablezcas.</p>
+<p>En Settings → Privacy &amp; Account, elige Delete account and data. La app solicita eliminar tu cuenta de invitado, perfil, puntajes publicados, amistades, retos y resultados. También borra las partidas, el progreso, las recompensas y los ajustes de este dispositivo. Si el borrado en línea necesita más procesamiento, consulta su estado en Privacy &amp; Account. Si soporte debe completar el borrado, el plazo es de hasta 30 días desde que recibimos tu solicitud.</p>
+<p>Si ya no tienes la app, escribe a <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> con el asunto Eliminar cuenta de Quadron. Indica tu código de jugador si lo tienes. El código es público, por lo que podemos pedir otra evidencia para confirmar que la cuenta es tuya. Evita enviar contraseñas o tokens de acceso.</p>
+<p>Conservamos las solicitudes de borrado durante el tiempo necesario para ejecutarlas, evitar que una sesión anterior reponga los datos eliminados y confirmar su cierre. Podemos conservar información cuando sea obligatorio por ley. Las copias de seguridad del dispositivo y las copias que hayan guardado otros jugadores se gestionan por separado.</p>
+<h2>Tus opciones y derechos</h2>
+<p>Puedes jugar sin usar las funciones en línea, elegir tu nombre visible o conservar el predeterminado, y decidir si publicas un puntaje.</p>
+<p>Escribe a <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> para solicitar acceso, rectificación, eliminación, bloqueo o ejercer otros derechos que reconozca la ley aplicable. Si nos contactas, usamos tu mensaje y tus datos de contacto para responder y gestionar la solicitud.</p>
+<h2>Información relacionada</h2>
+<p><a href="/quadron/delete-account?lang=es">Solicitar la eliminación de una cuenta</a> · <a href="https://firebase.google.com/support/privacy">Privacidad y seguridad en Firebase</a></p></article><article lang="en"><h1>Quadron Privacy Policy</h1>
+<p>Rhumb Labs SpA, based in Santiago, Chile, operates Quadron and is responsible for the personal data it handles. Contact <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> for privacy or account questions.</p>
+<h2>Data processed by Quadron</h2>
+<p>Quadron stores game history, scores, combos, progress, rewards, settings and read notices on your device. The core game is available offline.</p>
+<p>When you open an online feature, Firebase Authentication creates a guest identifier used as your player code. Quadron uses it to manage your profile, global and seasonal scores, friends and requests, and challenges and results. You can choose a display name and an avatar from the game. Quadron does not ask you to provide an email address to play.</p>
+<p>Players who use the online features can see your published scores and profile. Your friends and challenge partners can see the invitations, scores and results you share with them. Your player code lets others send you a friend request.</p>
+<h2>How data is used and shared</h2>
+<p>We use this information to run the game and its online features, associate progress and scores with the correct player, respond to support requests and protect the service.</p>
+<p>Google processes online data for Quadron through Firebase Authentication and Cloud Firestore. The Firestore database is in Santiago, Chile. Authentication and related infrastructure can process information in other regions. Firebase may process technical information such as IP addresses and service logs to operate and protect its services.</p>
+<p>Quadron does not sell personal data, use it for advertising or include an advertising or analytics SDK.</p>
+<h2>Retention and deletion</h2>
+<p>We keep online activity while your guest account exists. Past seasonal scores remain available as part of the season rankings until you delete the account. Local game data remains on the device until you remove it or reset it.</p>
+<p>Open Settings, then Privacy &amp; Account, and choose Delete account and data. The app requests deletion of your guest account, profile, published scores, friendships, challenges and results. It also clears the app&#x27;s games, progress, rewards and settings on this device. If online deletion needs additional processing, check its status in Privacy &amp; Account. Allow up to 30 days after we receive your request if support needs to complete it.</p>
+<p>If the app is no longer installed, email <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> with the subject Quadron account deletion. Provide your player code if you have it. The code is public, so we may ask for separate evidence to confirm that the account is yours. Do not send login tokens or passwords.</p>
+<p>We keep deletion requests only as needed to carry out the deletion, prevent a previous session from restoring deleted data and confirm completion. We may keep information when the law requires it. Device backups and copies retained by other players are managed separately.</p>
+<h2>Your choices and rights</h2>
+<p>You can play the core game without using the online features, choose your display name or leave it at its default, and decide whether to publish a score.</p>
+<p>Email <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> to request access, correction, deletion, restriction or to exercise any other rights provided by applicable law. If you contact us, we use your message and contact details to respond and handle the request.</p>
+<h2>Related information</h2>
+<p><a href="/quadron/delete-account?lang=en">Request account deletion</a> · <a href="https://firebase.google.com/support/privacy">Firebase privacy and security</a></p></article></main>
+  <script>
+    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      var pageUrl = new URL(window.location.href);
+      pageUrl.searchParams.set('lang', next);
+      history.replaceState(null, '', pageUrl);
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
+</body>
+</html>

@@ -37,12 +37,13 @@ export default function LegalDocPage() {
   const isPogo = pathParts.some(p => p.toLowerCase().includes('pogo'));
   const isAris = pathParts.some(part => /^aris(?:-|$)/i.test(part));
   const isCapta = pathParts.includes('capta');
+  const isQuadron = pathParts.includes('quadron');
   const isRhumbId = pathParts.includes('rhumbid');
   const isYAhoraQue = pathParts.includes('yahoraque');
   const requestedLanguage = new URLSearchParams(search).get('lang');
-  const allowsLanguageOverride = (isRhumbId || isCapta || isYAhoraQue) && (requestedLanguage === 'en' || requestedLanguage === 'es');
+  const allowsLanguageOverride = (isRhumbId || isCapta || isQuadron || isYAhoraQue) && (requestedLanguage === 'en' || requestedLanguage === 'es');
   const documentLanguage = allowsLanguageOverride ? requestedLanguage : language;
-  const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId || isRhumbNav || isYAhoraQue;
+  const usesLocalizedDocs = isAris || isPogo || isCapta || isQuadron || isRhumbId || isRhumbNav || isYAhoraQue;
   const legalCopyLanguage = usesLocalizedDocs ? documentLanguage : undefined;
   const isCompany = pathParts.some(p => p.toLowerCase().includes('company'));
 
@@ -57,6 +58,9 @@ export default function LegalDocPage() {
   } else if (isAris) {
     subtitle = 'Aris';
     filenamePrefix = 'aris-';
+  } else if (isQuadron) {
+    subtitle = 'Quadron';
+    filenamePrefix = 'quadron-';
   } else if (isCapta) {
     subtitle = 'Capta';
     filenamePrefix = 'capta-';
@@ -71,7 +75,7 @@ export default function LegalDocPage() {
     filenamePrefix = 'company-';
   }
 
-  const cleanTitle = rawTitle.replace(/^(pogo-|rhumbnav-|aris-|capta-|rhumbid-|yahoraque-|company-)/i, '');
+  const cleanTitle = rawTitle.replace(/^(pogo-|rhumbnav-|aris-|capta-|quadron-|rhumbid-|yahoraque-|company-)/i, '');
   const displayTitle = (legalDocumentTitles[rawTitle] ?? legalDocumentTitles[cleanTitle])?.[documentLanguage] ?? cleanTitle
     .split('-')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
@@ -85,7 +89,7 @@ export default function LegalDocPage() {
   // Candidate 3: Fuzzy matching across doc keys
   let content: string | null = null;
   const localizedSuffix = isRhumbNav && documentLanguage === 'en' ? '' : `-${documentLanguage}`;
-  const pathCandidates = isAris || isCapta || isRhumbId || isRhumbNav || isYAhoraQue ? [
+  const pathCandidates = isAris || isCapta || isQuadron || isRhumbId || isRhumbNav || isYAhoraQue ? [
     `/src/data/legal/${filenamePrefix}${cleanTitle}${localizedSuffix}.md`,
   ] : [
     ...(isPogo && (cleanTitle === 'privacy-policy' || cleanTitle === 'terms-of-use')
@@ -103,12 +107,12 @@ export default function LegalDocPage() {
     }
   }
 
-  if (!content && !isAris && !isCapta && !isRhumbId && !isRhumbNav && !isYAhoraQue) {
+  if (!content && !isAris && !isCapta && !isQuadron && !isRhumbId && !isRhumbNav && !isYAhoraQue) {
     // Try fuzzy match
     const entries = Object.entries(docs);
     for (const [key, value] of entries) {
       const lowerKey = key.toLowerCase();
-      if (/^\/src\/data\/legal\/(aris|capta|rhumbid|yahoraque)-/.test(lowerKey) || /^\/src\/data\/legal\/rhumbnav-.*-es\.md$/.test(lowerKey)) continue;
+      if (/^\/src\/data\/legal\/(aris|capta|quadron|rhumbid|yahoraque)-/.test(lowerKey) || /^\/src\/data\/legal\/rhumbnav-.*-es\.md$/.test(lowerKey)) continue;
       const lowerClean = cleanTitle.toLowerCase();
       if (
         (isPogo && lowerKey.includes('pogo') && lowerKey.includes(lowerClean)) ||
@@ -120,7 +124,7 @@ export default function LegalDocPage() {
     }
   }
 
-  const displayContent = content && formatLegalMarkdown(content, displayTitle, documentLanguage);
+  const displayContent = content && (isQuadron ? content : formatLegalMarkdown(content, displayTitle, documentLanguage));
 
   const sections = (displayContent ?? '').split('\n').flatMap((line, index) => {
     const heading = line.match(/^## +(.+?)\s*$/);

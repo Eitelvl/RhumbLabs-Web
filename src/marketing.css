@@ -903,3 +903,25 @@
 @media (max-width: 780px) {
   .screenshot-carousel-track.screenshot-carousel-track-window { --visible-screenshots: 1; }
 }
+
+.marketing-page[data-product="Quadron"] .app-hero-copy h1 {
+  max-width: 15ch;
+}
+
+.marketing-page[data-product="Quadron"] .app-hero .product-preview {
+  background:
+    radial-gradient(circle at 16% 30%, rgb(62 222 255 / 22%), transparent 58%),
+    radial-gradient(circle at 84% 68%, rgb(172 107 255 / 22%), transparent 58%),
+    #171423;
+}
+
+.marketing-page[data-product="Quadron"] .app-feature > svg { color: #6741bf; }
+
+.quadron-ipad { width: min(180px, 100%); }
+
+.quadron-ipad img {
+  aspect-ratio: 2064 / 2752;
+  object-fit: contain;
+}
+
+.quadron-ipad figcaption { margin-top: 8px; font-size: 12px; }

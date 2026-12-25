@@ -26,6 +26,17 @@ export const productMetadata = {
       summary: 'Crea tarjetas de presentación digitales y compártelas por QR, NFC o enlace web.',
     },
   },
+  '/quadron': {
+    en: {
+      title: 'Quadron — Neon reflex arcade | Rhumb Labs',
+      summary: 'Tap lit tiles, keep your combo going, and chase your high score. Take on daily challenges or compete with friends.',
+      socialImage: 'https://www.rhumblabs.com/images/quadron/social-card-v1.png',
+    },
+    es: {
+      title: 'Quadron — Arcade de reflejos en neón | Rhumb Labs',
+      summary: 'Toca las fichas encendidas, encadena combos y supera tu récord. Completa desafíos diarios o compite con tus amistades.',
+    },
+  },
   '/aris': {
     en: {
       title: 'Aris — Meeting assistant | Rhumb Labs',

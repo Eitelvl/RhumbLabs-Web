@@ -41,6 +41,17 @@ const products = [
     defaultLanguage: 'es',
   },
   {
+    id: 'quadron',
+    name: 'Quadron',
+    documents: ['privacy-policy', 'terms-of-use', 'subscription-refund-policy', 'delete-account'],
+    routes: {
+      'privacy-policy': 'legal/quadron/privacy-policy',
+      'terms-of-use': 'legal/quadron/terms-of-use',
+      'subscription-refund-policy': 'legal/quadron/subscription-refund-policy',
+      'delete-account': 'quadron/delete-account',
+    },
+  },
+  {
     id: 'yahoraque',
     name: '¿Y ahora qué? / What Now?',
     documents: ['privacy-policy', 'terms-of-use', 'delete-account'],
@@ -56,7 +67,7 @@ const products = [
 function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, document) {
   const otherLanguage = defaultLanguage === 'es' ? 'en' : 'es';
   const isDeletion = id === 'capta' && document === 'delete-account';
-  const supportsLanguageQuery = !isDeletion && (id === 'rhumbid' || id === 'capta' || id === 'yahoraque');
+  const supportsLanguageQuery = !isDeletion && (id === 'rhumbid' || id === 'capta' || id === 'quadron' || id === 'yahoraque');
   const destination = join(root, 'public', (routes[document] ?? `static-legal/${id}/${document}`) + '.html');
   const titles = legalDocumentTitles[document];
   const sections = Object.fromEntries(['es', 'en'].map(language => {
@@ -65,7 +76,7 @@ function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, docume
     }
     const languageSuffix = id === 'rhumbnav' && language === 'en' ? '' : `-${language}`;
     const markdown = readFileSync(join(root, 'src/data/legal', `${id}-${document}${languageSuffix}.md`), 'utf8');
-    const keepSourceHeading = id === 'rhumbnav' || id === 'yahoraque';
+    const keepSourceHeading = id === 'rhumbnav' || id === 'quadron' || id === 'yahoraque';
     const content = keepSourceHeading ? markdown : formatLegalMarkdown(markdown, titles[language], language);
     const markup = renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, content));
     return [language, `<article lang="${language}">${markup}</article>`];
@@ -106,11 +117,14 @@ ${supportsLanguageQuery ? `    const requestedLanguage = new URLSearchParams(loc
   <main>${sections.es}${sections.en}</main>${isDeletion ? `
   <footer><a href="/legal"><span lang="es">Centro legal</span><span lang="en">Legal Center</span></a></footer>` : ''}
   <script>
-${defaultLanguage === 'es' || id === 'rhumbnav' ? `    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+${defaultLanguage === 'es' || id === 'rhumbnav' || id === 'quadron' ? `    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
 ` : ''}    document.getElementById('language-toggle').addEventListener('click', function () {
       var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
       document.documentElement.dataset.language = next;
-      document.documentElement.lang = next;
+      document.documentElement.lang = next;${id === 'quadron' ? `
+      var pageUrl = new URL(window.location.href);
+      pageUrl.searchParams.set('lang', next);
+      history.replaceState(null, '', pageUrl);` : ''}
       this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
       try { localStorage.setItem('site-language-v2', next); } catch {}
     });

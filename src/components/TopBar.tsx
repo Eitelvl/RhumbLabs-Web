@@ -16,6 +16,7 @@ const navigationSections: Record<string, string> = {
   '/rhumbid': 'products',
   '/aris': 'products',
   '/capta': 'products',
+  '/quadron': 'products',
 };
 
 export default function TopBar() {

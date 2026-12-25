@@ -9,8 +9,9 @@ function slideDistance(track: HTMLUListElement) {
   return (second as HTMLElement).offsetLeft - (first as HTMLElement).offsetLeft;
 }
 
-export function ScreenshotCarousel({ productName, screenshots, device = 'phone', trackId, themeToggle }: {
+export function ScreenshotCarousel({ productName, title = 'App Screenshots', screenshots, device = 'phone', trackId, themeToggle }: {
   productName: string;
+  title?: string;
   screenshots: ScreenshotGallery;
   device?: 'phone' | 'window';
   trackId: string;
@@ -54,7 +55,7 @@ export function ScreenshotCarousel({ productName, screenshots, device = 'phone',
   return (
     <>
       <div className="screenshot-carousel-header">
-        <h2 className="marketing-section-title">App Screenshots</h2>
+        <h2 className="marketing-section-title">{title}</h2>
         {hasDarkCaptures && (
           <ScreenshotThemeToggle {...themeToggle} />
         )}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-language="en" class="standalone-legal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Deletion / Eliminación de cuenta — Quadron | Rhumb Labs</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
+  </style>
+  <script>
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    let preferredLanguage = 'en';
+    try { preferredLanguage = localStorage.getItem('site-language-v2') || preferredLanguage; } catch {}
+    const language = requestedLanguage === 'es' || requestedLanguage === 'en' ? requestedLanguage : preferredLanguage;
+    document.documentElement.dataset.language = language === 'en' ? 'en' : 'es';
+    document.documentElement.lang = document.documentElement.dataset.language;
+  </script>
+  <link rel="stylesheet" href="/styles/standalone-2000.css">
+</head>
+<body>
+  <header><a href="/legal">Rhumb Labs · Quadron</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
+  <main><article lang="es"><h1>Eliminar tu cuenta de Quadron</h1>
+<h2>Desde la app</h2>
+<p>Abre <strong>Settings → Privacy &amp; Account → Delete account and data</strong> y confirma. Quadron restablece las partidas, los ajustes, las recompensas y el progreso de ese dispositivo. También solicita eliminar tu cuenta de invitado, perfil, puntajes publicados, amistades y retos compartidos, incluidos sus resultados.</p>
+<p>Si estás sin conexión o la solicitud sigue pendiente, conéctate y elige <strong>Check deletion status</strong> en la misma pantalla. Si soporte debe completar la solicitud, el plazo es de hasta 30 días desde que la recibimos.</p>
+<h2>Si ya no tienes la app</h2>
+<p><a href="mailto:support@rhumblabs.com?subject=Eliminar%20cuenta%20de%20Quadron">Envía una solicitud de eliminación a Rhumb Labs</a>. Incluye tu código de jugador si lo tienes. Como el código es público, soporte puede pedirte otros datos para confirmar que la cuenta es tuya. Mantén en privado tus contraseñas y tokens de acceso.</p>
+<p>Soporte confirmará por correo el cierre de las solicitudes que reciba por esa vía. Si hiciste la solicitud desde la app, revisa <strong>Privacy &amp; Account</strong>. Consulta la <a href="/legal/quadron/privacy-policy?lang=es">Política de privacidad</a> para conocer cómo se conservan los datos.</p></article><article lang="en"><h1>Delete your Quadron account</h1>
+<h2>From the app</h2>
+<p>Open <strong>Settings → Privacy &amp; Account → Delete account and data</strong> and confirm. Quadron resets the games, settings, rewards and progress on that device and requests deletion of the guest account, profile, published scores, friendships and shared challenges, including their results.</p>
+<p>If you are offline or the request is pending, reconnect and use <strong>Check deletion status</strong> on the same screen. If support must complete the request, allow up to 30 days from when we receive it.</p>
+<h2>If you no longer have the app</h2>
+<p><a href="mailto:support@rhumblabs.com?subject=Quadron%20account%20deletion">Email a deletion request to Rhumb Labs</a>. Include your player code if you have it. Because the code is public, support may ask for additional information to verify the account is yours. Keep passwords and login tokens private.</p>
+<p>Support will confirm completion by email for requests received by email. For requests made in the app, check <strong>Privacy &amp; Account</strong>. See the <a href="/legal/quadron/privacy-policy?lang=en">Privacy Policy</a> for retention details.</p></article></main>
+  <script>
+    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      var pageUrl = new URL(window.location.href);
+      pageUrl.searchParams.set('lang', next);
+      history.replaceState(null, '', pageUrl);
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
+</body>
+</html>
