@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Third Party Notices — RhumbNav | Rhumb Labs</title>
+  <title>RhumbNav Third-Party Notices | Rhumb Labs</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; color: #333; }
     h1, h2, h3 { color: #111; }
@@ -12,53 +12,80 @@
   <link rel="stylesheet" href="/styles/standalone-2000.css">
 </head>
 <body>
-  <p><h1>Third Party Notices</h1><br />
-Last Update: 12/05/2026<br />
-Effective Date: Upon publication of the Application<br />
-RhumbNav (the "Application") uses certain third-party services, public datasets, APIs, and open-source software components. Their respective rights belong to their owners and licensors.<br />
-This document should be read in conjunction with the Terms and Conditions, the Privacy Policy, and the Aviation Disclaimer. For information on how third-party services process personal data, please refer to the Privacy Policy.<br />
-<h2>1. GeographicLib</h2><br />
-This Application may use GeographicLib by Charles Karney.<br />
-Licensed under the MIT License.<br />
-Copyright (c) 2008-2023, Charles Karney<br />
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and-or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:<br />
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.<br />
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.<br />
-<h2>2. OpenAIP</h2><br />
-This Application may use aeronautical data provided by OpenAIP: https://www.openaip.net<br />
-OpenAIP data is provided under the OpenAIP License. Use of OpenAIP data is subject to the following conditions:
-- Attribution is required in any public use or distribution of the data.
-- Commercial use of OpenAIP data may require a separate agreement with OpenAIP.
-- The Company does not guarantee the accuracy, completeness, or currency of OpenAIP data.
-- Users acknowledge that availability, scope, and permitted use of OpenAIP data may change at any time.<br />
-For full license terms and conditions, visit: https://www.openaip.net/terms<br />
-<h2>3. OurAirports</h2><br />
-This Application may use airport and aerodrome information sourced from OurAirports, a publicly available airport database.<br />
-Data accuracy, completeness, and availability are not guaranteed.<br />
-Official source: https://ourairports.com<br />
-<h2>4. Mapbox and OpenStreetMap</h2><br />
-This Application may use mapping, tiles, geolocation, and rendering services provided by Mapbox.<br />
-© Mapbox<br />
-Map data may include information from OpenStreetMap contributors and other providers.<br />
-© OpenStreetMap contributors<br />
-Use of such services is subject to their applicable terms and licenses.<br />
-<h2>5. Google Firebase Services</h2><br />
-This Application may use the following Google Firebase services:
-- Firebase / Firestore (data storage and synchronization)
-- Firebase Authentication (user authentication)
-- Firebase Analytics (usage analytics and product improvement)
-- Firebase Crashlytics (error reporting and technical diagnostics)
-- Firebase App Check (application integrity verification)
-- Firebase Remote Config (remote feature configuration)<br />
-Such services are operated by Google LLC and are subject to Google's Terms of Service and Privacy Policy available at https://policies.google.com/privacy.<br />
-<h2>6. Weather Data Providers</h2><br />
-This Application may use CheckWX or similar third-party providers for aviation weather data.<br />
-Weather information may be delayed, incomplete, or unavailable and must not replace official weather briefings.<br />
-For further information on the limitations of weather data, see the Aviation Disclaimer.<br />
-<h2>7. Additional Third-Party Components</h2><br />
-The Application may include additional software libraries, APIs, SDKs, or services subject to their respective licenses and notices.<br />
-This Application uses Google Play Billing and Apple App Store for payment processing. Such services are subject to Google's and Apple's respective terms and privacy policies.
-- Google: https://policies.google.com/privacy
-- Apple: https://www.apple.com/legal/privacy<br /></p>
+<main>
+<h1>THIRD-PARTY NOTICES / OPEN SOURCE LICENSE</h1>
+<p>Last Updated: 25/12/2026</p>
+<p>Effective Date: Upon publication of the Application</p>
+<p>RhumbNav (the &quot;Application&quot;) uses certain third-party services, public datasets, APIs, and open-source software components. Their respective rights belong to their owners and licensors.</p>
+<p>This document should be read in conjunction with the Terms and Conditions, the Privacy Policy, and the Aviation Disclaimer. For information on how third-party services process personal data, please refer to the Privacy Policy.</p>
+<h2>1. GeographicLib</h2>
+<p>The Application uses the Company&#x27;s own Dart implementation based on GeographicLib algorithms by Charles Karney.</p>
+<p>Licensed under the MIT License.</p>
+<p>Copyright (c) 2008-2023, Charles Karney</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and-or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+<h2>2. OpenAIP</h2>
+<p>Aeronautical data © openAIP contributors (<a href="https://www.openaip.net">https://www.openaip.net</a>), licensed under CC BY-NC 4.0. <a href="https://creativecommons.org/licenses/by-nc/4.0/">https://creativecommons.org/licenses/by-nc/4.0/</a>. Rhumb Labs normalizes this data and combines it with OurAirports data. openAIP data is always free in RhumbNav and is not sold.</p>
+<p>The Application uses openAIP data for aerodromes, runways, airspace, navaids, and VFR reporting points. The Company does not guarantee its accuracy, completeness, or currency.</p>
+<p>The flight plan PDF carries the following credit:</p>
+<blockquote>
+<p>Aeronautical data: © openAIP contributors (openaip.net, CC BY-NC 4.0) · OurAirports (public domain)</p>
+</blockquote>
+<h2>3. OurAirports</h2>
+<p>Airport, runway, frequency and navaid data from OurAirports (<a href="https://ourairports.com">https://ourairports.com</a>), thanks to David Megginson and the OurAirports contributors. Released into the public domain with no guarantee of accuracy or fitness for use. Credit given voluntarily.</p>
+<p>The Application uses OurAirports to supplement openAIP with aerodrome, runway, frequency, and navaid data.</p>
+<h2>4. RhumbMap</h2>
+<p>RhumbMap is the Company&#x27;s own map engine. The current map uses the sources below and no longer uses Natural Earth. The map attribution in the Application is shown as «© OpenStreetMap ⓘ». Selecting it opens <strong>Map data</strong>, which lists each source, its contribution, and its license.</p>
+<h3>4.1 OpenStreetMap</h3>
+<p>© OpenStreetMap contributors. The world base map&#x27;s land and coastline, the detailed worldwide map (roads, water, borders and places), the names of natural features in Chile and Colombia, and the optional country packages, contain data available under the Open Database License 1.0. Rhumb Labs generalizes this data with its own tools; the derived database is available under the ODbL on request to Rhumb Labs. <a href="https://www.openstreetmap.org/copyright">https://www.openstreetmap.org/copyright</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a></p>
+<p>The derived database may be requested at <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a>. OpenStreetMap also provides urban-area data.</p>
+<h3>4.2 geoBoundaries</h3>
+<p>Country borders at small scales, first-order region lines and labels: geoBoundaries CGAZ 6.0.0 (Runfola et al., 2020, PLoS ONE 15(4): e0231866), licensed under CC BY 4.0. Rhumb Labs derived shared borders, region lines and label positions from it. <a href="https://www.geoboundaries.org">https://www.geoboundaries.org</a> · <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
+<p>The cited article is <a href="https://doi.org/10.1371/journal.pone.0231866"><em>geoBoundaries: A global database of political administrative boundaries</em></a>. The Company corrected misencoded region names using GeoNames.</p>
+<h3>4.3 GeoNames</h3>
+<p>City, town and country names (Spanish and English) and positions, and names, positions and summit elevations of natural features (oceans, seas, lakes, mountain ranges, summits, islands and others): GeoNames (cities15000, allCountries, countryInfo and alternate names), licensed under CC BY 4.0. Rhumb Labs selects and ranks the places and features. <a href="https://www.geonames.org">https://www.geonames.org</a> · <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
+<h3>4.4 Wikidata</h3>
+<p>Importance (number of Wikipedia articles) and Spanish and English labels of natural features: Wikidata, available under CC0 1.0 (public domain dedication). Rhumb Labs uses them to rank and name the features shown on the map. <a href="https://www.wikidata.org">https://www.wikidata.org</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a></p>
+<h3>4.5 Copernicus LC100</h3>
+<p>Land cover, lakes, and built-up areas and inland water in the elevation colours: Copernicus Global Land Service, Land Cover 100 m (LC100) 2019, Buchhorn et al., licensed under CC BY 4.0. Rhumb Labs resampled, classified and vectorized the data. <a href="https://land.copernicus.eu/global/">https://land.copernicus.eu/global/</a> · <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
+<h3>4.6 ETOPO 2022</h3>
+<p>Global relief and elevation colours: NOAA National Centers for Environmental Information, ETOPO 2022 15 Arc-Second Global Relief Model. Public domain (U.S. Government work). <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">https://www.ncei.noaa.gov/products/etopo-global-relief-model</a></p>
+<h3>4.7 Copernicus DEM (GLO-90 and GLO-30)</h3>
+<p>Relief and elevation colour detail: produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Copernicus DEM GLO-90 is distributed free of charge under the Copernicus DEM licence. <a href="https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model">https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model</a></p>
+<p>GLO-90 provides the relief and elevation colours of the country packages. Where it has no data, the packages use ETOPO 2022. GLO-30 provides detailed terrain for part of Chile; its full notice is in the license list of the Application. The Copernicus DEM data are provided without warranty.</p>
+<h2>5. Google Firebase Services</h2>
+<p>This Application may use the following Google Firebase services:</p>
+<ul>
+<li>Firebase / Firestore (data storage and synchronization)</li>
+<li>Firebase Storage (country map package downloads protected by Firebase App Check)</li>
+<li>Firebase Authentication (user authentication)</li>
+<li>Cloud Functions for Firebase (requests for aeronautical and weather data)</li>
+<li>Firebase Analytics (usage analytics and product improvement)</li>
+<li>Firebase Crashlytics (error reporting and technical diagnostics)</li>
+<li>Firebase App Check (application integrity verification)</li>
+<li>Firebase Remote Config (remote feature configuration)</li>
+</ul>
+<p>Such services are operated by Google LLC and are subject to Google&#x27;s Terms of Service and Privacy Policy available at <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.</p>
+<h2>6. Weather Data Providers</h2>
+<p>The Application uses CheckWX for METAR and TAF reports. These reports are available as part of RhumbNav Premium after Early Access. They are for reference only and do not replace official pre-flight weather information.</p>
+<p>See the <a href="https://www.checkwxapi.com/terms">CheckWX terms</a> and the <a href="/legal/rhumbnav/aviation-disclaimer">Aviation Disclaimer</a>.</p>
+<h2>7. Additional Third-Party Components</h2>
+<p>The Application includes additional software components subject to their respective licenses and notices:</p>
+<ul>
+<li><code>purchases_flutter</code> (MIT License, © RevenueCat)</li>
+<li><code>flutter_local_notifications</code> (BSD 3-Clause License, © Michael Bui)</li>
+<li><code>timezone</code> (BSD 2-Clause License)</li>
+<li><code>mobile_scanner</code> (QR code scanning)</li>
+</ul>
+<p><strong>Roboto</strong> (used in PDF exports). Copyright Google LLC. Apache License 2.0.</p>
+<p><strong>Inter.</strong> SIL Open Font License 1.1.</p>
+<p>The complete list of software licenses is available within the Application under <strong>Settings &gt; Licenses</strong>.</p>
+<p>This Application uses Google Play Billing and Apple App Store for payment processing. Such services are subject to Google&#x27;s and Apple&#x27;s respective terms and privacy policies.</p>
+<ul>
+<li>Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+<li>Apple: <a href="https://www.apple.com/legal/privacy">https://www.apple.com/legal/privacy</a></li>
+</ul>
+</main>
 </body>
 </html>

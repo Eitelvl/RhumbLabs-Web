@@ -44,6 +44,8 @@ export default function LegalDocPage() {
     ? requestedLanguage
     : language;
   const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId || isYAhoraQue;
+  // RhumbNav documents exist in English only: mark them so and keep the page translator off.
+  const legalCopyLanguage = isRhumbNav ? 'en' : usesLocalizedDocs ? documentLanguage : undefined;
   const isCompany = pathParts.some(p => p.toLowerCase().includes('company'));
 
   let subtitle = 'Rhumb Labs';
@@ -170,14 +172,14 @@ export default function LegalDocPage() {
             {sections.length > 0 && (
               <nav className="linear-card legal-document-index" aria-label="On this page">
                 <h2 className="marketing-label"><List size={17} aria-hidden />On this page</h2>
-                <ul data-i18n-ignore={usesLocalizedDocs ? true : undefined} lang={usesLocalizedDocs ? documentLanguage : undefined}>
+                <ul data-i18n-ignore={legalCopyLanguage ? true : undefined} lang={legalCopyLanguage}>
                   {sections.map(({ title, id }) => (
                     <li key={id}><a href={`#${id}`}><span>{title}</span><ArrowDownRight size={15} aria-hidden /></a></li>
                   ))}
                 </ul>
               </nav>
             )}
-            <article lang={usesLocalizedDocs ? documentLanguage : undefined} data-i18n-ignore={usesLocalizedDocs ? true : undefined}
+            <article lang={legalCopyLanguage} data-i18n-ignore={legalCopyLanguage ? true : undefined}
               className="markdown-body prose dark:prose-invert prose-slate legal-document-copy max-w-none
                          prose-headings:text-text-primary prose-p:text-text-secondary prose-li:text-text-secondary
                          prose-strong:text-text-primary">
