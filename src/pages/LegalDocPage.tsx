@@ -40,12 +40,11 @@ export default function LegalDocPage() {
   const isRhumbId = pathParts.includes('rhumbid');
   const isYAhoraQue = pathParts.includes('yahoraque');
   const requestedLanguage = new URLSearchParams(search).get('lang');
-  const documentLanguage = (isRhumbId || isCapta || isYAhoraQue) && (requestedLanguage === 'en' || requestedLanguage === 'es')
-    ? requestedLanguage
-    : language;
+  const allowsLanguageOverride = (isRhumbId || isCapta || isYAhoraQue) && (requestedLanguage === 'en' || requestedLanguage === 'es');
+  // RhumbNav's legal documents use the same English copy regardless of the site language.
+  const documentLanguage = isRhumbNav ? 'en' : (allowsLanguageOverride ? requestedLanguage : language);
   const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId || isYAhoraQue;
-  // RhumbNav documents exist in English only: mark them so and keep the page translator off.
-  const legalCopyLanguage = isRhumbNav ? 'en' : usesLocalizedDocs ? documentLanguage : undefined;
+  const legalCopyLanguage = isRhumbNav || usesLocalizedDocs ? documentLanguage : undefined;
   const isCompany = pathParts.some(p => p.toLowerCase().includes('company'));
 
   let subtitle = 'Rhumb Labs';
