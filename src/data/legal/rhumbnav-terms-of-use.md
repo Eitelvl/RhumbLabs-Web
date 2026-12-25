@@ -1,10 +1,10 @@
 # Terms of Use
 
-Last Update: 12/05/2026
+Last Update: 25/12/2026
 
 Effective Date: Upon publication of the Application
 
-These Terms and Conditions (“Terms”) govern the access to and use of the mobile application RhumbNav (the “Application”), operated by Rhumb Labs (the “Company”), RUT: 78.415.842-K, based in Santiago, Chile.
+These Terms and Conditions (“Terms”) govern the access to and use of the mobile application RhumbNav (the “Application”), operated by Rhumb Labs SpA (the “Company”), RUT: 78.415.842-K, based in Santiago, Chile.
 
 By accessing and using the Application, the user (“User”) agrees to be bound by these Terms.
 
@@ -30,13 +30,9 @@ The Application requires user registration.
 
 Users must provide accurate and complete information and are responsible for maintaining the confidentiality of their account credentials.
 
-Users may delete their account directly within the Application.
+Users may delete their account directly from Settings in the Application. This immediately and permanently deletes the account and its associated data in Firebase Authentication and Firestore, and removes the account data from the device used to delete it. The account and its data cannot be recovered. The [Privacy Policy](/legal/rhumbnav/privacy-policy) describes the scope of deletion and any separately retained records.
 
-Upon account deletion, personal data will be deleted within a period not exceeding 30 days.
-
-Certain data may be retained temporarily for legal, security, fraud prevention, or backup purposes, after which it will be permanently deleted.
-
-Data retained for legal or security purposes shall be kept no longer than necessary for such purposes, and in any case no longer than 2 years.
+Data retained separately for legal, security, or fraud prevention purposes shall be kept no longer than necessary for those purposes and in any case no longer than 2 years, subject to the statutory retention of payment records described in the Privacy Policy.
 
 In the event of a security breach affecting User account credentials, the Company will notify affected Users as required by applicable law.
 
@@ -75,9 +71,11 @@ The Application includes:
 - Flight logbook (logbook)
 - Pilot profile and license management
 - Weight and balance tools
-- Data export and backup
-- Limited offline functionality
-- Multi-device synchronization
+- Data export and multi-device synchronization, as described in Section 7
+- Offline mapping and other supported offline functionality
+- Optional local reminders for expiration of pilot licenses, ratings, and medical certificates
+
+RhumbMap is the Company's own map engine. It renders maps on the device and works offline. The world base map comes installed with the Application. Signed-in Users may download map, relief, land-cover, and aeronautical data packages for up to three countries for offline use. Canada, China, Russia, and the United States are divided into a western and an eastern package; both packages of one of these countries count as one country.
 
 Some features require internet connection and location access.
 
@@ -85,23 +83,45 @@ Offline data may not reflect current aeronautical information. Users must ensure
 
 The Company does not guarantee that the Application will always be available or free from interruptions.
 
-The Company may update, modify, or discontinue features of the Application at any time without prior notice.
+The Company may update, modify, or discontinue features of the Application, subject to Section 7 and the notice requirements in Section 18 where applicable.
 
 The Company may release updates to the Application that Users may be required to install to continue using the Application. The Company is not obligated to maintain prior versions of the Application.
 
+The Application limits the number of aeronautical and weather data requests per account per day to protect the service.
+
 ## 7. Payment
 
-The Application offers two access tiers:
+**7.1 Early Access**
 
-**Free Plan:** A limited version of the Application is available at no cost. The Company reserves the right to modify, restrict, or discontinue the features included in the Free Plan at any time without prior notice.
+During Early Access, all features are available to all Users free of charge for a limited time. The Application offers no in-app purchases during this period. The Company will announce the end of Early Access in the Application.
 
-**Paid Plan:** Full access to the Application requires a paid subscription.
+**7.2 Free Plan**
 
-Subscriptions, cancellations, and refund requests are managed exclusively through Google Play or Apple App Store, depending on the platform used by the User. RhumbNav does not process payments or refunds directly.
+After Early Access, the following features remain available at no cost:
+- The base map and offline use.
+- All features that use openAIP data, including aerodromes, runways, airspace, navaids, VFR reporting points, aerodrome search, country packages, flight planning, and flight plan PDF exports. These data and features remain free and carry the attribution set out in the [Third-Party Notices](/legal/rhumbnav/third-party-notices).
+- The virtual E6B and basic calculators for time, distance, and speed, unit conversions, a timer, wind triangle and wind components, pressure and density altitude, fuel, and weight and balance with one aircraft.
+- The logbook, with up to five new flights per calendar month. The limit excludes automatic NAV map records and imported records.
+- One pilot license and one rating, plus a medical certificate and expiry reminders.
+- Checklists.
 
-All purchases are final and non-refundable, except where required by applicable law or the policies of Google Play or Apple App Store.
+**7.3 RhumbNav Premium**
 
-For full details on subscription cycles, trial conditions, cancellation procedures, pricing, and refund eligibility, please refer to the **Subscription and Refund Policy**.
+RhumbNav Premium will be offered as a monthly or annual auto-renewing subscription. It includes:
+- METAR and TAF reports from CheckWX and the remaining calculators.
+- Unlimited flights, licenses, and ratings, and up to 50 aircraft.
+- Logbook import and export, and data export before account deletion.
+- Aircraft profiles, weight and balance PDF exports, and the pilot review PDF.
+- The pilot QR code and QR scanning.
+- Cloud synchronization, logbook dashboard customization, and personal operating limits.
+
+The Company may change which features are included in RhumbNav Premium. Such changes do not affect a period already paid for. Features using openAIP data remain available free of charge.
+
+**7.4 Subscription Management**
+
+The applicable store displays the price and purchase terms before the User confirms payment. Google Play or the App Store, as applicable, handles payments, renewals, cancellations, and refunds. All purchases are final and non-refundable except where required by applicable law or the applicable store's policies. Deleting the RhumbNav account does not cancel a store subscription.
+
+For billing cycles, the free trial, cancellation, purchase restoration, and refund eligibility, see the [Subscription and Refund Policy](/legal/rhumbnav/subscription-refund-policy).
 
 ## 8. Acceptable Use
 
@@ -121,14 +141,19 @@ The Company reserves the right to pursue all legal remedies available, including
 
 ## 9. Third-Party Services
 
+The Application uses RhumbMap (Rhumb Labs' own map engine) with open data. See the [Third-Party Notices](/legal/rhumbnav/third-party-notices) for sources and attribution.
+
 The Application integrates third-party services, including:
-- Mapbox (Maps)
 - OpenAIP (Aeronautical data)
 - OurAirports (Airport database)
 - Firebase / Firestore (Data storage and synchronization)
+- Firebase Storage (Country map packages)
 - Firebase Authentication
-- Google Play Billing
-- CheckWX (Weather data)
+- Cloud Functions for Firebase (Requests for aeronautical and weather data)
+- The geocoding service of the device's operating system, provided by Google or Apple (Country of a custom map point)
+- Google Play Billing and the Apple App Store (Subscription billing)
+- RevenueCat (Subscription status)
+- CheckWX (METAR and TAF)
 - Firebase Analytics (Usage analytics and product improvement)
 - Firebase Crashlytics (Error reporting and technical diagnostics)
 - Firebase App Check (Application integrity verification)
@@ -156,7 +181,7 @@ Firebase Analytics and Firebase Crashlytics are operated by Google LLC. These se
 
 **THE USER IS RESPONSIBLE FOR CONSULTING CURRENT NOTAMs AND OTHER OFFICIAL AERONAUTICAL PUBLICATIONS PRIOR TO ANY FLIGHT OPERATION.**
 
-**WEATHER DATA PROVIDED THROUGH THE APPLICATION IS FOR REFERENCE ONLY AND DOES NOT CONSTITUTE AN OFFICIAL METEOROLOGICAL BRIEFING. USERS MUST OBTAIN OFFICIAL WEATHER BRIEFINGS FROM COMPETENT AUTHORITIES BEFORE FLIGHT.**
+**METAR AND TAF REPORTS FROM CHECKWX ARE FOR REFERENCE ONLY AND DO NOT REPLACE OFFICIAL PRE-FLIGHT WEATHER INFORMATION. USERS MUST OBTAIN OFFICIAL WEATHER BRIEFINGS FROM COMPETENT AUTHORITIES BEFORE FLIGHT. IF THE SOURCES DIFFER, OFFICIAL INFORMATION PREVAILS.**
 
 **THE USER IS SOLELY RESPONSIBLE FOR COMPLIANCE WITH APPLICABLE AVIATION REGULATIONS, INCLUDING BUT NOT LIMITED TO THOSE ISSUED BY THE DGAC (CHILE), ANAC (ARGENTINA), CAA (UNITED KINGDOM), FAA (UNITED STATES), EASA (EUROPEAN UNION), OR ANY OTHER COMPETENT AUTHORITY IN THEIR JURISDICTION.**
 

@@ -1,6 +1,6 @@
 # AVIATION DISCLAIMER
 
-Last Updated: 12/05/2026
+Last Updated: 25/12/2026
 
 Effective Date: Upon publication of the Application
 
@@ -25,7 +25,7 @@ Data displayed by the Application, including maps, airports, weather, calculatio
 
 ## 4. Weather Data
 
-Weather data provided through the Application, including data supplied by CheckWX or similar providers, is for reference only and does not constitute an official meteorological briefing.
+METAR and TAF reports supplied by CheckWX are for reference only and do not constitute an official meteorological briefing. If they differ from official weather information, the official information prevails.
 
 Users must obtain official weather briefings from competent authorities before flight.
 
@@ -63,3 +63,20 @@ To the maximum extent permitted by law, the Company's liability arising from use
 ## 10. Local Law Compliance
 
 Users are solely responsible for complying with all applicable aviation laws, authority requirements, aircraft limitations, and operator procedures in their jurisdiction, including those issued by the DGAC (Chile), ANAC (Argentina), CAA (United Kingdom), FAA (United States), EASA (European Union), or any other competent authority.
+
+## 11. Base Map, Terrain, and Map Overlays
+
+**11.1 Base Map and Terrain**
+The RhumbMap base map, relief, and land cover are for reference only. Terrain resolution is approximately 450 m in the world base map and approximately 90 m for country terrain. The Application includes a world map with roads, water, borders, places, and relief. Downloadable country packages add map and relief detail for 249 countries and territories. Coverage and level of detail vary by country. These data must not be used for terrain or obstacle avoidance.
+
+**11.2 Elevation Colours**
+Elevation colours are for reference only. They range from green near sea level to ochre and brown at higher elevations. The six bands start at 0, 1,000, 3,000, 6,000, 10,000, and 13,000 feet above mean sea level. The colour is based on the highest terrain represented by each pixel and excludes obstacles. The bands are not minimum safe altitudes and do not replace official charts.
+
+**11.3 Geographic Features and Boundaries**
+Geographic names and summit elevations from GeoNames and OpenStreetMap are for reference only. Summit elevations are available only for some summits, and summit visibility depends on the map scale. International boundaries are for reference only. At small scales they follow the U.S. Department of State convention used by geoBoundaries CGAZ. At larger scales they come from OpenStreetMap, and the two may differ. Their depiction is not official and does not express a position on disputed or undemarcated boundaries.
+
+**11.4 Downloaded Aeronautical Data**
+Aerodromes, airspace, navaids, and reporting points downloaded for a country are stored on the device. They are not updated until the User downloads them again. Data Coverage shows the date of the last download and marks the data as out of date after 90 days; out-of-date data remains in use on the map. An incomplete or failed download may leave information out of the map.
+
+**11.5 VFR Reporting Points and NAV Distance Rings**
+VFR reporting points from openAIP are for reference only. The distance rings on the NAV map show geometric distances. They do not depict airspace boundaries, including control zones (CTR) or aerodrome traffic zones (ATZ).

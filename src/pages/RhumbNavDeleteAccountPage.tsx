@@ -1,208 +1,181 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
+import { ArrowLeft, FileText, Mail, ShieldCheck, Smartphone } from 'lucide-react';
 import TopBar from '../components/TopBar';
 import Footer from '../components/Footer';
-import { Mail, ArrowLeft, Trash2, Smartphone, ShieldCheck, Clock, FileText, CheckCircle2 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+
+const supportEmail = 'support@rhumblabs.com';
+
+const deletionCopy = {
+  en: {
+    title: 'Account & Data Deletion for RhumbNav',
+    updated: 'Last Updated: 25/12/2026',
+    introduction: 'Learn how to delete your RhumbNav account and associated data, or send a request to Rhumb Labs SpA.',
+    back: 'Back to Contact',
+    how: 'How to Request Account & Data Deletion',
+    inApp: 'Option 1: In-App Deletion',
+    appSteps: [
+      'Open RhumbNav on your device and sign in.',
+      'Open Settings and tap Delete Account.',
+      'To save a copy before deleting, select “Export my data first.” It exports your logbook as a CSV file and aircraft in RhumbNav format. This export requires Premium once Premium is available.',
+      'Confirm the deletion. Your account and its data are deleted immediately and permanently. They cannot be recovered from a backup.',
+    ],
+    emailRequest: 'Option 2: Email Deletion Request',
+    emailIntroduction: 'If you no longer have the app, cannot sign in, or do not have Premium, you can request a copy of your data or ask us to delete your account by emailing',
+    freeRequest: 'Requests are free of charge. Include the email address associated with your RhumbNav account and say whether you want a copy of your data or account deletion. We respond within 30 days of receipt, or sooner if required by law.',
+    subject: 'RhumbNav Account or Data Request',
+    body: 'Hello Rhumb Labs,\n\nI would like to request a copy of my data or deletion of my RhumbNav account.\n\nRequest: \nEmail associated with my account: ',
+    emailAction: 'Send a Request by Email',
+    data: 'Data Handling, Erasure & Retention Policy',
+    cloud: 'In the cloud',
+    cloudData: 'In-app deletion removes your account from Firebase Authentication and its associated data from Cloud Firestore.',
+    device: 'On your device',
+    deviceData: 'RhumbNav removes your logbook, pilot profile, licenses, aircraft, plans, custom waypoints, checklists, and account settings from the device you use to delete the account. Downloaded maps and country packages stay on that device as non-personal data.',
+    subscription: 'Google Play and App Store Subscriptions',
+    renewal: 'Deleting your account does not cancel a Google Play or App Store subscription. To stop future renewals, cancel it in the subscription settings of the store where you purchased it.',
+    subscriptionPolicy: 'Read the Subscription and Refund Policy',
+    privacy: 'Read the Privacy Policy for details on separately retained records',
+  },
+  es: {
+    title: 'Eliminación de cuenta y datos de RhumbNav',
+    updated: 'Última actualización: 25/12/2026',
+    introduction: 'Consulta cómo eliminar tu cuenta de RhumbNav y sus datos asociados o envía una solicitud a Rhumb Labs SpA.',
+    back: 'Volver a Contacto',
+    how: 'Cómo solicitar la eliminación de tu cuenta y datos',
+    inApp: 'Opción 1: Eliminar desde la app',
+    appSteps: [
+      'Abre RhumbNav en tu dispositivo e inicia sesión.',
+      'Abre Ajustes y toca Eliminar cuenta.',
+      'Para guardar una copia antes de eliminar la cuenta, elige «Exportar mis datos primero». Se exporta tu bitácora en CSV y tus aeronaves en formato RhumbNav. Esta exportación requiere Premium una vez que esté disponible.',
+      'Confirma el borrado. La eliminación de la cuenta y sus datos es inmediata y definitiva. No se pueden recuperar de una copia de seguridad.',
+    ],
+    emailRequest: 'Opción 2: Solicitar la eliminación por correo',
+    emailIntroduction: 'Si ya no tienes la app, no puedes iniciar sesión o no tienes Premium, puedes pedir una copia de tus datos o la eliminación de tu cuenta escribiendo a',
+    freeRequest: 'Las solicitudes son gratuitas. Incluye el correo asociado a tu cuenta de RhumbNav e indica si quieres una copia de tus datos o eliminar la cuenta. Respondemos dentro de 30 días desde la recepción, o antes si lo exige la ley.',
+    subject: 'Solicitud sobre mi cuenta o datos de RhumbNav',
+    body: 'Hola, Rhumb Labs:\n\nQuiero solicitar una copia de mis datos o eliminar mi cuenta de RhumbNav.\n\nSolicitud: \nCorreo asociado a mi cuenta: ',
+    emailAction: 'Enviar una solicitud por correo',
+    data: 'Tratamiento, eliminación y conservación de datos',
+    cloud: 'En la nube',
+    cloudData: 'El borrado desde la app elimina tu cuenta de Firebase Authentication y sus datos asociados de Cloud Firestore.',
+    device: 'En tu dispositivo',
+    deviceData: 'RhumbNav borra la bitácora, el perfil de piloto, las licencias, las aeronaves, los planes, los puntos propios, las listas de chequeo y los ajustes de la cuenta en el dispositivo desde el que haces el trámite. Los mapas y paquetes de país descargados se conservan en ese dispositivo como datos no personales.',
+    subscription: 'Suscripciones de Google Play y App Store',
+    renewal: 'Eliminar tu cuenta no cancela una suscripción de Google Play o App Store. Para detener futuras renovaciones, cancélala en la configuración de suscripciones de la tienda donde la contrataste.',
+    subscriptionPolicy: 'Ver la Política de suscripción y reembolso',
+    privacy: 'Ver en la Política de privacidad qué registros se conservan por separado',
+  },
+};
 
 export default function RhumbNavDeleteAccountPage() {
+  const { language } = useLanguage();
+  const copy = deletionCopy[language];
+  const mailto = `mailto:${supportEmail}?subject=${encodeURIComponent(copy.subject)}&body=${encodeURIComponent(copy.body)}`;
+
   useEffect(() => {
-    document.title = "RhumbNav Account & Data Deletion Request | RhumbLabs";
+    document.title = `${copy.title} | Rhumb Labs`;
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', 'Official account and data deletion request page for RhumbNav app by RhumbLabs. Learn how to delete your account, what data is erased, and data retention policies.');
+      metaDescription.setAttribute('content', copy.introduction);
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = 'Official account and data deletion request page for RhumbNav app by RhumbLabs. Learn how to delete your account, what data is erased, and data retention policies.';
+      meta.content = copy.introduction;
       document.head.appendChild(meta);
     }
-  }, []);
+  }, [copy]);
 
   return (
     <div className="bg-surface text-on-surface min-h-screen flex flex-col">
       <TopBar />
-      
-      <main className="flex-1 pt-32 pb-32 px-6">
+      <main className="flex-1 pt-32 pb-32 px-6" lang={language} data-i18n-ignore>
         <div className="max-w-4xl mx-auto">
-          {/* Back link */}
           <Link to="/contact" className="inline-flex items-center text-text-secondary hover:text-text-primary transition-colors text-sm font-medium mb-10 group">
-            <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
-            Back to Contact
+            <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" aria-hidden />
+            {copy.back}
           </Link>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
             className="mb-12"
           >
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight mb-6 text-text-primary">
-              Account & Data Deletion for <span className="text-text-secondary">RhumbNav</span>
+              {copy.title}
             </h1>
+            <p className="text-sm text-text-secondary mb-3">{copy.updated}</p>
             <p className="text-lg md:text-xl text-text-secondary font-light max-w-2xl leading-relaxed">
-              This page provides step-by-step instructions for users of <strong className="font-semibold text-text-primary">RhumbNav</strong> (developed by <strong className="font-semibold text-text-primary">RhumbLabs / Rhumb Labs</strong>) to request the deletion of their account and associated pilot data.
+              {copy.introduction}
             </p>
           </motion.div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
+            transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
             className="space-y-12"
           >
-            {/* How to Delete Section */}
             <section className="space-y-6">
               <h2 className="text-2xl font-semibold text-text-primary flex items-center gap-2">
-                <ShieldCheck className="w-6 h-6 text-emerald-400" />
-                How to Request Account & Data Deletion
+                <ShieldCheck className="w-6 h-6 text-emerald-400 shrink-0" aria-hidden />
+                {copy.how}
               </h2>
-
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Option 1: In-App */}
-                <div className="linear-card p-6 md:p-8 rounded-3xl bg-bg-primary border border-card-border flex flex-col justify-between h-full shadow-[0_10px_30px_var(--shadow-subtle)]">
-                  <div>
-                    <div className="inline-flex p-3 mb-6 bg-card-element border-2 border-card-border text-text-primary">
-                      <Smartphone className="w-6 h-6" aria-hidden="true" />
-                    </div>
-
-                    <h3 className="text-xl font-bold text-text-primary mb-3">Option 1: In-App Deletion</h3>
-                    <p className="text-text-secondary text-sm leading-relaxed mb-6">
-                      You can directly delete your account and all associated flight &amp; logbook data within the RhumbNav mobile application:
-                    </p>
-
-                    <ol className="space-y-3 text-sm text-text-secondary font-light mb-6">
-                      <li className="flex items-start gap-3">
-                        <span className="flex items-center justify-center w-5 h-5 border border-card-border bg-card-element text-text-primary font-mono text-xs shrink-0 mt-0.5">1</span>
-                        <span>Open the <strong>RhumbNav</strong> app on your device and log in.</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="flex items-center justify-center w-5 h-5 border border-card-border bg-card-element text-text-primary font-mono text-xs shrink-0 mt-0.5">2</span>
-                        <span>Navigate to <strong>Settings</strong> &gt; <strong>Account &amp; Security</strong>.</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="flex items-center justify-center w-5 h-5 border border-card-border bg-card-element text-text-primary font-mono text-xs shrink-0 mt-0.5">3</span>
-                        <span>Tap <strong className="text-red-400">Delete Account</strong> and confirm your choice.</span>
-                      </li>
-                    </ol>
+                <section className="linear-card p-6 md:p-8 rounded-3xl bg-bg-primary border border-card-border shadow-[0_10px_30px_var(--shadow-subtle)]">
+                  <div className="inline-flex p-3 mb-6 bg-card-element border-2 border-card-border text-text-primary">
+                    <Smartphone className="w-6 h-6" aria-hidden />
                   </div>
+                  <h3 className="text-xl font-bold text-text-primary mb-3">{copy.inApp}</h3>
+                  <ol className="list-decimal pl-5 space-y-3 text-sm text-text-secondary leading-relaxed">
+                    {copy.appSteps.map(step => <li key={step}>{step}</li>)}
+                  </ol>
+                </section>
 
-                  <div className="p-3 bg-card-element border border-card-border text-xs text-text-secondary">
-                    ⚡ In-app deletion takes effect immediately.
+                <section className="linear-card p-6 md:p-8 rounded-3xl bg-bg-primary border border-card-border flex flex-col shadow-[0_10px_30px_var(--shadow-subtle)]">
+                  <div className="inline-flex self-start p-3 mb-6 bg-card-element border-2 border-card-border text-text-primary">
+                    <Mail className="w-6 h-6" aria-hidden />
                   </div>
-                </div>
-
-                {/* Option 2: Email Deletion Request */}
-                <div className="linear-card p-6 md:p-8 rounded-3xl bg-bg-primary border border-card-border flex flex-col justify-between h-full shadow-[0_10px_30px_var(--shadow-subtle)]">
-                  <div>
-                    <div className="inline-flex p-3 mb-6 bg-card-element border-2 border-card-border text-text-primary">
-                      <Mail className="w-6 h-6" aria-hidden="true" />
-                    </div>
-
-                    <h3 className="text-xl font-bold text-text-primary mb-3">Option 2: Email Deletion Request</h3>
-                    <p className="text-text-secondary text-sm leading-relaxed mb-6">
-                      If you no longer have access to the app or cannot log in, send us a web deletion request:
-                    </p>
-
-                    <ol className="space-y-3 text-sm text-text-secondary font-light mb-6">
-                      <li className="flex items-start gap-3">
-                        <span className="flex items-center justify-center w-5 h-5 border border-card-border bg-card-element text-text-primary font-mono text-xs shrink-0 mt-0.5">1</span>
-                        <span>Send an email to <strong className="text-text-primary">support@rhumblabs.com</strong>.</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="flex items-center justify-center w-5 h-5 border border-card-border bg-card-element text-text-primary font-mono text-xs shrink-0 mt-0.5">2</span>
-                        <span>Use the subject line: <strong className="text-text-primary">"RhumbNav Account Deletion Request"</strong>.</span>
-                      </li>
-                      <li className="flex items-start gap-3">
-                        <span className="flex items-center justify-center w-5 h-5 border border-card-border bg-card-element text-text-primary font-mono text-xs shrink-0 mt-0.5">3</span>
-                        <span>Include the email address or pilot account ID registered with your RhumbNav account.</span>
-                      </li>
-                    </ol>
-                  </div>
-
-                  <a 
-                    href="mailto:support@rhumblabs.com?subject=RhumbNav%20Account%20Deletion%20Request&body=Hello%20RhumbLabs%20Support%2C%0A%0AI%20would%20like%20to%20request%20the%20permanent%20deletion%20of%20my%20RhumbNav%20account%20and%20all%20associated%20personal%20and%20pilot%20data.%0A%0AAccount%20Email%3A%20%0APilot%20Name%20%2F%20ID%3A%20%0A%0AThank%20you."
-                    className="linear-button-primary w-full h-12 flex items-center justify-center gap-2 text-sm font-medium rounded-xl"
-                  >
-                    <Mail className="w-4 h-4" />
-                    Submit Deletion Email
+                  <h3 className="text-xl font-bold text-text-primary mb-3">{copy.emailRequest}</h3>
+                  <p className="text-text-secondary text-sm leading-relaxed mb-3">
+                    {copy.emailIntroduction} <a href={`mailto:${supportEmail}`} className="underline">{supportEmail}</a>.
+                  </p>
+                  <p className="text-text-secondary text-sm leading-relaxed mb-6">{copy.freeRequest}</p>
+                  <a href={mailto} className="linear-button-primary mt-auto w-full min-h-12 px-3 flex items-center justify-center gap-2 text-sm font-medium rounded-xl">
+                    <Mail className="w-4 h-4 shrink-0" aria-hidden />
+                    {copy.emailAction}
                   </a>
-                </div>
+                </section>
               </div>
             </section>
 
-            {/* Data Handling, Erasure & Retention Policy Details */}
-            <section className="linear-card p-8 md:p-10 rounded-3xl bg-bg-primary border border-card-border space-y-8">
-              <div className="flex items-center gap-3">
-                <FileText className="w-6 h-6 text-text-primary" />
-                <h2 className="text-2xl font-semibold text-text-primary">Data Handling, Erasure &amp; Retention Policy</h2>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
-                {/* Data Deleted */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-medium text-text-primary flex items-center gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                    Types of Data Permanently Deleted
-                  </h3>
-                  <p className="text-sm text-text-secondary leading-relaxed font-light">
-                    Upon account deletion, the following data associated with your RhumbNav account will be permanently deleted from our servers:
-                  </p>
-                  <ul className="space-y-2 text-sm text-text-secondary font-light pl-2">
-                    <li className="flex items-start gap-2">
-                      <span className="text-emerald-400 font-bold">•</span>
-                      <span><strong>Personal Profile &amp; Pilot Info:</strong> Name, email address, profile picture, pilot credentials, and login details.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-emerald-400 font-bold">•</span>
-                      <span><strong>Flight &amp; Navigation Logs:</strong> Saved flight plans, waypoints, track logs, route history, and digital logbook entries.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-emerald-400 font-bold">•</span>
-                      <span><strong>Aircraft Profiles &amp; Settings:</strong> Custom aircraft parameters, weight &amp; balance specs, and app unit preferences.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-emerald-400 font-bold">•</span>
-                      <span><strong>Technical Identifiers:</strong> Push notification tokens, device credentials, and active session tokens.</span>
-                    </li>
-                  </ul>
+            <section className="linear-card p-8 md:p-10 rounded-3xl bg-bg-primary border border-card-border space-y-6">
+              <h2 className="text-2xl font-semibold text-text-primary flex items-center gap-3">
+                <FileText className="w-6 h-6 shrink-0" aria-hidden />
+                {copy.data}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <h3 className="text-lg font-medium text-text-primary mb-2">{copy.cloud}</h3>
+                  <p className="text-sm text-text-secondary leading-relaxed">{copy.cloudData}</p>
                 </div>
-
-                {/* Data Retained */}
-                <div className="space-y-4">
-                  <h3 className="text-lg font-medium text-text-primary flex items-center gap-2">
-                    <Clock className="w-5 h-5 text-amber-400" />
-                    Data Retained &amp; Retention Periods
-                  </h3>
-                  <p className="text-sm text-text-secondary leading-relaxed font-light">
-                    In compliance with Google Play Developer policies, aviation safety regulations, and applicable law:
-                  </p>
-                  <ul className="space-y-2 text-sm text-text-secondary font-light pl-2">
-                    <li className="flex items-start gap-2">
-                      <span className="text-amber-400 font-bold">•</span>
-                      <span><strong>Subscription &amp; Payment Billing Receipts:</strong> In-app purchase and subscription transaction receipts are kept for up to 7 years to fulfill legal, tax, and accounting requirements.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-amber-400 font-bold">•</span>
-                      <span><strong>Anonymized Telemetry:</strong> Aggregated, non-personally identifiable diagnostic metrics may be retained for aviation safety and performance improvements.</span>
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="text-amber-400 font-bold">•</span>
-                      <span><strong>Processing Timeframe:</strong> Email requests are processed within <strong>30 days</strong>. You will receive email confirmation once completed.</span>
-                    </li>
-                  </ul>
+                <div>
+                  <h3 className="text-lg font-medium text-text-primary mb-2">{copy.device}</h3>
+                  <p className="text-sm text-text-secondary leading-relaxed">{copy.deviceData}</p>
                 </div>
               </div>
-
-              <div className="pt-6 border-t border-card-border flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-text-secondary font-light">
-                <span>Developer: <strong>RhumbLabs</strong> (Rhumb Labs) • App: <strong>RhumbNav</strong></span>
-                <span>Questions? Contact <a href="mailto:support@rhumblabs.com" className="underline hover:text-text-primary">support@rhumblabs.com</a></span>
+              <div>
+                <h3 className="text-lg font-medium text-text-primary mb-2">{copy.subscription}</h3>
+                <p className="text-sm text-text-secondary leading-relaxed mb-2">{copy.renewal}</p>
+                <Link to="/legal/rhumbnav/subscription-refund-policy" className="text-sm underline">{copy.subscriptionPolicy}</Link>
               </div>
+              <Link to="/legal/rhumbnav/privacy-policy" className="block text-sm underline">{copy.privacy}</Link>
             </section>
           </motion.div>
         </div>
       </main>
-
       <Footer />
     </div>
   );

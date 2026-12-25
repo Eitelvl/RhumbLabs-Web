@@ -40,10 +40,10 @@ export default function LegalDocPage() {
   const isRhumbId = pathParts.includes('rhumbid');
   const isYAhoraQue = pathParts.includes('yahoraque');
   const requestedLanguage = new URLSearchParams(search).get('lang');
-  const documentLanguage = (isRhumbId || isCapta || isYAhoraQue) && (requestedLanguage === 'en' || requestedLanguage === 'es')
-    ? requestedLanguage
-    : language;
-  const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId || isYAhoraQue;
+  const allowsLanguageOverride = (isRhumbId || isCapta || isYAhoraQue) && (requestedLanguage === 'en' || requestedLanguage === 'es');
+  const documentLanguage = allowsLanguageOverride ? requestedLanguage : language;
+  const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId || isRhumbNav || isYAhoraQue;
+  const legalCopyLanguage = usesLocalizedDocs ? documentLanguage : undefined;
   const isCompany = pathParts.some(p => p.toLowerCase().includes('company'));
 
   let subtitle = 'Rhumb Labs';
@@ -84,8 +84,9 @@ export default function LegalDocPage() {
   // Candidate 2: /src/data/legal/${cleanTitle}.md
   // Candidate 3: Fuzzy matching across doc keys
   let content: string | null = null;
-  const pathCandidates = isAris || isCapta || isRhumbId || isYAhoraQue ? [
-    `/src/data/legal/${filenamePrefix}${cleanTitle}-${documentLanguage}.md`,
+  const localizedSuffix = isRhumbNav && documentLanguage === 'en' ? '' : `-${documentLanguage}`;
+  const pathCandidates = isAris || isCapta || isRhumbId || isRhumbNav || isYAhoraQue ? [
+    `/src/data/legal/${filenamePrefix}${cleanTitle}${localizedSuffix}.md`,
   ] : [
     ...(isPogo && (cleanTitle === 'privacy-policy' || cleanTitle === 'terms-of-use')
       ? [`/src/data/legal/pogo-${cleanTitle}-${documentLanguage}.md`]
@@ -102,16 +103,15 @@ export default function LegalDocPage() {
     }
   }
 
-  if (!content && !isAris && !isCapta && !isRhumbId && !isYAhoraQue) {
+  if (!content && !isAris && !isCapta && !isRhumbId && !isRhumbNav && !isYAhoraQue) {
     // Try fuzzy match
     const entries = Object.entries(docs);
     for (const [key, value] of entries) {
       const lowerKey = key.toLowerCase();
-      if (/^\/src\/data\/legal\/(aris|capta|rhumbid|yahoraque)-/.test(lowerKey)) continue;
+      if (/^\/src\/data\/legal\/(aris|capta|rhumbid|yahoraque)-/.test(lowerKey) || /^\/src\/data\/legal\/rhumbnav-.*-es\.md$/.test(lowerKey)) continue;
       const lowerClean = cleanTitle.toLowerCase();
       if (
         (isPogo && lowerKey.includes('pogo') && lowerKey.includes(lowerClean)) ||
-        (isRhumbNav && lowerKey.includes('rhumbnav') && lowerKey.includes(lowerClean)) ||
         (lowerKey.includes(lowerClean))
       ) {
         content = value;
@@ -170,14 +170,14 @@ export default function LegalDocPage() {
             {sections.length > 0 && (
               <nav className="linear-card legal-document-index" aria-label="On this page">
                 <h2 className="marketing-label"><List size={17} aria-hidden />On this page</h2>
-                <ul data-i18n-ignore={usesLocalizedDocs ? true : undefined} lang={usesLocalizedDocs ? documentLanguage : undefined}>
+                <ul data-i18n-ignore={legalCopyLanguage ? true : undefined} lang={legalCopyLanguage}>
                   {sections.map(({ title, id }) => (
                     <li key={id}><a href={`#${id}`}><span>{title}</span><ArrowDownRight size={15} aria-hidden /></a></li>
                   ))}
                 </ul>
               </nav>
             )}
-            <article lang={usesLocalizedDocs ? documentLanguage : undefined} data-i18n-ignore={usesLocalizedDocs ? true : undefined}
+            <article lang={legalCopyLanguage} data-i18n-ignore={legalCopyLanguage ? true : undefined}
               className="markdown-body prose dark:prose-invert prose-slate legal-document-copy max-w-none
                          prose-headings:text-text-primary prose-p:text-text-secondary prose-li:text-text-secondary
                          prose-strong:text-text-primary">
