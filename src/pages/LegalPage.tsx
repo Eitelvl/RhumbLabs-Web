@@ -43,7 +43,6 @@ const products: LegalGroupInfo[] = [
       ['Privacy Policy', '/legal/quadron/privacy-policy'],
       ['Terms of Use', '/legal/quadron/terms-of-use'],
       ['Subscription and Refund Policy', '/legal/quadron/subscription-refund-policy'],
-      ['Delete Account', '/quadron/delete-account'],
     ],
   },
   {
@@ -69,7 +68,6 @@ const products: LegalGroupInfo[] = [
     documents: [
       ['Privacy Policy', '/legal/yahoraque/privacy-policy'],
       ['Terms of Use', '/legal/yahoraque/terms-of-use'],
-      ['Account Deletion', '/yahoraque/delete-account'],
     ],
   },
 ];

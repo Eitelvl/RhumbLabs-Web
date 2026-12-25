@@ -1,15 +1,15 @@
 import { useEffect } from 'react';
-import { ArrowLeft, ChevronRight, Mail, Smartphone } from 'lucide-react';
+import { ChevronRight, Mail, Smartphone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import TopBar from '../components/TopBar';
 import Footer from '../components/Footer';
-import { ActionLink, PageIntro } from '../components/MarketingElements';
+import { PageIntro } from '../components/MarketingElements';
 import { SafeImage } from '../components/SafeImage';
 import { useLanguage } from '../context/LanguageContext';
 import { quadron } from '../data/products';
 
 const apps = [
-  { name: '¿Y ahora qué? / What Now?', icon: '/images/yahoraque-app-icon.png', path: '/yahoraque/delete-account' },
+  { name: '¿Y ahora qué?', icon: '/images/yahoraque-app-icon.png', path: '/yahoraque/delete-account' },
   { name: 'RhumbNav', icon: '/images/rhumbnav-app-icon.png', path: '/rhumbnav/delete-account' },
   { name: quadron.name, icon: quadron.icon, path: '/quadron/delete-account' },
   { name: 'Pogo', icon: '/images/pogo-app-icon.png', path: '/pogo/delete-account' },
@@ -45,11 +45,6 @@ export default function DeleteAccountPage() {
       <TopBar />
       <main className="marketing-page pb-10">
         <div className="max-w-6xl mx-auto">
-          <div className="marketing-band pt-4">
-            <ActionLink to="/contact" icon={ArrowLeft} variant="inline" className="marketing-back">
-              Back to Contact
-            </ActionLink>
-          </div>
           <PageIntro
             title="Account and data deletion"
             description="Delete your Rhumb Labs app account in the app, or request deletion by email."
