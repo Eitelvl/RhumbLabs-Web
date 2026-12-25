@@ -41,10 +41,9 @@ export default function LegalDocPage() {
   const isYAhoraQue = pathParts.includes('yahoraque');
   const requestedLanguage = new URLSearchParams(search).get('lang');
   const allowsLanguageOverride = (isRhumbId || isCapta || isYAhoraQue) && (requestedLanguage === 'en' || requestedLanguage === 'es');
-  // RhumbNav's legal documents use the same English copy regardless of the site language.
-  const documentLanguage = isRhumbNav ? 'en' : (allowsLanguageOverride ? requestedLanguage : language);
-  const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId || isYAhoraQue;
-  const legalCopyLanguage = isRhumbNav || usesLocalizedDocs ? documentLanguage : undefined;
+  const documentLanguage = allowsLanguageOverride ? requestedLanguage : language;
+  const usesLocalizedDocs = isAris || isPogo || isCapta || isRhumbId || isRhumbNav || isYAhoraQue;
+  const legalCopyLanguage = usesLocalizedDocs ? documentLanguage : undefined;
   const isCompany = pathParts.some(p => p.toLowerCase().includes('company'));
 
   let subtitle = 'Rhumb Labs';
@@ -85,8 +84,9 @@ export default function LegalDocPage() {
   // Candidate 2: /src/data/legal/${cleanTitle}.md
   // Candidate 3: Fuzzy matching across doc keys
   let content: string | null = null;
-  const pathCandidates = isAris || isCapta || isRhumbId || isYAhoraQue ? [
-    `/src/data/legal/${filenamePrefix}${cleanTitle}-${documentLanguage}.md`,
+  const localizedSuffix = isRhumbNav && documentLanguage === 'en' ? '' : `-${documentLanguage}`;
+  const pathCandidates = isAris || isCapta || isRhumbId || isRhumbNav || isYAhoraQue ? [
+    `/src/data/legal/${filenamePrefix}${cleanTitle}${localizedSuffix}.md`,
   ] : [
     ...(isPogo && (cleanTitle === 'privacy-policy' || cleanTitle === 'terms-of-use')
       ? [`/src/data/legal/pogo-${cleanTitle}-${documentLanguage}.md`]
@@ -103,16 +103,15 @@ export default function LegalDocPage() {
     }
   }
 
-  if (!content && !isAris && !isCapta && !isRhumbId && !isYAhoraQue) {
+  if (!content && !isAris && !isCapta && !isRhumbId && !isRhumbNav && !isYAhoraQue) {
     // Try fuzzy match
     const entries = Object.entries(docs);
     for (const [key, value] of entries) {
       const lowerKey = key.toLowerCase();
-      if (/^\/src\/data\/legal\/(aris|capta|rhumbid|yahoraque)-/.test(lowerKey)) continue;
+      if (/^\/src\/data\/legal\/(aris|capta|rhumbid|yahoraque)-/.test(lowerKey) || /^\/src\/data\/legal\/rhumbnav-.*-es\.md$/.test(lowerKey)) continue;
       const lowerClean = cleanTitle.toLowerCase();
       if (
         (isPogo && lowerKey.includes('pogo') && lowerKey.includes(lowerClean)) ||
-        (isRhumbNav && lowerKey.includes('rhumbnav') && lowerKey.includes(lowerClean)) ||
         (lowerKey.includes(lowerClean))
       ) {
         content = value;

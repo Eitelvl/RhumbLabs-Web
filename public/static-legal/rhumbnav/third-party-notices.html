@@ -1,19 +1,101 @@
-<!DOCTYPE html>
-<html lang="en" class="standalone-legal">
+<!doctype html>
+<html lang="en" data-language="en" class="standalone-legal">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RhumbNav Third-Party Notices | Rhumb Labs</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Third Party Notices / Avisos de terceros — RhumbNav | Rhumb Labs</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; color: #333; }
-    h1, h2, h3 { color: #111; }
-    a { color: #11A8FD; }
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
   </style>
+  <script>
+    try { document.documentElement.dataset.language = localStorage.getItem('site-language-v2') === 'es' ? 'es' : 'en'; document.documentElement.lang = document.documentElement.dataset.language; } catch {}
+  </script>
   <link rel="stylesheet" href="/styles/standalone-2000.css">
 </head>
 <body>
-<main>
-<h1>THIRD-PARTY NOTICES / OPEN SOURCE LICENSE</h1>
+  <header><a href="/legal">Rhumb Labs · RhumbNav</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
+  <main><article lang="es"><h1>AVISOS DE TERCEROS / LICENCIA DE CÓDIGO ABIERTO</h1>
+<p>Última actualización: 25/12/2026</p>
+<p>Fecha de entrada en vigor: al publicarse la Aplicación</p>
+<p>RhumbNav (la &quot;Aplicación&quot;) utiliza ciertos servicios de terceros, conjuntos de datos públicos, API y componentes de software de código abierto. Sus respectivos derechos pertenecen a sus propietarios y licenciantes.</p>
+<p>Este documento debe leerse junto con los Términos y condiciones, la Política de privacidad y el Descargo de responsabilidad de aviación. Para obtener información sobre cómo los servicios de terceros procesan los datos personales, consulte la Política de privacidad.</p>
+<h2>1. GeographicLib</h2>
+<p>La Aplicación utiliza una implementación propia de la Compañía en Dart, basada en los algoritmos de GeographicLib de Charles Karney.</p>
+<p>Licenciado bajo la Licencia MIT.</p>
+<p>Copyright (c) 2008-2023, Charles Karney</p>
+<p>Por la presente se concede permiso, sin costo, a toda persona que obtenga una copia de este software y de los archivos de documentación asociados (el «Software») para utilizar el Software sin restricciones, incluidos, entre otros, los derechos de usar, copiar, modificar, fusionar, publicar, distribuir, sublicenciar o vender copias del Software, o realizar más de una de esas acciones, y para permitir que las personas a quienes se suministre el Software hagan lo mismo, sujeto a las siguientes condiciones:</p>
+<p>El aviso de derechos de autor anterior y este aviso de permiso se incluirán en todas las copias o partes sustanciales del Software.</p>
+<p>EL SOFTWARE SE PROPORCIONA «TAL CUAL», SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O IMPLÍCITA, INCLUIDAS, ENTRE OTRAS, LAS GARANTÍAS DE COMERCIABILIDAD, IDONEIDAD PARA UN FIN DETERMINADO Y AUSENCIA DE INFRACCIÓN. EN NINGÚN CASO LOS AUTORES O TITULARES DE LOS DERECHOS DE AUTOR RESPONDERÁN POR RECLAMACIONES, DAÑOS U OTRAS RESPONSABILIDADES, YA SEAN CONTRACTUALES, EXTRACONTRACTUALES O DE OTRA ÍNDOLE, QUE SURJAN DEL SOFTWARE, DE SU USO O DE OTRAS OPERACIONES CON EL SOFTWARE, O QUE GUARDEN RELACIÓN CON CUALQUIERA DE ELLOS.</p>
+<h2>2. OpenAIP</h2>
+<p>Datos aeronáuticos © colaboradores de openAIP (<a href="https://www.openaip.net">https://www.openaip.net</a>), con licencia CC BY-NC 4.0. <a href="https://creativecommons.org/licenses/by-nc/4.0/">https://creativecommons.org/licenses/by-nc/4.0/</a>. Rhumb Labs normaliza estos datos y los combina con datos de OurAirports. Los datos de openAIP son siempre gratuitos en RhumbNav y no se venden.</p>
+<p>La Aplicación utiliza datos de openAIP sobre aeródromos, pistas, espacios aéreos, ayudas a la navegación y puntos de notificación VFR. La Compañía no garantiza su exactitud, integridad ni vigencia.</p>
+<p>El PDF del plan de vuelo incluye la siguiente atribución:</p>
+<blockquote>
+<p>Datos aeronáuticos: © colaboradores de openAIP (openaip.net, CC BY-NC 4.0) · OurAirports (dominio público)</p>
+</blockquote>
+<h2>3. OurAirports</h2>
+<p>Datos de aeropuertos, pistas, frecuencias y ayudas a la navegación de OurAirports (<a href="https://ourairports.com">https://ourairports.com</a>), gracias a David Megginson y a los colaboradores de OurAirports. Puestos a disposición en el dominio público sin garantía de exactitud ni de idoneidad para su uso. Atribución otorgada voluntariamente.</p>
+<p>La Aplicación utiliza OurAirports para complementar openAIP con datos de aeródromos, pistas, frecuencias y ayudas a la navegación.</p>
+<h2>4. RhumbMap</h2>
+<p>RhumbMap es el motor cartográfico propio de la Compañía. El mapa actual utiliza las fuentes que se indican a continuación y ya no utiliza Natural Earth. La atribución del mapa se muestra en la Aplicación como «© OpenStreetMap ⓘ». Al seleccionarla se abre <strong>Datos del mapa</strong>, donde se indica cada fuente, su contribución y su licencia.</p>
+<h3>4.1 OpenStreetMap</h3>
+<p>© colaboradores de OpenStreetMap. Las tierras y líneas de costa del mapa base mundial, el mapa mundial detallado (carreteras, cuerpos de agua, fronteras y lugares), los nombres de accidentes geográficos de Chile y Colombia y los paquetes de país opcionales contienen datos disponibles bajo la Open Database License 1.0. Rhumb Labs generaliza estos datos con sus propias herramientas; la base de datos derivada está disponible bajo la ODbL previa solicitud a Rhumb Labs. <a href="https://www.openstreetmap.org/copyright">https://www.openstreetmap.org/copyright</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">https://opendatacommons.org/licenses/odbl/1-0/</a></p>
+<p>La base de datos derivada puede solicitarse en <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a>. OpenStreetMap también proporciona datos de zonas urbanas.</p>
+<h3>4.2 geoBoundaries</h3>
+<p>Fronteras nacionales a escalas pequeñas, límites de divisiones administrativas de primer nivel y sus etiquetas: geoBoundaries CGAZ 6.0.0 (Runfola et al., 2020, PLoS ONE 15(4): e0231866), con licencia CC BY 4.0. Rhumb Labs derivó de esta fuente las fronteras compartidas, los límites regionales y la posición de las etiquetas. <a href="https://www.geoboundaries.org">https://www.geoboundaries.org</a> · <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
+<p>El artículo citado es <a href="https://doi.org/10.1371/journal.pone.0231866"><em>geoBoundaries: A global database of political administrative boundaries</em></a>. La Compañía corrigió nombres de regiones mal codificados utilizando GeoNames.</p>
+<h3>4.3 GeoNames</h3>
+<p>Nombres en español e inglés y ubicaciones de ciudades, localidades y países, así como nombres y ubicaciones de accidentes geográficos (océanos, mares, lagos, cordilleras, cumbres, islas y otros) y elevaciones de cumbres: GeoNames (cities15000, allCountries, countryInfo y nombres alternativos), con licencia CC BY 4.0. Rhumb Labs selecciona y ordena los lugares y accidentes geográficos. <a href="https://www.geonames.org">https://www.geonames.org</a> · <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
+<h3>4.4 Wikidata</h3>
+<p>Importancia (número de artículos de Wikipedia) y etiquetas en español e inglés de los accidentes geográficos: Wikidata, disponible bajo CC0 1.0 (dedicación al dominio público). Rhumb Labs utiliza estos datos para ordenar y nombrar los accidentes geográficos que se muestran en el mapa. <a href="https://www.wikidata.org">https://www.wikidata.org</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a></p>
+<h3>4.5 Copernicus LC100</h3>
+<p>Cobertura del suelo, lagos y, en los colores de elevación, zonas edificadas y aguas interiores: Copernicus Global Land Service, Land Cover 100 m (LC100) 2019, Buchhorn et al., con licencia CC BY 4.0. Rhumb Labs remuestreó, clasificó y vectorizó los datos. <a href="https://land.copernicus.eu/global/">https://land.copernicus.eu/global/</a> · <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
+<h3>4.6 ETOPO 2022</h3>
+<p>Relieve global y colores de elevación: modelo de relieve global ETOPO 2022 de 15 segundos de arco de los National Centers for Environmental Information de la NOAA. Dominio público (obra del Gobierno de los Estados Unidos). <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">https://www.ncei.noaa.gov/products/etopo-global-relief-model</a></p>
+<h3>4.7 Copernicus DEM (GLO-90 y GLO-30)</h3>
+<p>Detalle del relieve y de los colores de elevación: producido utilizando Copernicus WorldDEM-90 © DLR e.V. 2010-2014 y © Airbus Defence and Space GmbH 2014-2018, proporcionado en el marco de COPERNICUS por la Unión Europea y la ESA; todos los derechos reservados. Copernicus DEM GLO-90 se distribuye gratuitamente bajo la licencia de Copernicus DEM. <a href="https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model">https://spacedata.copernicus.eu/collections/copernicus-digital-elevation-model</a></p>
+<p>GLO-90 proporciona el relieve y los colores de elevación de los paquetes de país. Donde esta fuente carece de datos, los paquetes utilizan ETOPO 2022. GLO-30 proporciona terreno detallado para parte de Chile; su aviso completo figura en la lista de licencias de la Aplicación. Los datos de Copernicus DEM se proporcionan sin garantía.</p>
+<h2>5. Servicios de Google Firebase</h2>
+<p>Esta Aplicación puede utilizar los siguientes servicios de Google Firebase:</p>
+<ul>
+<li>Firebase/Firestore (almacenamiento y sincronización de datos)</li>
+<li>Firebase Storage (descarga de paquetes de mapas de país protegida por Firebase App Check)</li>
+<li>Autenticación de Firebase (autenticación de usuario)</li>
+<li>Cloud Functions for Firebase (solicitudes de datos aeronáuticos y meteorológicos)</li>
+<li>Firebase Analytics (análisis de uso y mejora de productos)</li>
+<li>Firebase Crashlytics (informes de errores y diagnósticos técnicos)</li>
+<li>Firebase App Check (verificación de la integridad de la aplicación)</li>
+<li>Firebase Remote Config (configuración remota de funciones)</li>
+</ul>
+<p>Dichos servicios son operados por Google LLC y están sujetos a los Términos de servicio y la Política de privacidad de Google disponibles en <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>.</p>
+<h2>6. Proveedores de datos meteorológicos</h2>
+<p>La Aplicación utiliza CheckWX para los informes METAR y TAF. Estos informes están disponibles como parte de RhumbNav Premium después del Acceso anticipado. Son solo de referencia y no sustituyen la información meteorológica oficial previa al vuelo.</p>
+<p>Consulte los <a href="https://www.checkwxapi.com/terms">términos de CheckWX</a> y el <a href="/legal/rhumbnav/aviation-disclaimer">Descargo de responsabilidad de aviación</a>.</p>
+<h2>7. Componentes adicionales de terceros</h2>
+<p>La Aplicación incluye componentes de software adicionales sujetos a sus respectivas licencias y avisos:</p>
+<ul>
+<li><code>purchases_flutter</code> (licencia MIT, © RevenueCat)</li>
+<li><code>flutter_local_notifications</code> (licencia BSD de 3 cláusulas, © Michael Bui)</li>
+<li><code>timezone</code> (licencia BSD de 2 cláusulas)</li>
+<li><code>mobile_scanner</code> (escaneo de códigos QR)</li>
+</ul>
+<p><strong>Roboto</strong> (utilizada en las exportaciones a PDF). Derechos de autor de Google LLC. Licencia Apache 2.0.</p>
+<p><strong>Inter.</strong> SIL Open Font License 1.1.</p>
+<p>La lista completa de licencias de software está disponible en la Aplicación, en <strong>Ajustes &gt; Licencias</strong>.</p>
+<p>Esta aplicación utiliza Google Play Billing y Apple App Store para procesar pagos. Dichos servicios están sujetos a los términos y políticas de privacidad respectivos de Google y Apple.</p>
+<ul>
+<li>Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
+<li>Apple: <a href="https://www.apple.com/legal/privacy">https://www.apple.com/legal/privacy</a></li>
+</ul></article><article lang="en"><h1>THIRD-PARTY NOTICES / OPEN SOURCE LICENSE</h1>
 <p>Last Updated: 25/12/2026</p>
 <p>Effective Date: Upon publication of the Application</p>
 <p>RhumbNav (the &quot;Application&quot;) uses certain third-party services, public datasets, APIs, and open-source software components. Their respective rights belong to their owners and licensors.</p>
@@ -85,7 +167,16 @@
 <ul>
 <li>Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></li>
 <li>Apple: <a href="https://www.apple.com/legal/privacy">https://www.apple.com/legal/privacy</a></li>
-</ul>
-</main>
+</ul></article></main>
+  <script>
+    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
 </body>
 </html>

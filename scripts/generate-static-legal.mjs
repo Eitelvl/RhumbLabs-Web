@@ -13,6 +13,11 @@ const products = [
   { id: 'pogo', name: 'Pogo', documents: ['privacy-policy', 'terms-of-use'] },
   { id: 'aris', name: 'Aris', documents: ['privacy-policy', 'terms-of-use', 'third-party-notices'] },
   {
+    id: 'rhumbnav',
+    name: 'RhumbNav',
+    documents: ['privacy-policy', 'terms-of-use', 'aviation-disclaimer', 'third-party-notices', 'subscription-refund-policy'],
+  },
+  {
     id: 'rhumbid',
     name: 'Rhumb ID',
     documents: ['privacy-policy', 'terms-of-use', 'subscription-refund-policy'],
@@ -58,8 +63,10 @@ function writeDocument({ id, name, routes = {}, defaultLanguage = 'en' }, docume
     if (isDeletion) {
       return [language, renderToStaticMarkup(React.createElement(CaptaDeletionContent, { language }))];
     }
-    const markdown = readFileSync(join(root, 'src/data/legal', `${id}-${document}-${language}.md`), 'utf8');
-    const content = id === 'yahoraque' ? markdown : formatLegalMarkdown(markdown, titles[language], language);
+    const languageSuffix = id === 'rhumbnav' && language === 'en' ? '' : `-${language}`;
+    const markdown = readFileSync(join(root, 'src/data/legal', `${id}-${document}${languageSuffix}.md`), 'utf8');
+    const keepSourceHeading = id === 'rhumbnav' || id === 'yahoraque';
+    const content = keepSourceHeading ? markdown : formatLegalMarkdown(markdown, titles[language], language);
     const markup = renderToStaticMarkup(React.createElement(ReactMarkdown, { remarkPlugins: [remarkGfm] }, content));
     return [language, `<article lang="${language}">${markup}</article>`];
   }));
@@ -99,7 +106,7 @@ ${supportsLanguageQuery ? `    const requestedLanguage = new URLSearchParams(loc
   <main>${sections.es}${sections.en}</main>${isDeletion ? `
   <footer><a href="/legal"><span lang="es">Centro legal</span><span lang="en">Legal Center</span></a></footer>` : ''}
   <script>
-${defaultLanguage === 'es' ? `    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+${defaultLanguage === 'es' || id === 'rhumbnav' ? `    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
 ` : ''}    document.getElementById('language-toggle').addEventListener('click', function () {
       var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
       document.documentElement.dataset.language = next;
