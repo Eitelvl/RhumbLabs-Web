@@ -68,6 +68,7 @@ const products: LegalGroupInfo[] = [
     documents: [
       ['Privacy Policy', '/legal/yahoraque/privacy-policy'],
       ['Terms of Use', '/legal/yahoraque/terms-of-use'],
+      ['Subscription and Refund Policy', '/legal/yahoraque/subscription-refund-policy'],
     ],
   },
 ];
