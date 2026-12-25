@@ -47,6 +47,7 @@ export default function Footer() {
                 <li><Link to="/rhumbnav" className="text-text-secondary hover:text-text-primary transition-colors text-[13px]">RhumbNav</Link></li>
                 <li><Link to="/pogo" className="text-text-secondary hover:text-text-primary transition-colors text-[13px]">Pogo</Link></li>
                 <li><Link to="/aris" className="text-text-secondary hover:text-text-primary transition-colors text-[13px]">Aris</Link></li>
+                <li><Link to="/quadron" className="text-text-secondary hover:text-text-primary transition-colors text-[13px]">Quadron</Link></li>
                 <li><Link to="/capta" className="text-text-secondary hover:text-text-primary transition-colors text-[13px]">Capta</Link></li>
                 <li><Link to="/rhumbid" className="text-text-secondary hover:text-text-primary transition-colors text-[13px]">Rhumb ID</Link></li>
               </ul>

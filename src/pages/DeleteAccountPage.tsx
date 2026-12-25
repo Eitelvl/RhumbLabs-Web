@@ -6,10 +6,12 @@ import Footer from '../components/Footer';
 import { ActionLink, PageIntro } from '../components/MarketingElements';
 import { SafeImage } from '../components/SafeImage';
 import { useLanguage } from '../context/LanguageContext';
+import { quadron } from '../data/products';
 
 const apps = [
   { name: '¿Y ahora qué? / What Now?', icon: '/images/yahoraque-app-icon.png', path: '/yahoraque/delete-account' },
   { name: 'RhumbNav', icon: '/images/rhumbnav-app-icon.png', path: '/rhumbnav/delete-account' },
+  { name: quadron.name, icon: quadron.icon, path: '/quadron/delete-account' },
   { name: 'Pogo', icon: '/images/pogo-app-icon.png', path: '/pogo/delete-account' },
   { name: 'Capta', icon: '/images/capta-app-icon.png', path: '/capta/delete-account' },
   { name: 'Rhumb ID', icon: '/images/rhumbid-app-icon.png', path: 'https://rhumb-id.web.app/delete-account' },

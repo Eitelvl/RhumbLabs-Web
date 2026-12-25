@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-language="en" class="standalone-legal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscription & Refund Policy / Política de suscripción y reembolso — Quadron | Rhumb Labs</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; }
+    body { max-width: 800px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #8885; }
+    a { color: #11a8fd; }
+    button { padding: 8px 14px; border: 1px solid #8888; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+    main { padding-top: 28px; overflow-wrap: anywhere; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 2em; }
+    li { margin: 0.45em 0; }
+    [data-language="es"] [lang="en"], [data-language="en"] [lang="es"] { display: none; }
+  </style>
+  <script>
+    const requestedLanguage = new URLSearchParams(location.search).get('lang');
+    let preferredLanguage = 'en';
+    try { preferredLanguage = localStorage.getItem('site-language-v2') || preferredLanguage; } catch {}
+    const language = requestedLanguage === 'es' || requestedLanguage === 'en' ? requestedLanguage : preferredLanguage;
+    document.documentElement.dataset.language = language === 'en' ? 'en' : 'es';
+    document.documentElement.lang = document.documentElement.dataset.language;
+  </script>
+  <link rel="stylesheet" href="/styles/standalone-2000.css">
+</head>
+<body>
+  <header><a href="/legal">Rhumb Labs · Quadron</a><button id="language-toggle" type="button" aria-label="Switch to Spanish">EN / ES</button></header>
+  <main><article lang="es"><h1>Política de suscripciones y reembolsos de Quadron</h1>
+<h2>Pagos en la versión 1.0</h2>
+<p>Quadron 1.0 no ofrece compras dentro de la app, pruebas pagadas ni suscripciones recurrentes. Las recompensas se obtienen jugando. Al desinstalar esta versión o eliminar la cuenta de invitado, no hay cobros dentro de Quadron que debas cancelar.</p>
+<h2>Cargos inesperados de una tienda</h2>
+<p>Si ves un cargo que crees que corresponde a Quadron, revisa el comprobante para identificar el producto y la tienda que lo procesó. Para operaciones que hayan gestionado esas tiendas, usa <a href="https://reportaproblem.apple.com/">Reportar un problema de Apple</a> o la <a href="https://support.google.com/googleplay/answer/15574897?hl=es">ayuda de reembolsos de Google Play</a>. La elegibilidad depende de la transacción, las condiciones de la tienda y la ley aplicable.</p>
+<p>También puedes escribir a <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> con el nombre de la tienda, la fecha de compra y la referencia del pedido. Omite los datos de tu tarjeta, contraseñas y códigos de verificación. Se mantienen tus derechos irrenunciables como consumidor.</p>
+<p>Consulta los <a href="/legal/quadron/terms-of-use?lang=es">Términos de uso</a> para conocer las demás condiciones de Quadron.</p></article><article lang="en"><h1>Quadron Subscription and Refund Policy</h1>
+<h2>Payments in version 1.0</h2>
+<p>Quadron 1.0 does not offer in-app purchases, paid trials or recurring subscriptions. Gameplay rewards are earned in the game. No Quadron in-app billing needs to be cancelled when you uninstall this version or delete its guest account.</p>
+<h2>Unexpected store charges</h2>
+<p>If you see a charge you believe relates to Quadron, check the receipt to identify the product and the store that handled it. Use <a href="https://reportaproblem.apple.com/">Apple&#x27;s Report a Problem</a> or <a href="https://support.google.com/googleplay/answer/15574897">Google Play&#x27;s refund support</a> for transactions handled by those stores. Eligibility depends on the transaction, the store&#x27;s rules and applicable law.</p>
+<p>You can also contact <a href="mailto:support@rhumblabs.com">support@rhumblabs.com</a> with the store, purchase date and order reference. Please omit payment card details, passwords and verification codes. Your mandatory consumer rights continue to apply.</p>
+<p>Read the <a href="/legal/quadron/terms-of-use?lang=en">Terms of Use</a> for other terms that apply to Quadron.</p></article></main>
+  <script>
+    document.getElementById('language-toggle').setAttribute('aria-label', document.documentElement.lang === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+    document.getElementById('language-toggle').addEventListener('click', function () {
+      var next = document.documentElement.dataset.language === 'es' ? 'en' : 'es';
+      document.documentElement.dataset.language = next;
+      document.documentElement.lang = next;
+      var pageUrl = new URL(window.location.href);
+      pageUrl.searchParams.set('lang', next);
+      history.replaceState(null, '', pageUrl);
+      this.setAttribute('aria-label', next === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish');
+      try { localStorage.setItem('site-language-v2', next); } catch {}
+    });
+  </script>
+</body>
+</html>

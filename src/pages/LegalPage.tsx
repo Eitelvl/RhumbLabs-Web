@@ -5,7 +5,7 @@ import TopBar from '../components/TopBar';
 import Footer from '../components/Footer';
 import { ActionLink, PageIntro, SiteCallout } from '../components/MarketingElements';
 import { SafeImage } from '../components/SafeImage';
-import { aris } from '../data/products';
+import { aris, quadron } from '../data/products';
 
 type LegalGroupInfo = {
   name: string;
@@ -35,6 +35,15 @@ const products: LegalGroupInfo[] = [
     documents: [
       ['Privacy Policy', '/legal/pogo/privacy-policy'],
       ['Terms of Use', '/legal/pogo/terms-of-use'],
+    ],
+  },
+  {
+    name: quadron.name, icon: quadron.icon,
+    documents: [
+      ['Privacy Policy', '/legal/quadron/privacy-policy'],
+      ['Terms of Use', '/legal/quadron/terms-of-use'],
+      ['Subscription and Refund Policy', '/legal/quadron/subscription-refund-policy'],
+      ['Delete Account', '/quadron/delete-account'],
     ],
   },
   {

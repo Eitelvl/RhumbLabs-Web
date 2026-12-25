@@ -1,7 +1,7 @@
 import {
   AudioLines, Award, BookOpen, Calculator, ChartNoAxesCombined, ClipboardCheck, ClipboardList,
-  Compass, ContactRound, FileText, House, IdCard, ListChecks, Lock, Map, MessageCircle, Mic, Mountain, Nfc,
-  Plane, QrCode, ScanLine, Target, Trophy, WifiOff, type LucideIcon,
+  Compass, ContactRound, FileText, Flame, Gamepad2, Grid3X3, House, IdCard, ListChecks, Lock, Map, MessageCircle, Mic, Mountain, Nfc,
+  Plane, QrCode, ScanLine, Target, Trophy, WifiOff, Zap, type LucideIcon,
 } from 'lucide-react';
 
 export type Screenshot = { light: string; dark?: string; alt: string };
@@ -19,7 +19,7 @@ type ProductPreviews =
 
 export type Product = {
   name: string;
-  route: '/rhumbnav' | '/pogo' | '/aris' | '/rhumbid' | '/capta';
+  route: '/rhumbnav' | '/pogo' | '/aris' | '/rhumbid' | '/capta' | '/quadron';
   cardTheme?: 'light' | 'dark';
   terms?: boolean;
   category: string;
@@ -286,4 +286,54 @@ export const capta: Product = {
   ],
 };
 
-export const products = [rhumbNav, pogo, capta, rhumbId, aris] as const;
+const quadronScreenshots: ScreenshotGallery = [
+  { light: '/images/quadron/screenshots/01-gameplay.webp', alt: 'Gameplay with a lit tile, score, lives, and combo' },
+  { light: '/images/quadron/screenshots/02-practice.webp', alt: 'Interactive practice with a lit tile to tap' },
+  { light: '/images/quadron/screenshots/03-daily-challenge.webp', alt: 'Daily challenge, streak, and progress on the home screen' },
+  { light: '/images/quadron/screenshots/04-levels.webp', alt: 'Levels with goals and board palettes to unlock' },
+];
+
+export const quadron: Product = {
+  name: 'Quadron',
+  route: '/quadron',
+  device: 'phone',
+  terms: true,
+  category: 'Games',
+  icon: '/images/quadron-app-icon.webp',
+  spotlightArtwork: {
+    color: '#6741bf', primary: Gamepad2, top: Zap, bottom: Trophy, end: Grid3X3,
+  },
+  summary: 'Tap lit tiles, keep your combo going, and chase your high score.',
+  tagline: 'Neon reflex arcade',
+  overview: 'Play on neon grids, take on daily challenges, and compare scores with friends.',
+  highlights: ['Grids from 3×3 to 5×5', 'Interactive practice', 'Daily challenges and streaks', 'Global, seasonal, and friends leaderboards'],
+  action: 'Explore Quadron',
+  headline: 'Quadron: neon reflex arcade',
+  description: 'Tap lit tiles, keep your combo going, and chase your high score.',
+  preview: [quadronScreenshots[0], quadronScreenshots[1], quadronScreenshots[2]],
+  gallery: quadronScreenshots,
+  features: [
+    {
+      icon: Grid3X3,
+      title: 'Play the grid',
+      description: 'Tap lit tiles before they expire. Keep your lives, use power-ups, and play on grids from 3×3 to 5×5.',
+    },
+    {
+      icon: Target,
+      title: 'Practice the basics',
+      description: 'Try the interactive practice to learn when to tap and how to keep a combo going.',
+    },
+    {
+      icon: Flame,
+      title: 'A new goal every day',
+      description: 'Complete daily challenges, build streaks, earn achievements, and unlock board palettes.',
+    },
+    {
+      icon: Trophy,
+      title: 'Challenge your friends',
+      description: 'Compare your scores in global, seasonal, and friends leaderboards. Send a challenge or ask for a rematch.',
+    },
+  ],
+};
+
+export const products = [rhumbNav, pogo, capta, rhumbId, aris, quadron] as const;
