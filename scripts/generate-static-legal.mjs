@@ -54,10 +54,11 @@ const products = [
   {
     id: 'yahoraque',
     name: '¿Y ahora qué? / What Now?',
-    documents: ['privacy-policy', 'terms-of-use', 'delete-account'],
+    documents: ['privacy-policy', 'terms-of-use', 'subscription-refund-policy', 'delete-account'],
     routes: {
       'privacy-policy': 'legal/yahoraque/privacy-policy',
       'terms-of-use': 'legal/yahoraque/terms-of-use',
+      'subscription-refund-policy': 'legal/yahoraque/subscription-refund-policy',
       'delete-account': 'yahoraque/delete-account',
     },
     defaultLanguage: 'es',
